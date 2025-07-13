@@ -1,0 +1,334 @@
+{% extends "layout.html" %}
+
+{% block title %}FitnessFreaks – Body Fat Percentage Calculator{% endblock %}
+
+{% block content %}
+    <!-- ======== Hero Section ======== -->
+    <section class="text-center py-12 px-4">
+        <div class="container mx-auto px-4">
+            <h1 class="text-5xl md:text-5xl font-bold text-[var(--primary-text)]">Body Fat % Calculator</h1>
+            <p class="mt-4 max-w-2xl mx-auto text-lg text-[var(--secondary-text)]">Estimate your body fat percentage.</p>
+        </div>
+    </section>
+
+    <!-- ======== Calculator Section ======== -->
+    <section class="py-12 md:py-12 bg-[--bg-primary]">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <!-- Unit Toggle -->
+            <div class="flex justify-center mb-8">
+                <div class="unit-toggle-bg p-1 rounded-lg inline-flex">
+                    <button id="metric-btn" class="unit-toggle-btn font-semibold px-6 py-2 rounded-md">Metric Units</button>
+                    <button id="us-btn" class="unit-toggle-btn font-semibold px-6 py-2 rounded-md">US Units</button>
+                </div>
+            </div>
+
+            <!-- Body Fat Calculator Card -->
+            <div class="grid lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-8">
+                    <div class="bg-white backdrop-blur-md border border-[var(--border-color)] rounded-3xl p-8 space-y-8">
+                        <form id="bfp-form" class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div><label for="bfp-age" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Age</label><input type="number" id="bfp-age" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="25" required></div>
+                                <div>
+                                    <label for="bfp-gender" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Gender</label>
+                                    <select id="bfp-gender" class="bg-[var(--input-bg)] form-input form-select w-full p-3 rounded-lg appearance-none">
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <!-- Shared Inputs -->
+                            <div class="metric-fields space-y-6">
+                                <div><label for="bfp-height-cm" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Height (cm)</label><input type="number" id="bfp-height-cm" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 175" required></div>
+                                <div><label for="bfp-weight-kg" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Weight (kg)</label><input type="number" id="bfp-weight-kg" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 70" step="0.1" required></div>
+                                <div><label for="bfp-neck-cm" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Neck (cm)</label><input type="number" id="bfp-neck-cm" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 38" step="0.1" required></div>
+                                <div><label for="bfp-waist-cm" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Waist (cm)</label><input type="number" id="bfp-waist-cm" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 85" step="0.1" required></div>
+                                <div id="bfp-hip-container-cm" class="hidden"><label for="bfp-hip-cm" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Hip (cm)</label><input type="number" id="bfp-hip-cm" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 95" step="0.1"></div>
+                            </div>
+                            <div class="us-fields hidden space-y-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-[var(--primary-text)] mb-2">Height</label>
+                                    <div class="flex gap-4">
+                                        <input type="number" id="bfp-height-ft" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="ft">
+                                        <input type="number" id="bfp-height-in" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="in">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="bfp-weight-lbs" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Weight (lbs)</label>
+                                    <input type="number" id="bfp-weight-lbs" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 155" required>
+                                </div>
+                                <div>
+                                    <label for="bfp-neck-in" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Neck (in)</label>
+                                    <input type="number" id="bfp-neck-in" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 15" step="0.1" required>
+                                </div>
+                                <div>
+                                    <label for="bfp-waist-in" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Waist (in)</label>
+                                    <input type="number" id="bfp-waist-in" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 34" step="0.1" required>
+                                </div>
+                                <div id="bfp-hip-container-in" class="hidden">
+                                    <label for="bfp-hip-in" class="block text-sm font-medium text-slate-300 mb-2">Hip (in)</label>
+                                    <input type="number" id="bfp-hip-in" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 38" step="0.1">
+                                </div>
+                            </div>
+                            <div class="pt-2">
+                                <button type="submit" form="bfp-form" class="bg-[var(--accent-blue)] text-white w-full text-center py-4 px-4 font-bold rounded-lg">Calculate Body Fat %</button>
+                            </div>
+                        </form>
+                        <!-- BFP Results -->
+                        <div id="bfp-results" class="bg-[var(--input-bg)] results-card hidden p-6 rounded-2xl text-center space-y-4"></div>
+                    </div>
+                </div>
+                 <!-- Did You Know? (takes 4 of 12 columns) -->
+                <div class="lg:col-span-4">
+                    <div class="bg-white border border-[var(--border-color)] rounded-3xl p-8 space-y-6 text-center">
+                        <h2 class="text-2xl font-bold text-[var(--primary-text)]">Did You Know?</h2>
+                        <p class="text-[var(--secondary-text)]">
+                            Men naturally have 2-5% less body fat than women due to biological differences.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQs Section -->
+    <section class="mx-auto px-4 max-w-4xl mb-12">
+        <div class="space-y-4">
+            <!-- Q1 -->
+            <div class="bg-white border border-[var(--border-color)] rounded-lg overflow-hidden shadow">
+            <button class="w-full flex justify-between items-center p-6 text-left text-[var(--primary-text)] font-bold text-xl accordion-btn">
+                FAQs
+                <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+            </button>
+            <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 p-0">
+                <h2 class="px-6 py-4 text-xl font-bold [var(--text-primary)]">What's body fat percentage and why is it better than BMI?</h2>
+                <p class="px-6 text-[var(--secondary-text)]">
+                    Body fat percentage shows how much of your weight is actually fat versus muscle, bone, and organs. Unlike BMI, it 
+                    can tell the difference between a muscular athlete and someone who's overweight - way more accurate for fitness
+                    enthusiasts!
+                </p>
+                <h2 class="px-6 py-4 text-xl font-bold [var(--text-primary)]">How accurate is this calculator?</h2>
+                <p class="px-6 text-[var(--secondary-text)]">
+                    The Navy method is about 3-4% accurate compared to professional testing. It's not perfect, but it's way better than 
+                    BMI and totally free! For most people, it's accurate enough to track progress
+                </p>
+                <h2 class="px-6 py-4 text-xl font-bold [var(--text-primary)]">How does the Navy method work?</h2>
+                <p class="px-6 text-[var(--secondary-text)]">
+                    The US Navy method uses simple body measurements (waist, neck, height + hips for women) to estimate body fat. 
+                    It's surprisingly accurate because fat tends to accumulate in predictable patterns around these areas. No fancy 
+                    equipment needed!
+                </p>
+                <h2 class="px-6 py-4 text-xl font-bold [var(--text-primary)]">Why do I need to measure my neck?</h2>
+                <p class="px-6 text-[var(--secondary-text)]">
+                    Your neck measurement helps account for your frame size and muscle mass. People with more muscle typically have 
+                    thicker necks, so this helps the formula distinguish between muscle and fat.
+                </p>
+                <h2 class="px-6 py-4 text-xl font-bold [var(--text-primary)]">What if my percentage seems too high/low?</h2>
+                <p class="px-6 pb-4 text-[var(--secondary-text)]">
+                    Don't panic! This is just one measurement tool. How you feel, your energy levels, and your fitness progress matter 
+                    more than any single number. Use it as a starting point, not a final verdict!
+                </p>
+            </div>
+        </div>
+
+            <!-- Q2 -->
+            <div class="bg-white border border-[var(--border-color)] rounded-lg overflow-hidden shadow">
+            <button class="w-full flex justify-between items-center p-6 text-left text-[var(--primary-text)] font-bold text-xl accordion-btn">
+                Ideal body fat categorization
+                <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+            </button>
+            <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 text-[var(--secondary-text)] p-0">
+                <p class="px-6 pb-4">
+                    To be written.
+                </p>
+            </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="bg-white border border-[var(--border-color)] rounded-lg overflow-hidden shadow">
+                <button class="w-full flex justify-between items-center p-6 text-left text-[var(--primary-text)] font-bold text-xl accordion-btn">
+                    Risks associated with having excess fat
+                    <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 text-[var(--secondary-text)] p-0">
+                    <p class="px-6 pb-4">
+                        To be written.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const accordionButtons = document.querySelectorAll('.accordion-btn');
+
+    accordionButtons.forEach(button => {
+        button.addEventListener('click', function () {
+            const content = this.nextElementSibling;
+            const icon = this.querySelector('svg');
+
+            // Close all other accordions
+            document.querySelectorAll('.accordion-content').forEach(c => {
+                if (c !== content) {
+                    c.style.maxHeight = null;
+                    c.previousElementSibling.querySelector('svg').classList.remove('rotate-180');
+                }
+            });
+
+            // Toggle the clicked accordion
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                icon.classList.remove('rotate-180');
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+                icon.classList.add('rotate-180');
+            }
+        });
+    });
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // --- Unit Toggle Logic ---
+    const metricBtn = document.getElementById('metric-btn');
+    const usBtn = document.getElementById('us-btn');
+    const metricFields = document.querySelectorAll('.metric-fields');
+    const usFields = document.querySelectorAll('.us-fields');
+    let currentUnit = 'metric';
+
+    function updateUnits(unit) {
+        currentUnit = unit;
+        const metricInputs = document.querySelectorAll('.metric-fields input');
+        const usInputs = document.querySelectorAll('.us-fields input');
+        
+        if (unit === 'metric') {
+            metricBtn.classList.add('active');
+            usBtn.classList.remove('active');
+            metricFields.forEach(el => el.classList.remove('hidden'));
+            usFields.forEach(el => el.classList.add('hidden'));
+            metricInputs.forEach(input => input.required = true);
+            usInputs.forEach(input => input.required = false);
+        } else {
+            usBtn.classList.add('active');
+            metricBtn.classList.remove('active');
+            usFields.forEach(el => el.classList.remove('hidden'));
+            metricFields.forEach(el => el.classList.add('hidden'));
+            usInputs.forEach(input => input.required = true);
+            metricInputs.forEach(input => input.required = false);
+        }
+        document.getElementById('bfp-form').reset();
+        document.getElementById('bfp-results').classList.add('hidden');
+        updateGenderVisibility();
+    }
+
+    metricBtn.addEventListener('click', () => updateUnits('metric'));
+    usBtn.addEventListener('click', () => updateUnits('us'));
+
+    // --- Body Fat Calculator Logic ---
+    const bfpForm = document.getElementById('bfp-form');
+    const bfpGenderSelect = document.getElementById('bfp-gender');
+    const bfpHipCm = document.getElementById('bfp-hip-container-cm');
+    const bfpHipIn = document.getElementById('bfp-hip-container-in');
+    const bfpResultsEl = document.getElementById('bfp-results');
+
+    function updateGenderVisibility() {
+        const isFemale = bfpGenderSelect.value === 'female';
+        bfpHipCm.classList.toggle('hidden', !isFemale);
+        document.getElementById('bfp-hip-cm').required = isFemale;
+
+        bfpHipIn.classList.toggle('hidden', !isFemale);
+        document.getElementById('bfp-hip-in').required = isFemale;
+    }
+    bfpGenderSelect.addEventListener('change', updateGenderVisibility);
+
+    bfpForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const showError = (message) => {
+            bfpResultsEl.innerHTML = `<p class="text-red-400">${message}</p>`;
+            bfpResultsEl.classList.remove('hidden');
+        };
+
+        const age = parseFloat(document.getElementById('bfp-age').value);
+        const gender = bfpGenderSelect.value;
+        let bfp, leanMass, fatMass, weight, weightUnit, height, neck, waist, hip;
+
+        if (currentUnit === 'metric') {
+            height = parseFloat(document.getElementById('bfp-height-cm').value);
+            weight = parseFloat(document.getElementById('bfp-weight-kg').value);
+            neck = parseFloat(document.getElementById('bfp-neck-cm').value);
+            waist = parseFloat(document.getElementById('bfp-waist-cm').value);
+            hip = parseFloat(document.getElementById('bfp-hip-cm').value) || 0;
+            weightUnit = 'kg';
+
+            if (gender === 'male' && waist <= neck) {
+                return showError('For males, waist measurement must be greater than neck measurement.');
+            }
+            if (gender === 'female' && (waist + hip) <= neck) {
+                return showError('For females, the sum of waist and hip must be greater than neck measurement.');
+            }
+
+            if (gender === 'male') {
+                bfp = 495 / (1.0324 - 0.19077 * Math.log10(waist - neck) + 0.15456 * Math.log10(height)) - 450;
+            } else {
+                bfp = 495 / (1.29579 - 0.35004 * Math.log10(waist + hip - neck) + 0.22100 * Math.log10(height)) - 450;
+            }
+        } else { // US units
+            const ft = parseFloat(document.getElementById('bfp-height-ft').value) || 0;
+            const inch = parseFloat(document.getElementById('bfp-height-in').value) || 0;
+            height = (ft * 12) + inch;
+            weight = parseFloat(document.getElementById('bfp-weight-lbs').value);
+            neck = parseFloat(document.getElementById('bfp-neck-in').value);
+            waist = parseFloat(document.getElementById('bfp-waist-in').value);
+            hip = parseFloat(document.getElementById('bfp-hip-in').value) || 0;
+            weightUnit = 'lbs';
+            
+            if (height <= 0) {
+                return showError('Please enter a valid height.');
+            }
+            if (gender === 'male' && waist <= neck) {
+                return showError('For males, waist measurement must be greater than neck measurement.');
+            }
+            if (gender === 'female' && (waist + hip) <= neck) {
+                return showError('For females, the sum of waist and hip must be greater than neck measurement.');
+            }
+            
+            if (gender === 'male') {
+                bfp = 86.010 * Math.log10(waist - neck) - 70.041 * Math.log10(height) + 36.76;
+            } else {
+                bfp = 163.205 * Math.log10(waist + hip - neck) - 97.684 * Math.log10(height) - 78.387;
+            }
+        }
+        
+        if (!isNaN(bfp) && bfp > 0 && !isNaN(weight) && weight > 0) {
+            fatMass = weight * (bfp / 100);
+            leanMass = weight - fatMass;
+
+            bfpResultsEl.innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div><p class="text-[var(--secondary-text)] text-sm">Body Fat %</p><p class="text-[var(--primary-text)] text-3xl font-bold">${bfp.toFixed(1)}%</p></div>
+                    <div><p class="text-[var(--secondary-text)] text-sm">Fat Mass</p><p class="text-[var(--primary-text)] text-3xl font-bold">${fatMass.toFixed(1)} ${weightUnit}</p></div>
+                    <div><p class="text-[var(--secondary-text)] text-sm">Lean Mass</p><p class="text-[var(--primary-text)] text-3xl font-bold">${leanMass.toFixed(1)} ${weightUnit}</p></div>
+                </div>
+            `;
+            bfpResultsEl.classList.remove('hidden');
+        } else {
+            showError('Could not calculate results. Please check your inputs are realistic.');
+        }
+    });
+
+    // Initial setup
+    updateUnits('metric');
+    updateGenderVisibility();
+});
+</script>
+{% endblock %}

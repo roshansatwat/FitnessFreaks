@@ -1,0 +1,300 @@
+{% extends "layout.html" %}
+
+{% block title %}FitnessFreaks – BMI Calculator{% endblock %}
+
+{% block content %}
+    <!-- ======== Hero Section ======== -->
+    <section class="text-center py-12 px-4">
+        <div class="container mx-auto px-4">
+            <h1 class="text-5xl md:text-5xl font-bold text-[var(--primary-text)]">BMI Calculator</h1>
+            <p class="mt-4 max-w-2xl mx-auto text-lg text-[var(--secondary-text)]">Quickly calculate your Body Mass Index.</p>
+        </div>
+    </section>
+
+    <!-- ======== Calculator Section ======== -->
+    <section class="py-12 md:py-12">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <!-- Unit Toggle -->
+            <div class="flex justify-center mb-8">
+                <div class="unit-toggle-bg p-1 rounded-lg inline-flex">
+                    <button id="metric-btn" class="text-[var(--primary-text)] unit-toggle-btn font-semibold px-6 py-2 rounded-md">Metric Units</button>
+                    <button id="us-btn" class="text-[var(--primary-text)] unit-toggle-btn font-semibold px-6 py-2 rounded-md">US Units</button>
+                </div>
+            </div>
+
+            <!-- BMI Calculator Card -->
+            <div class="grid lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-8">
+                    <div class="bg-white backdrop-blur-md border border-[var(--border-color)] rounded-3xl p-8 space-y-8 max-w-6xl mx-auto">
+                        <form id="bmi-form" class="space-y-6">
+                            <div class="min-h-[200px]">
+                                <!-- Metric Inputs -->
+                                <div class="metric-fields space-y-6">
+                                    <div>
+                                        <label for="bmi-weight-kg" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Weight (kg)</label>
+                                        <input type="number" id="bmi-weight-kg" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 70" step="0.1">
+                                    </div>
+                                    <div>
+                                        <label for="bmi-height-cm" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Height (cm)</label>
+                                        <input type="number" id="bmi-height-cm" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 175">
+                                    </div>
+                                </div>
+                                <!-- US Inputs -->
+                                <div class="us-fields hidden space-y-6">
+                                    <div>
+                                        <label for="bmi-weight-lbs" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Weight (lbs)</label>
+                                        <input type="number" id="bmi-weight-lbs" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 155">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-[var(--primary-text)] mb-2">Height</label>
+                                        <div class="flex gap-4">
+                                            <input type="number" id="bmi-height-ft" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="ft">
+                                            <input type="number" id="bmi-height-in" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="in">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pt-2">
+                                <button type="submit" form="bmi-form" class="bg-[var(--accent-blue)] text-white w-full text-center py-4 px-4 font-bold rounded-lg">Calculate BMI</button>
+                            </div>
+                        </form>
+                        <!-- BMI Results -->
+                        <div id="bmi-results" class="results-card hidden p-6 bg-[var(--input-bg)] rounded-2xl text-center space-y-4"></div>
+                    </div>
+                </div>
+                <!-- Did You Know? (takes 4 of 12 columns) -->
+                <div class="lg:col-span-4">
+                    <div class="bg-white border border-[var(--border-color)] rounded-3xl p-8 space-y-6 text-center">
+                        <h2 class="text-2xl font-bold text-[var(--primary-text)]">Did You Know?</h2>
+                        <p class="text-[var(--secondary-text)]">
+                            Your BMI can change throughout the day! You're typically 1-2 pounds lighter in the morning than at night due to food, water, and even gravity affecting your spine length!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQs Section -->
+    <section class="mx-auto px-4 max-w-4xl mb-12">
+        <div class="space-y-4">
+            <!-- Q1 -->
+            <div class="bg-white border border-[var(--border-color)] rounded-lg overflow-hidden shadow">
+            <button class="w-full flex justify-between items-center p-6 text-left text-[var(--primary-text)] font-bold text-xl accordion-btn">
+                FAQs
+                <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+            </button>
+            <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 p-0">
+                <h2 class="px-6 py-4 text-xl font-bold text-[var(--primary-text)]">What is BMI and why should I care?</h2>
+                <p class="px-6 text-[var(--secondary-text)]">
+                    BMI (Body Mass Index) is a quick screening tool that estimates if your weight is in a healthy range for your height. 
+                    It's like a starting point for understanding your health - not the whole story, but a useful first step!
+                </p>
+                <h2 class="px-6 py-4 text-xl font-bold text-[var(--primary-text)]">Is BMI accurate for everyone?</h2>
+                <p class="px-6 text-[var(--secondary-text)]">
+                    Not quite! BMI doesn't distinguish between muscle and fat. So if you're super muscular, you might get a "high" BMI 
+                    even though you're perfectly healthy. It's just one piece of the puzzle.
+                </p>
+                <h2 class="px-6 py-4 text-xl font-bold text-[var(--primary-text)]">I got my BMI result - now what?</h2>
+                <p class="px-6 text-[var(--secondary-text)]">
+                    Great question! Use it as motivation to keep up healthy habits or as a starting point for positive changes. Consider 
+                    tracking your progress over time, and definitely chat with a healthcare pro if you have concerns.
+                </p>
+                <h2 class="px-6 py-4 text-xl font-bold text-[var(--primary-text)]">What if I'm under 18?</h2>
+                <p class="px-6 text-[var(--secondary-text)]">
+                    BMI works differently for kids and teens because they're still growing. If you're under 18, it's best to talk with a doctor 
+                    or school nurse about healthy weight ranges.
+                </p>
+                <h2 class="px-6 py-4 text-xl font-bold text-[var(--primary-text)]">BMI seems outdated - are there better alternatives?</h2>
+                <p class="px-6 pb-4 text-[var(--secondary-text)]">
+                    You're thinking like a true fitness enthusiast! Body fat percentage, waist-to-hip ratio, and how you feel are all 
+                    important too. BMI is just the starting line, not the finish line!
+                </p>
+            </div>
+        </div>
+
+            <!-- Q2 -->
+            <div class="bg-white border border-[var(--border-color)] rounded-lg overflow-hidden shadow">
+            <button class="w-full flex justify-between items-center p-6 text-left text-[var(--primary-text)] font-bold text-xl accordion-btn">
+                BMI table for adults
+                <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+            </button>
+            <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 text-[var(--secondary-text)] p-0">
+                <p class="px-6 pb-4">
+                    To be written.
+                </p>
+            </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="bg-white border border-[var(--border-color)] rounded-lg overflow-hidden shadow">
+                <button class="w-full flex justify-between items-center p-6 text-left text-[var(--primary-text)] font-bold text-xl accordion-btn">
+                    BMI table for children
+                    <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 text-[var(--secondary-text)] p-0">
+                    <p class="px-6 pb-4">
+                        To be written.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="bg-white border border-[var(--border-color)] rounded-lg overflow-hidden shadow">
+                <button class="w-full flex justify-between items-center p-6 text-left text-[var(--primary-text)] font-bold text-xl accordion-btn">
+                    Risks associated with being overweight
+                    <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 text-[var(--secondary-text)] p-0">
+                    <p class="px-6 pb-4">
+                        To be written.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="bg-white border border-[var(--border-color)] rounded-lg overflow-hidden shadow">
+                <button class="w-full flex justify-between items-center p-6 text-left text-[var(--primary-text)] font-bold text-xl accordion-btn">
+                    Risks associated with being underweight.
+                    <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 text-[var(--secondary-text)] p-0">
+                    <p class="px-6 pb-4">
+                        To be written.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const accordionButtons = document.querySelectorAll('.accordion-btn');
+
+    accordionButtons.forEach(button => {
+        button.addEventListener('click', function () {
+            const content = this.nextElementSibling;
+            const icon = this.querySelector('svg');
+
+            // Close all other accordions
+            document.querySelectorAll('.accordion-content').forEach(c => {
+                if (c !== content) {
+                    c.style.maxHeight = null;
+                    c.previousElementSibling.querySelector('svg').classList.remove('rotate-180');
+                }
+            });
+
+            // Toggle the clicked accordion
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                icon.classList.remove('rotate-180');
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+                icon.classList.add('rotate-180');
+            }
+        });
+    });
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // --- Unit Toggle Logic ---
+    const metricBtn = document.getElementById('metric-btn');
+    const usBtn = document.getElementById('us-btn');
+    const metricFields = document.querySelectorAll('.metric-fields');
+    const usFields = document.querySelectorAll('.us-fields');
+    let currentUnit = 'metric';
+
+    function updateUnits(unit) {
+        currentUnit = unit;
+        const metricInputs = document.querySelectorAll('.metric-fields input');
+        const usInputs = document.querySelectorAll('.us-fields input');
+
+        if (unit === 'metric') {
+            metricBtn.classList.add('active');
+            usBtn.classList.remove('active');
+            metricFields.forEach(el => el.classList.remove('hidden'));
+            usFields.forEach(el => el.classList.add('hidden'));
+            metricInputs.forEach(input => input.required = true);
+            usInputs.forEach(input => input.required = false);
+        } else {
+            usBtn.classList.add('active');
+            metricBtn.classList.remove('active');
+            usFields.forEach(el => el.classList.remove('hidden'));
+            metricFields.forEach(el => el.classList.add('hidden'));
+            usInputs.forEach(input => input.required = true);
+            metricInputs.forEach(input => input.required = false);
+        }
+        document.getElementById('bmi-form').reset();
+        document.getElementById('bmi-results').classList.add('hidden');
+    }
+
+    metricBtn.addEventListener('click', () => updateUnits('metric'));
+    usBtn.addEventListener('click', () => updateUnits('us'));
+
+    // --- BMI Calculator Logic ---
+    const bmiForm = document.getElementById('bmi-form');
+    const bmiResultsEl = document.getElementById('bmi-results');
+
+    bmiForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const showError = (message) => {
+            bmiResultsEl.innerHTML = `<p class="text-red-400">${message}</p>`;
+            bmiResultsEl.classList.remove('hidden');
+        };
+
+        let weight, height;
+        if (currentUnit === 'metric') {
+            weight = parseFloat(document.getElementById('bmi-weight-kg').value);
+            height = parseFloat(document.getElementById('bmi-height-cm').value) / 100; // to meters
+            if (isNaN(weight) || isNaN(height) || weight <= 0 || height <= 0) {
+                return showError('Please enter a valid weight and height.');
+            }
+        } else {
+            weight = parseFloat(document.getElementById('bmi-weight-lbs').value);
+            const ft = parseFloat(document.getElementById('bmi-height-ft').value) || 0;
+            const inch = parseFloat(document.getElementById('bmi-height-in').value) || 0;
+            height = (ft * 12) + inch; // to inches
+            if (isNaN(weight) || isNaN(height) || weight <= 0 || height <= 0) {
+                return showError('Please enter a valid weight and height.');
+            }
+        }
+
+        const bmi = (currentUnit === 'metric')
+            ? weight / (height * height)
+            : (703 * weight) / (height * height);
+
+        const bmiPrime = bmi / 25;
+        let classification = 'Normal';
+        if (bmiPrime < 0.74) classification = 'Underweight';
+        else if (bmiPrime >= 1 && bmiPrime < 1.2) classification = 'Overweight';
+        else if (bmiPrime >= 1.2) classification = 'Obese';
+        
+        bmiResultsEl.innerHTML = `
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div><p class="text-[var(--secondary-text)] text-sm">BMI</p><p class="text-[var(--primary-text)] text-3xl font-bold">${bmi.toFixed(1)}</p></div>
+                <div><p class="text-[var(--secondary-text)] text-sm">BMI Prime</p><p class="text-[var(--primary-text)] text-3xl font-bold">${bmiPrime.toFixed(2)}</p></div>
+                <div><p class="text-[var(--secondary-text)] text-sm">Classification</p><p class="text-[var(--primary-text)] text-3xl font-bold">${classification}</p></div>
+            </div>
+        `;
+        bmiResultsEl.classList.remove('hidden');
+    });
+    
+    // Initial setup
+    updateUnits('metric');
+});
+</script>
+{% endblock %}

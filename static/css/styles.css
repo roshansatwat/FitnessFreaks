@@ -1,0 +1,157 @@
+:root {
+    --dark-bg: #0B0F19;
+    --light-bg: #FAFBFC;
+    --primary-text: #19202C;
+    --secondary-text: #64748B;
+    --secondary-text-light: #9CA3AF;
+    --border-color: #E2E8F0;
+    --border-color-light: #F1F3F4;
+    --buttons-bg: #1E90FF;
+    --supplements-tag: #3A98B7;
+    --meal-planning-tag: #3AA44C;
+    --nutrition-tag: #F59E0B;
+    --equipment-tag: #A78BFA;
+    --workouts-tag: #F472B6;
+    --supplements-tag-25: #3A98B740;
+    --meal-planning-tag-25: #3AA44C40;
+    --nutrition-tag-25: #F59E0B40;
+    --equipment-tag-25: #A78BFA40;
+    --workouts-tag-25: #F472B640;
+    --accent-blue: #1E90FF;
+    --accent-cyan: #22d3ee;
+    --electric-blue: #007AFF;
+    --success-green: #34C759;
+    --warm-orange: #FF9500;
+    --input-bg: #F8F9FA;
+    --input-border: #D1D5DB;
+    --newsletter-gradient-start: #0EA5E9;
+    --newsletter-gradient-end: #06B6D4;
+    --warm-orange-10:  #FF95001A;
+    --electric-blue-10: #1E90FF1A;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+}
+
+.fade-in-section {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card-hover {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -2px rgba(0,0,0,0.05);
+}
+
+.card-hover:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.07), 0 4px 6px -4px rgba(0,0,0,0.07);
+}
+
+/* Blogs */
+.feature-card-hover:hover {
+    transform: scale(1.02);
+}
+
+.filter-button {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    color: #232A35;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    border-radius: 9999px;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.filter-button:hover {
+    background-color: #1E90FF;
+    color: #FFFFFF;
+    Border: 1px solid #E2E8F0;
+}
+
+.filter-button.active {
+    background-color: #1E90FF;
+    color: #FFFFFF;
+    Border: 1px solid #1E90FF;
+}
+
+.filter-button.active:hover {
+    background-color: #1E90FF;
+    cursor: default;
+}
+
+/* AI Meal Planner */
+.form-input, .form-select, .form-textarea {
+    border: 1px solid var(--border-color);
+    transition: border-color 0.3s, box-shadow 0.3s;
+    border-radius: 0.5rem;
+}
+
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+    outline: none;
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.3);
+}
+
+.form-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%239ca3af' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.5rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+}
+
+/* BMI Calculator / Fat % Calculator */
+.unit-toggle-bg {
+    background-color: white;
+    border: 1px solid var(--border-color);
+}
+.unit-toggle-btn {
+    transition: background-color 0.3s, color 0.3s;
+}
+.unit-toggle-btn.active {
+    background-color: var(--accent-blue);
+    color: white;
+    font-weight: 600;
+}
+
+.results-card { 
+    transition: opacity 0.5s ease-out;
+}
+
+/* Layout */
+body.menu-open {
+    overflow: hidden;
+}
+
+#main-nav {
+    transition: background-color 0.3s ease-in-out;
+    background-color: var(--dark-bg);
+    color: white;
+    border-bottom: 1px solid var(--border-color);
+    border-color: var(--secondary-text-light)
+}
+
+#mobile-menu {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    background-color: var(--dark-bg);
+    color: white;
+    font-weight: 600;
+    z-index: 50;
+    padding-top: 4.5rem;
+    padding-left: 2.5rem;
+}
+
+#mobile-menu.hidden {
+    opacity: 0;
+    transform: translateX(100%);
+    pointer-events: none;
+}

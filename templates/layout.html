@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}FitnessFreaks{% endblock %}</title>
+
+    <!-- Tailwind CSS v3.4 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+
+</head>
+<body>
+    <!-- Header -->
+    <header id="main-nav" class="sticky top-0 z-50 p-4">
+        <div class="container mx-auto flex justify-between items-center">
+             <a href="{{ url_for('main_page') }}" class="flex items-center text-2xl font-bold">
+                <span class="text-[var(--accent-cyan)]">Fitness</span><span class="text-white">Freaks</span>
+            </a>
+            <div class="flex items-center gap-6">
+                <div class="hidden lg:flex items-center space-x-6 text-sm font-medium">
+                    <a href="{{ url_for('main_page') }}" class="{% if active_page == 'home' %}text-[var(--accent-cyan)] font-medium{% else %}  {% endif %} hover:text-[var(--accent-cyan)] transition-colors">Home</a>
+                    <a href="/meal" class="{% if active_page == 'nutrition' %}text-[var(--accent-cyan)] font-medium{% else %} {% endif %} hover:text-[var(--accent-cyan)] transition-colors">Meal Planner</a>
+                    <a href="/blogs" class="{% if active_page == 'blog' %}text-[var(--accent-cyan)] font-medium{% else %}  {% endif %} hover:text-[var(--accent-cyan)] transition-colors">Blogs</a>
+                    <a href="/bmi" class="{% if active_page == 'about' %}text-[var(--accent-cyan)] font-medium{% else %} {% endif %} hover:text-[var(--accent-cyan)] transition-colors">BMI Calculator</a>
+                    <a href="/fatpercentage" class="{% if active_page == 'fatpercentage' %}text-[var(--accent-cyan)] font-medium{% else %} {% endif %} hover:text-[var(--accent-cyan)] transition-colors">Fat % Calculator</a>
+                </div> 
+            </div>
+                 <button id="mobile-menu-button" class="lg:hidden p-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                 </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 z-40 flex flex-col items-start gap-4 text-2xl hidden transition-all duration-300">
+        <button id="close-menu-button" class="absolute top-5 right-5 text-4xl text-[var(--accent-cyan)] hover:scale-110 transition">&times;</button>
+        <a href="/" class="mobile-menu-link text-left hover:text-[var(--accent-cyan)] transition">Home</a>
+        <a href="/blogs" class="mobile-menu-link hover:text-[var(--accent-cyan)] transition">Blogs</a>
+        <a href="/meal" class="mobile-menu-link hover:text-[var(--accent-cyan)] transition">AI Meal Planner</a>
+        <a href="/fatpercentage" class="mobile-menu-link hover:text-[var(--accent-cyan)] transition">Fat % Calculator</a>
+        <a href="/bmi" class="mobile-menu-link hover:text-[var(--accent-cyan)] transition">BMI Calculator</a>
+    </div>
+    
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+<!-- Footer -->
+<footer class="bg-[var(--dark-bg)]">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-12">
+      <!-- Brand -->
+      <div class="text-center lg:text-left pl-14">
+        <h3 class="text-xl font-bold text-[var(--accent-cyan)]">Fitness<span class="text-white">Freaks</span></h3>
+        <p class="text-[var(--secondary-text-light)] text-sm mt-3 leading-relaxed">
+          Your ultimate resource for science-backed fitness, nutrition, and supplement guidance.
+        </p>
+      </div>
+
+      <!-- Content -->
+      <div class="text-center lg:text-left pl-14">
+        <h4 class="font-semibold mb-4 text-white">Content</h4>
+        <ul class="space-y-3 text-[var(--secondary-text-light)] text-sm">
+          <li><a href="#" class="hover:text-[var(--accent-cyan)] transition-colors">Blog</a></li>
+          <li><a href="#" class="hover:text-[var(--accent-cyan)] transition-colors">Nutrition Guides</a></li>
+          <li><a href="#" class="hover:text-[var(--accent-cyan)] transition-colors">Supplement Reviews</a></li>
+          <li><a href="#" class="hover:text-[var(--accent-cyan)] transition-colors">Meal Plans</a></li>
+        </ul>
+      </div>
+
+      <!-- Tools -->
+      <div class="text-center lg:text-left pl-14">
+        <h4 class="font-semibold mb-4 text-white">Tools</h4>
+        <ul class="space-y-3 text-[var(--secondary-text-light)] text-sm">
+          <li><a href="{{ url_for('bmi_page') }}" class="hover:text-[var(--accent-cyan)] transition-colors">BMI Calculator</a></li>
+          <li><a href="{{ url_for('fatpercentage_page') }}" class="hover:text-[var(--accent-cyan)] transition-colors">Fat Percentage Calculator</a></li>
+          <li><a href="/meal" class="hover:text-[var(--accent-cyan)] transition-colors">Meal Planner</a></li>
+        </ul>
+      </div>
+
+      <!-- Connect -->
+      <div class="text-center lg:text-left pl-14">
+        <h4 class="font-semibold mb-4 text-white">Connect</h4>
+        <ul class="space-y-3 text-[var(--secondary-text-light)] text-sm">
+          <li><a href="#" class="hover:text-[var(--accent-cyan)] transition-colors">Newsletter</a></li>
+          <li><a href="#" class="hover:text-[var(--accent-cyan)] transition-colors">Instagram</a></li>
+          <li><a href="#" class="hover:text-[var(--accent-cyan)] transition-colors">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Newsletter Section -->
+    <div class="max-w-md mx-auto text-center mt-8">
+        <h4 class="font-semibold mb-3 text-white">Newsletter Sign Up</h4>
+        <p class="text-[var(--secondary-text-light)] mb-3 text-sm">Subscribe for the latest tips, guides, and exclusive content.</p>
+        <form action="#" method="POST" class="relative w-full">
+            <input type="email" name="email" placeholder="Enter your email address" class="w-full py-3 pl-4 rounded bg-[var(--input-bg)] border border-[var(--input-border)] text-[var(--primary-text)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-cyan)] transition-colors text-sm" required>
+            <button type="submit" class="absolute right-1 top-1 bottom-1 px-4 py-2 text-sm text-white font-semibold rounded bg-[var(--dark-bg)] hover:bg-[#1e2128] transition-colors">Subscribe</button>
+        </form>
+    </div>
+
+
+    <!-- Footer Bottom -->
+    <div class="border-t border-[var(--secondary-text-light)] mt-6 pt-6 text-center text-[var(--secondary-text-light)] text-sm">
+      <p>&copy; 2024 FitnessFreaks. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- JavaScript for Mobile Menu -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const body = document.body;
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const closeMenuButton = document.getElementById('close-menu-button');
+        const mobileMenuLinks = document.querySelectorAll('.mobile-menu-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('hidden');
+            body.classList.toggle('menu-open');
+        }
+        mobileMenuButton.addEventListener('click', toggleMenu);
+        closeMenuButton.addEventListener('click', toggleMenu);
+        mobileMenuLinks.forEach(link => link.addEventListener('click', toggleMenu));
+    });
+</script>
+    
+<!-- Allow child templates to add their own page-specific scripts -->
+{% block scripts %}{% endblock %}
+</body>
+</html>

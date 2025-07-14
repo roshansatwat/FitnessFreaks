@@ -21,13 +21,13 @@
     <!-- Header -->
     <header id="main-nav" class="sticky top-0 z-50 p-4">
         <div class="container mx-auto flex justify-between items-center">
-             <a href="{{ url_for('main_page') }}" class="flex items-center text-2xl font-bold">
+             <a class="flex items-center text-2xl font-bold">
                 <span class="text-[var(--accent-cyan)]">Fitness</span><span class="text-white">Freaks</span>
             </a>
             <div class="flex items-center gap-6">
                 <div class="hidden lg:flex items-center space-x-6 text-sm font-medium">
-                    <a href="{{ url_for('main_page') }}" class="{% if active_page == 'home' %}text-[var(--accent-cyan)] font-medium{% else %}  {% endif %} hover:text-[var(--accent-cyan)] transition-colors">Home</a>
-                    <a href="/meal" class="{% if active_page == 'nutrition' %}text-[var(--accent-cyan)] font-medium{% else %} {% endif %} hover:text-[var(--accent-cyan)] transition-colors">Meal Planner</a>
+                    <a href="/" class="{% if active_page == 'home' %}text-[var(--accent-cyan)] font-medium{% else %}  {% endif %} hover:text-[var(--accent-cyan)] transition-colors">Home</a>
+                    <a href="/meal" class="{% if active_page == 'nutrition' %}text-[var(--accent-cyan)] font-medium{% else %} {% endif %} hover:text-[var(--accent-cyan)] transition-colors">AI Meal Planner</a>
                     <a href="/blogs" class="{% if active_page == 'blog' %}text-[var(--accent-cyan)] font-medium{% else %}  {% endif %} hover:text-[var(--accent-cyan)] transition-colors">Blogs</a>
                     <a href="/bmi" class="{% if active_page == 'about' %}text-[var(--accent-cyan)] font-medium{% else %} {% endif %} hover:text-[var(--accent-cyan)] transition-colors">BMI Calculator</a>
                     <a href="/fatpercentage" class="{% if active_page == 'fatpercentage' %}text-[var(--accent-cyan)] font-medium{% else %} {% endif %} hover:text-[var(--accent-cyan)] transition-colors">Fat % Calculator</a>
@@ -56,7 +56,7 @@
 
 <!-- Footer -->
 <footer class="bg-[var(--dark-bg)]">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-4">
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-12">
       <!-- Brand -->
       <div class="text-center lg:text-left pl-14">
@@ -70,10 +70,7 @@
       <div class="text-center lg:text-left pl-14">
         <h4 class="font-semibold mb-4 text-white">Content</h4>
         <ul class="space-y-3 text-[var(--secondary-text-light)] text-sm">
-          <li><a href="#" class="hover:text-[var(--accent-cyan)] transition-colors">Blog</a></li>
-          <li><a href="#" class="hover:text-[var(--accent-cyan)] transition-colors">Nutrition Guides</a></li>
-          <li><a href="#" class="hover:text-[var(--accent-cyan)] transition-colors">Supplement Reviews</a></li>
-          <li><a href="#" class="hover:text-[var(--accent-cyan)] transition-colors">Meal Plans</a></li>
+          <li><a href="/blogs" class="hover:text-[var(--accent-cyan)] transition-colors">Blogs</a></li>
         </ul>
       </div>
 
@@ -81,9 +78,9 @@
       <div class="text-center lg:text-left pl-14">
         <h4 class="font-semibold mb-4 text-white">Tools</h4>
         <ul class="space-y-3 text-[var(--secondary-text-light)] text-sm">
-          <li><a href="{{ url_for('bmi_page') }}" class="hover:text-[var(--accent-cyan)] transition-colors">BMI Calculator</a></li>
-          <li><a href="{{ url_for('fatpercentage_page') }}" class="hover:text-[var(--accent-cyan)] transition-colors">Fat Percentage Calculator</a></li>
-          <li><a href="/meal" class="hover:text-[var(--accent-cyan)] transition-colors">Meal Planner</a></li>
+          <li><a href="/meal" class="hover:text-[var(--accent-cyan)] transition-colors">AI Meal Planner</a></li>
+          <li><a href="/fatpercentage" class="hover:text-[var(--accent-cyan)] transition-colors">BMI Calculator</a></li>
+          <li><a href="/bmi" class="hover:text-[var(--accent-cyan)] transition-colors">Fat Percentage Calculator</a></li>
         </ul>
       </div>
 
@@ -100,23 +97,24 @@
 
     <!-- Newsletter Section -->
     <div class="max-w-md mx-auto text-center mt-8">
-        <h4 class="font-semibold mb-3 text-white">Newsletter Sign Up</h4>
-        <p class="text-[var(--secondary-text-light)] mb-3 text-sm">Subscribe for the latest tips, guides, and exclusive content.</p>
-        <form action="#" method="POST" class="relative w-full">
-            <input type="email" name="email" placeholder="Enter your email address" class="w-full py-3 pl-4 rounded bg-[var(--input-bg)] border border-[var(--input-border)] text-[var(--primary-text)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-cyan)] transition-colors text-sm" required>
-            <button type="submit" class="absolute right-1 top-1 bottom-1 px-4 py-2 text-sm text-white font-semibold rounded bg-[var(--dark-bg)] hover:bg-[#1e2128] transition-colors">Subscribe</button>
+        <h4 class="font-semibold text-white">Newsletter Sign Up</h4>
+        <p class="text-[var(--secondary-text-light)] py-2 text-sm">Subscribe for the latest tips, guides, and exclusive content.</p>
+        <form action="#" method="POST" id="newsletter-form" class="relative w-full">
+            <input type="email" name="email" placeholder="Enter your email address" class="w-full pl-4 py-3 rounded bg-[var(--input-bg)] border border-[var(--input-border)] text-[var(--primary-text)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-cyan)] transition-colors text-sm" required>
+            <button type="submit" class="absolute right-1 top-1 bottom-1 px-4 py-2 text-sm text-white font-semibold rounded bg-[var(--dark-bg)] hover:bg-black/70 transition-colors">Subscribe</button>
         </form>
+        <p id="newsletter-message" class="text-[var(--success-green)] text-sm py-2"></p>
     </div>
 
-
     <!-- Footer Bottom -->
-    <div class="border-t border-[var(--secondary-text-light)] mt-6 pt-6 text-center text-[var(--secondary-text-light)] text-sm">
+    <div class="border-t border-[var(--secondary-text-light)] pt-4 text-center text-[var(--secondary-text-light)] text-sm">
       <p>&copy; 2024 FitnessFreaks. All rights reserved.</p>
     </div>
   </div>
 </footer>
 
 <!-- JavaScript for Mobile Menu -->
+<script src="/static/js/main.js"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         const body = document.body;

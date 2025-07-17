@@ -6,17 +6,18 @@ def init_db():
     c.execute('''
         CREATE TABLE IF NOT EXISTS subscribers (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            email TEXT NOT NULL UNIQUE
+            email TEXT UNIQUE NOT NULL,
+            timezone TEXT
         )
     ''')
     conn.commit()
     conn.close()
 
-def add_subscriber(email):
+def add_subscriber(email, timezone):
     conn = sqlite3.connect('newsletter.db')
     c = conn.cursor()
     try:
-        c.execute('INSERT INTO subscribers (email) VALUES (?)', (email,))
+        c.execute('INSERT INTO subscribers (email, timezone) VALUES (?, ?)', (email, timezone))
         conn.commit()
         return True
     except sqlite3.IntegrityError:

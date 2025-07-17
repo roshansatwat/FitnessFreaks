@@ -1,6 +1,7 @@
 from flask import Flask 
 from dotenv import load_dotenv
 from utils.database import init_db
+from flask_cors import CORS
 import os 
 
 load_dotenv()

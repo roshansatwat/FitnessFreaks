@@ -4,6 +4,7 @@ document.getElementById("newsletter-form").addEventListener("submit", async func
     const emailInput = this.querySelector('input[name="email"]');
     const messageEl = document.getElementById("newsletter-message");
     const email = emailInput.value.trim();
+    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
     if (!email) {
         messageEl.textContent = "Please enter an email address.";
@@ -16,7 +17,7 @@ document.getElementById("newsletter-form").addEventListener("submit", async func
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({ email: email })
+            body: JSON.stringify({ email: email, timezone: timezone }) // ✅ timezone included here
         });
 
         const result = await response.json();

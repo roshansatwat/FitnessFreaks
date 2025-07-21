@@ -23,6 +23,7 @@ jiter==0.10.0
 MarkupSafe==3.0.2
 msgspec==0.19.0
 openai==1.97.0
+gunicorn==21.2.0
 pydantic==2.11.7
 pydantic_core==2.33.2
 python-dotenv==1.1.1

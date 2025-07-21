@@ -1,9 +1,19 @@
 from flask import Blueprint, render_template, redirect, request, jsonify
+from flask_cors import CORS, cross_origin
+from dotenv import load_dotenv
+import os
 from utils.validations import validate_meal_planner_input
+
+load_dotenv()
+
+allowed_origins=[
+    "http://127.0.0.1:5000"
+]
 
 bp = Blueprint('meal_routes', __name__)
 
 @bp.route('/api/meal-planner', methods=['POST'])
+@cross_origin(origins=allowed_origins)
 def generate_meal_plan():
     data = request.get_json()
 

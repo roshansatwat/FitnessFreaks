@@ -2,13 +2,7 @@ import psycopg2
 import os
 
 def get_connection():
-    return psycopg2.connect(
-        dbname=os.environ.get("PGDATABASE"),
-        user=os.environ.get("PGUSER"),
-        password=os.environ.get("PGPASSWORD"),
-        host=os.environ.get("PGHOST"),
-        port=os.environ.get("PGPORT")
-    )
+    return psycopg2.connect(os.environ.get("PG_DATABASE_URL"))
 
 # Removed init_db (handled manually in production)
 

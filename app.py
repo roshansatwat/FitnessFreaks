@@ -1,11 +1,11 @@
 from flask import Flask 
 from dotenv import load_dotenv
-from utils.database import init_db
+# from utils.database import init_db  # Removed for PostgreSQL migration
 from flask_cors import CORS
 import os 
 
 load_dotenv()
-init_db()
+# init_db()  # Removed for PostgreSQL migration
 
 # Create flask app
 app = Flask(__name__)

@@ -16,7 +16,7 @@ def subscribe_newsletter():
     email = data.get('email') if data else None
     timezone  = data.get('timezone') if data else None
 
-    ip_address = "161.2.162.39"
+    ip_address = request.headers.get('X-Forwarded-For', request.remote_addr)
     location = get_geolocation(ip_address)
 
     print(email, location['country'], location['city'], timezone)

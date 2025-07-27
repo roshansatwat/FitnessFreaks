@@ -1,8 +1,10 @@
 from flask import Blueprint, render_template, redirect, request, jsonify
 from flask_cors import CORS, cross_origin
 from dotenv import load_dotenv
-import os
 from utils.validations import validate_meal_planner_input
+from utils.openai_api import call_openai
+from utils.formatter import build_meal_plan_prompt 
+from utils.ai_helpers import get_geolocation, calculate_macros  # Fixed import
 
 load_dotenv()
 
@@ -16,28 +18,79 @@ bp = Blueprint('meal_routes', __name__)
 @cross_origin(origins=allowed_origins)
 def generate_meal_plan():
     data = request.get_json()
+    ip_address = request.headers.get('X-Forwarded-For', request.remote_addr)
+    location = get_geolocation(ip_address)
+    data['country'] = location['country']
 
-    # Step 1: Validate input
-    is_valid, errors_or_cleaned_data = validate_meal_planner_input(data)
+    result = validate_meal_planner_input(data)
+    is_valid = result.get('success')
+    errors_or_cleaned_data = result.get('errors') if not is_valid else result.get('data')
 
+    print(is_valid, errors_or_cleaned_data)
+
+    try:
+        target_macros = calculate_macros(
+            int(data['age']),
+            data['gender']['value'],
+            float(data.get('height')),
+            data['height_unit']['value'],
+            float(data.get('weight')),
+            data['weight_unit']['value'],
+            data['current_activity_level']['value'],
+            data['main_goal']['value'],
+        )
+    except Exception as e:
+        return jsonify({
+            "success": False,
+            "errors": {"macros": f"Error calculating macros: {str(e)}"}
+        }), 400
+
+    data['target_calories'] = target_macros.get('calories')
+    data['target_protein'] = target_macros.get('target_protein')
+    data['target_carbs'] = target_macros.get('target_carbs')
+    data['target_fats'] = target_macros.get('target_fats')
+
+    print(result, is_valid, errors_or_cleaned_data)
     if not is_valid:
         return jsonify({
             "success": False,
             "errors": errors_or_cleaned_data
         }), 400
+    
+    cleaned_data = data
 
-    cleaned_data = errors_or_cleaned_data
+    prompt = build_meal_plan_prompt(cleaned_data)
+    print(f"Generated prompt: {prompt}")
 
-    # Step 2: (To be done) Send cleaned_data to OpenAI API
-    # prompt = build_prompt(cleaned_data)
-    # response = call_openai(prompt)
+    try:
+        ai_response = call_openai(prompt)
+        print(f"AI response: {ai_response}")
+        import json
+        import re
+        try:
+            # Try to extract the first {...} or [...] block from the response
+            match = re.search(r'({[\s\S]*})|(\[[\s\S]*\])', ai_response)
+            if match:
+                plan_dict = json.loads(match.group(0))
+            else:
+                raise ValueError("No JSON object found in AI response.")
+            print(f"Parsed AI response: {plan_dict}")
+        except Exception as e:
+            return jsonify({
+                "success": False,
+                "message": f"AI response could not be parsed: {str(e)}"
+            }), 500
+        return jsonify({
+            "success": True,
+            "message": "Meal plan generated successfully.",
+            "response": plan_dict
+        }), 200
+    except Exception as e:
+        return jsonify({
+            "success": False,
+            "message": f"Error generating meal plan: {str(e)}"
+        }), 500
 
-    # Step 3: (For now, just return the cleaned data for testing)
-    return jsonify({
-        "success": True,
-        "message": "Validation successful. Meal plan generation to be implemented.",
-        "data": cleaned_data
-    }), 200
 
 @bp.route('/meal', methods=['GET', 'POST'])
 def meals_page():

@@ -19,7 +19,6 @@ def subscribe_newsletter():
     ip_address = request.headers.get('X-Forwarded-For', request.remote_addr)
     location = get_geolocation(ip_address)
 
-    print(email, location['country'], location['city'], timezone)
     existing_emails = set(get_all_emails())
     is_valid, result = validate_user_email(email, existing_emails)
 

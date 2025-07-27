@@ -3,7 +3,7 @@
 {% block title %}AI Meal Planner — Fitness Freaks{% endblock %}
 
 {% block content %}
-<main class="container mx-auto px-4 py-12 sm:py-16 max-w-4xl">
+<main class="px-4 py-12 sm:py-16 bg-[var(--light-bg)]">
     <!-- Page Header Section -->
     <section class="text-center mb-12">
         <h1 class="text-4xl sm:text-5xl font-bold text-var(--primary-text)">
@@ -13,14 +13,14 @@
             Get your personalized meal plan powered by AI
         </p>
     </section>
-    <!-- Input Form Section -->
-    <section class="bg-white rounded-2xl p-6 md:p-8 mb-8 border border-[var(--border-color)]">
-        <form id="mealPlanForm" class="space-y-6">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pb-10">
-                <!-- Fitness & Activity Heading -->
+    <!-- Input Form Section (all steps in one form) -->
+    <form id="mealPlanForm" class="space-y-6">
+        <section class="bg-white mx-auto max-w-4xl rounded-2xl p-6 md:p-8 mb-6 border border-[var(--border-color)]">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pb-6">
+                <!-- Step 1 Heading -->
                 <div class="col-span-1 md:col-span-2 py-2">
-                    <h2 class="text-xl font-semibold text-center text-[var(--primary-text)]">Tell us about YOU!</h2>
-                    <p class="text-sm text-center text-[var(--secondary-text)]">Let's get to know you so we can create the perfect meal plan</p>
+                    <h1 class="text-4xl text-[var(--primary-text)] mb-2 text-center font-bold">Step 1</h1>
+                    <h2 class="text-2xl font-semibold text-center mb-2 text-[var(--secondary-text)]">About You</h2>
                 </div>
                 <!-- Age -->
                 <div>
@@ -41,7 +41,7 @@
                     <label for="height" class="block text-sm font-medium mb-2 text-[var(--secondary-text)]">Height</label>
                     <div class="flex gap-2">
                         <input type="number" id="height" name="height" min="100" max="250" required class="bg-[var(--input-bg)] border-[var(--input-border)] flex-1 px-4 py-3 form-input" placeholder="e.g., 175">
-                        <select id="heightUnit" name="heightUnit" required class="bg-[var(--input-bg)] border-[var(--input-border)] px-5 py-3 form-select appearance-none">
+                        <select id="height_unit" name="height_unit" required class="bg-[var(--input-bg)] border-[var(--input-border)] px-5 py-3 form-select appearance-none">
                             <option value="cm">cm</option>
                             <option class="pr-8" value="inches">inches</option>
                         </select>
@@ -49,10 +49,10 @@
                 </div>
                 <!-- Weight -->
                 <div>
-                    <label for="weight" class="block text-sm font-medium mb-2 text-[var(--secondary-text)]">Current Weight</label>
+                    <label for="weight_unit" class="block text-sm font-medium mb-2 text-[var(--secondary-text)]">Current Weight</label>
                     <div class="flex gap-2">
                         <input type="number" id="weight" name="weight" min="30" max="300" required class="bg-[var(--input-bg)] border-[var(--input-border)] flex-1 px-4 py-3 form-input" placeholder="e.g., 75">
-                        <select id="weightUnit" name="weightUnit" required class="bg-[var(--input-bg)] border-[var(--input-border)] px-4 py-3 pr-8 form-select appearance-none">
+                        <select id="weight_unit" name="weight_unit" required class="bg-[var(--input-bg)] border-[var(--input-border)] px-4 py-3 pr-8 form-select appearance-none">
                             <option value="kg">kg</option>
                             <option value="lbs">lbs</option>
                         </select>
@@ -74,15 +74,10 @@
                     <label for="goal_weight_timeframe" class="block text-sm font-medium mb-2 text-[var(--secondary-text)]">When do you want to reach your goal? (In Months)</label>
                     <input type="number" id="goal_weight_timeframe" name="goal_weight_timeframe" min="1" max="36" required class="bg-[var(--input-bg)] border-[var(--input-border)] w-full px-4 py-3 form-input" placeholder="e.g., 12">
                 </div>
-                <!-- Fitness & Activity Heading -->
-                <div class="col-span-1 md:col-span-2 py-2">
-                    <h2 class="text-xl font-semibold text-center text-[var(--primary-text)]">Your Fitness Journey</h2>
-                    <p class="text-sm text-center text-[var(--secondary-text)]">Help us match meals to your activity level</p>
-                </div>
                 <!-- Activity Level -->
                 <div>
-                    <label for="current_activity_Level" class="block text-sm font-medium mb-2 text-[var(--secondary-text)]">Current Activity Level</label>
-                    <select id="current_activity_Level" name="current_activity_Level" required class="bg-[var(--input-bg)] border-[var(--input-border)] w-full px-4 py-3 form-select appearance-none">
+                    <label for="current_activity_level" class="block text-sm font-medium mb-2 text-[var(--secondary-text)]">Current Activity Level</label>
+                    <select id="current_activity_level" name="current_activity_level" required class="bg-[var(--input-bg)] border-[var(--input-border)] w-full px-4 py-3 form-select appearance-none">
                         <option value="select_activity_level">Select Activity Level</option>
                         <option value="couch_potato">Couch Potato (Little to no exercise)</option>
                         <option value="weekend_warrior">Weekend Warrior (Exercise 1-2 times per week)</option>
@@ -105,10 +100,14 @@
                         <option value="get_competition_ready">Get competition/event ready</option>
                     </select>
                 </div>
-                <!-- Meal Preferences Heading -->
+            </div>
+        </section>
+        <section class="bg-white mx-auto max-w-4xl rounded-2xl p-6 md:p-8 mb-6 border border-[var(--border-color)]">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pb-10">       
+                <!-- Step 2 Heading -->
                 <div class="col-span-1 md:col-span-2 py-2">
-                    <h2 class="text-xl font-semibold text-center text-[var(--primary-text)]">Your Food Style</h2>
-                    <p class="text-sm text-center text-[var(--secondary-text)]">Everyone has a unique relationship with food - tell us yours</p>
+                    <h1 class="text-4xl text-[var(--primary-text)] mb-2 text-center font-bold">Step 2</h1>
+                    <h2 class="text-2xl font-semibold text-center mb-2 text-[var(--secondary-text)]">Your Eating Style</h2>
                 </div>
                 <!-- Food Choices -->
                 <div>
@@ -138,11 +137,6 @@
                         <option value="gluten_free">Gluten-free - Avoiding wheat and gluten</option>
                     </select>
                 </div>
-                <!-- Taste Preferences Heading -->
-                <div class="col-span-1 md:col-span-2 py-2">
-                    <h2 class="text-xl font-semibold text-center text-[var(--primary-text)]">Your Taste Preferences</h2>
-                    <p class="text-sm text-center text-[var(--secondary-text)]">The fun part - what makes your taste buds happy</p>
-                </div>
                 <!-- Cuisine Preference -->
                 <div>
                     <label for="cuisine_preference" class="block text-sm font-medium mb-2 text-[var(--secondary-text)]">Cuisine Preference</label>
@@ -168,10 +162,14 @@
                         <option value="5">5+ small meals - Frequent eating throughout day</option>
                     </select>
                 </div>
-                <!-- Your Kitchen Reality Heading -->
+            </div>
+        </section> 
+        <section class="bg-white mx-auto max-w-4xl rounded-2xl p-6 md:p-8 mb-6 border border-[var(--border-color)]">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pb-10">     
+                <!-- Step 3 Heading -->
                 <div class="col-span-1 md:col-span-2 py-2">
-                    <h2 class="text-xl font-semibold text-center text-[var(--primary-text)]">Your Kitchen Reality</h2>
-                    <p class="text-sm text-center text-[var(--secondary-text)]">Let's be real about your cooking situation</p>
+                    <h1 class="text-4xl text-[var(--primary-text)] mb-2 text-center font-bold">Step 3</h1>
+                    <h2 class="text-2xl font-semibold text-center mb-2 text-[var(--secondary-text)]">Your Meal Prep Style</h2>
                 </div>
                 <!-- Cooking Skill Level -->
                 <div>
@@ -194,45 +192,6 @@
                         <option value="free_time">Lots of free time - Meal prep can be a hobby</option>
                     </select>
                 </div> 
-                <!-- Health & Restrictions Heading -->
-                <div class="col-span-1 md:col-span-2 py-2">
-                    <h2 class="text-xl font-semibold text-center text-[var(--primary-text)]">Health & Restrictions</h2>
-                    <p class="text-sm text-center text-[var(--secondary-text)]">Help us keep you safe and comfortable</p>
-                </div>
-                <!-- Health Considerations? -->
-                <div>
-                    <label for="health_considerations" class="block text-sm font-medium mb-2 text-[var(--secondary-text)]">Any Health Considerations?</label>
-                    <select id="health_considerations" name="health_considerations" required class="bg-[var(--input-bg)] border-[var(--input-border)] w-full px-4 py-3 form-select appearance-none">
-                        <option value="none">None</option>
-                        <option value="diabetes">Diabetes (Type 1 or 2)</option>
-                        <option value="high_blood_pressure">High blood pressure</option>
-                        <option value="high_cholesterol">High cholesterol</option>
-                        <option value="digestive_issues">Digestive issues (IBS, acid reflux, etc.)</option>
-                        <option value="thyroid_conditions">Thyroid conditions</option>
-                        <option value="pcos">PCOS or hormonal issues</option>
-                        <option value="eating_disorder">Eating disorder recovery</option>
-                    </select>
-                </div> 
-                <!-- Foods You Absolutely Can't/Won't Eat: -->
-                <div>
-                    <label for="foods_to_avoid" class="block text-sm font-medium mb-2 text-[var(--secondary-text)]">Foods You Absolutely Can't/Won't Eat</label>
-                    <input type="text" id="foods_to_avoid" name="foods_to_avoid" class="bg-[var(--input-bg)] border-[var(--input-border)] w-full px-4 py-3 form-input" placeholder="e.g., peanuts (allergy), shellfish, broccoli (just hate it)">
-                </div>
-                <!-- Must Have Food Items -->
-                <div>
-                    <label for="must_have_foods" class="block text-sm font-medium mb-2 text-[var(--secondary-text)]">Foods You MUST Have</label>
-                    <input type="text" id="must_have_foods" name="must_have_foods" class="bg-[var(--input-bg)] border-[var(--input-border)] w-full px-4 py-3 form-input" placeholder="e.g., rice with every meal, morning coffee, chicken">
-                </div>
-                <!-- Allergies or Restrictions -->
-                <div>
-                    <label for="allergies" class="block text-sm font-medium mb-2 text-[var(--secondary-text)]">Allergies or Dietary Restrictions</label>
-                    <textarea id="allergies" name="allergies" rows="1" placeholder="e.g., Peanuts, Shellfish" class="bg-[var(--input-bg)] border-[var(--input-border)] w-full px-4 py-3 form-textarea resize-none"></textarea>
-                </div>
-                <!-- Your Life Style Heading -->
-                <div class="col-span-1 md:col-span-2 py-2">
-                    <h2 class="text-xl font-semibold text-center text-[var(--primary-text)]">Your Lifestyle</h2>
-                    <p class="text-sm text-center text-[var(--secondary-text)]">Last few questions to perfect your plan</p>
-                </div>
                 <!-- Budget Comfort Level -->
                 <div>
                     <label for="budget_comfort_level" class="block text-sm font-medium mb-2 text-[var(--secondary-text)]">Budget Comfort Level</label>
@@ -255,39 +214,81 @@
                     </select>
                 </div> 
             </div>
-            <!-- Current Meals Heading -->
-            <div class="col-span-1 md:col-span-2 py-2">
-                <h2 class="text-xl font-semibold text-center text-[var(--primary-text)]">What does your eating day actually look like?</h2>
-                <p class="text-sm text-center text-[var(--secondary-text)]">Help us understand your current routine so we can improve it</p>
+        </section> 
+        <section class="bg-white mx-auto max-w-4xl rounded-2xl p-6 md:p-8 mb-6 border border-[var(--border-color)]">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pb-10">
+                 <!-- Step 4 Heading --> 
+                <div class="col-span-1 md:col-span-2 py-2">
+                    <h1 class="text-4xl text-[var(--primary-text)] mb-2 text-center font-bold">Step 4</h1>
+                    <h2 class="text-2xl font-semibold text-center mb-2 text-[var(--secondary-text)]">Health & Habits</h2>
+                </div>
+                <!-- Allergies or Restrictions -->
+                <div>
+                    <label for="allergies" class="block text-sm font-medium mb-2 text-[var(--secondary-text)]">Allergies or Dietary Restrictions</label>
+                    <textarea id="allergies" name="allergies" rows="1" placeholder="e.g., Peanuts, Shellfish" class="bg-[var(--input-bg)] border-[var(--input-border)] w-full px-4 py-3 form-textarea resize-none"></textarea>
+                </div>
+                <!-- Foods You Absolutely Can't/Won't Eat: -->
+                <div>
+                    <label for="foods_to_avoid" class="block text-sm font-medium mb-2 text-[var(--secondary-text)]">Foods You Absolutely Can't/Won't Eat</label>
+                    <input type="text" id="foods_to_avoid" name="foods_to_avoid" class="bg-[var(--input-bg)] border-[var(--input-border)] w-full px-4 py-3 form-input" placeholder="e.g., peanuts (allergy), shellfish, broccoli (just hate it)">
+                </div>
+                <!-- Must Have Food Items -->
+                <div>
+                    <label for="must_have_foods" class="block text-sm font-medium mb-2 text-[var(--secondary-text)]">Foods You MUST Have</label>
+                    <input type="text" id="must_have_foods" name="must_have_foods" class="bg-[var(--input-bg)] border-[var(--input-border)] w-full px-4 py-3 form-input" placeholder="e.g., rice with every meal, morning coffee, chicken">
+                </div>
+                <!-- Health Considerations? -->
+                <div>
+                    <label for="health_considerations" class="block text-sm font-medium mb-2 text-[var(--secondary-text)]">Any Health Considerations?</label>
+                    <select id="health_considerations" name="health_considerations" required class="bg-[var(--input-bg)] border-[var(--input-border)] w-full px-4 py-3 form-select appearance-none">
+                        <option value="none">None</option>
+                        <option value="diabetes">Diabetes (Type 1 or 2)</option>
+                        <option value="high_blood_pressure">High blood pressure</option>
+                        <option value="high_cholesterol">High cholesterol</option>
+                        <option value="digestive_issues">Digestive issues (IBS, acid reflux, etc.)</option>
+                        <option value="thyroid_conditions">Thyroid conditions</option>
+                        <option value="pcos">PCOS or hormonal issues</option>
+                        <option value="eating_disorder">Eating disorder recovery</option>
+                    </select>
+                </div> 
             </div>
-                <!-- Breakfast, Lunch, Dinner Snack 1, Snack 2 -->
-            <div class="col-span-1 md:col-span-2 space-y-2">
-                <h2 class="text-xl font-semibold text-center text-[var(--primary-text)]">Breakfast</h2>
-                <textarea id="breakfast" name="breakfast" required class="block mx-auto bg-[var(--input-bg)] border-[var(--input-border)] w-full max-w-xl px-4 py-3 form-input resize-none" placeholder="Your Breakfast"></textarea>
-                <h2 class="text-xl font-semibold text-center text-[var(--primary-text)]">Lunch</h2>
-                <textarea id="lunch" name="lunch" required class="block mx-auto bg-[var(--input-bg)] border-[var(--input-border)] max-w-xl w-full px-4 py-3 form-input resize-none" placeholder="Your Lunch"></textarea>
-                <h2 class="text-xl font-semibold text-center text-[var(--primary-text)]">Dinner</h2>
-                <textarea id="dinner" name="dinner" required class="block mx-auto bg-[var(--input-bg)] border-[var(--input-border)] max-w-xl w-full px-4 py-3 form-input resize-none" placeholder="Your Dinner"></textarea>
-                <h2 class="text-xl font-semibold text-center text-[var(--primary-text)]">Snack 1</h2>
-                <textarea id="snack1" name="snack1" required class="block mx-auto bg-[var(--input-bg)] border-[var(--input-border)] max-w-xl w-full px-4 py-3 form-input resize-none" placeholder="Your Snack 1"></textarea>
-                <h2 class="text-xl font-semibold text-center text-[var(--primary-text)]">Snack 2</h2>
-                <textarea id="snack2" name="snack2" required class="block mx-auto bg-[var(--input-bg)] border-[var(--input-border)] max-w-xl w-full px-4 py-3 form-input resize-none" placeholder="Your Snack 2"></textarea>
+        </section> 
+        <section class="bg-white mx-auto max-w-4xl rounded-2xl p-6 md:p-8 border border-[var(--border-color)]">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pb-10"> 
+                <!-- Step 5 Heading -->
+                <div class="col-span-1 md:col-span-2 py-2">
+                    <h1 class="text-4xl text-[var(--primary-text)] mb-2 text-center font-bold">Step 5</h1>
+                    <h2 class="text-2xl font-semibold text-center mb-2 text-[var(--secondary-text)]">Your Current Eating Pattern</h2>
+                </div>
+                    <!-- Breakfast, Lunch, Dinner Snack 1, Snack 2 -->
+                <div class="col-span-1 md:col-span-2 space-y-2">
+                    <h2 class="text-xl font-semibold text-center text-[var(--primary-text)]">Breakfast</h2>
+                    <textarea id="breakfast" name="breakfast" required class="block mx-auto bg-[var(--input-bg)] border-[var(--input-border)] w-full max-w-xl px-4 py-3 form-input resize-none" placeholder="Your Breakfast"></textarea>
+                    <h2 class="text-xl font-semibold text-center text-[var(--primary-text)]">Lunch</h2>
+                    <textarea id="lunch" name="lunch" required class="block mx-auto bg-[var(--input-bg)] border-[var(--input-border)] max-w-xl w-full px-4 py-3 form-input resize-none" placeholder="Your Lunch"></textarea>
+                    <h2 class="text-xl font-semibold text-center text-[var(--primary-text)]">Dinner</h2>
+                    <textarea id="dinner" name="dinner" required class="block mx-auto bg-[var(--input-bg)] border-[var(--input-border)] max-w-xl w-full px-4 py-3 form-input resize-none" placeholder="Your Dinner"></textarea>
+                    <h2 class="text-xl font-semibold text-center text-[var(--primary-text)]">Snack 1</h2>
+                    <textarea id="snack1" name="snack1" required class="block mx-auto bg-[var(--input-bg)] border-[var(--input-border)] max-w-xl w-full px-4 py-3 form-input resize-none" placeholder="Your Snack 1"></textarea>
+                    <h2 class="text-xl font-semibold text-center text-[var(--primary-text)]">Snack 2</h2>
+                    <textarea id="snack2" name="snack2" required class="block mx-auto bg-[var(--input-bg)] border-[var(--input-border)] max-w-xl w-full px-4 py-3 form-input resize-none" placeholder="Your Snack 2"></textarea>
+                </div>
             </div>
-            <!-- CTA Button -->
-            <div class="text-center pt-4">
-                <button type="submit" id="generate-btn" class="bg-[var(--accent-blue)] text-white px-8 py-4 rounded-xl font-semibold text-lg flex items-center justify-center w-full max-w-xs mx-auto">
-                    Create My Meal Plan!
-                </button>
-            </div>
-        </form>
-    </section>
+        </section>
+        <!-- CTA Button -->
+        <div class="text-center pb-4">
+            <button type="submit" id="generate-btn" class="bg-[var(--accent-blue)] text-white px-8 py-4 rounded-xl font-semibold text-lg flex items-center justify-center w-full max-w-xs mx-auto">
+                Create My Meal Plan!
+            </button>
+        </div>
+    </form>
     <!-- Loading State -->
     <div id="loadingState" class="hidden text-center py-12">
         <div class="inline-block spinner rounded-full h-12 w-12 border-b-2 border-[var(--accent-cyan)] mb-4"></div>
         <p class="text-[var(--secondary-text)]">Generating your personalized meal plan...</p>
     </div>
     <!-- Results Display Section -->
-    <section id="resultsSection" class="hidden mb-8">
+    <section id="resultsSection" class="hidden mx-auto max-w-4xl mb-8">
         <div class="bg-white rounded-2xl p-6 md:p-8 border border-[var(--border-color)]">
             <h2 class="text-3xl font-bold mb-6 text-center text-[var(--primary-text)]">Your Personalized Meal Plan</h2>
             <div id="mealPlanResults" class="space-y-6">
@@ -296,7 +297,7 @@
         </div>
     </section>
     <!-- FAQs Section -->
-    <section class="mx-auto">
+    <section class="mx-auto max-w-4xl">
     <div class="space-y-4">
         <!-- Q1 -->
         <div class="bg-white border border-[var(--border-color)] rounded-lg overflow-hidden shadow">
@@ -394,6 +395,139 @@
 
 {% block scripts %}
 <script>
+document.getElementById("mealPlanForm").addEventListener("submit", async function (e) {
+  e.preventDefault();
+
+  // Show loading state
+  document.getElementById("loadingState").classList.remove("hidden");
+  document.getElementById("resultsSection").classList.add("hidden");
+
+  const formData = new FormData(this);
+  const data = {};
+  for (const [key, value] of formData.entries()) {
+    const element = this.elements[key];
+    if (element && element.tagName === "SELECT") {
+      const selectedOption = element.options[element.selectedIndex];
+      data[key] = {
+        value: value,
+        label: selectedOption.textContent.trim()
+      };
+    } else {
+      data[key] = value;
+    }
+  }
+
+  try {
+    const response = await fetch("/api/meal-planner", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+
+    // Always hide loading and show results section
+    document.getElementById("loadingState").classList.add("hidden");
+    document.getElementById("resultsSection").classList.remove("hidden");
+
+    let result;
+    try {
+      result = await response.json();
+    } catch (err) {
+      document.getElementById("mealPlanResults").innerHTML = "<div class='text-red-600'>Invalid server response.</div>";
+      return;
+    }
+
+    // Debug log
+    console.log("AI meal plan result:", result);
+
+    if (result.success && result.response) {
+      let plan = result.response;
+      // Parse until we get an object
+      let safety = 0;
+      while (typeof plan === "string" && safety < 2) {
+        try {
+          plan = JSON.parse(plan);
+        } catch (e) {
+          break;
+        }
+        safety++;
+      }
+      if (typeof plan !== "object" || !plan) {
+        document.getElementById("mealPlanResults").innerText = "Could not parse meal plan.";
+        return;
+      }
+      renderMealPlan(plan);
+    } else {
+      document.getElementById("mealPlanResults").innerHTML = `<div class="text-red-600">${result.message || "Something went wrong. Please try again."}</div>`;
+    }
+  } catch (error) {
+    document.getElementById("loadingState").classList.add("hidden");
+    document.getElementById("resultsSection").classList.remove("hidden");
+    document.getElementById("mealPlanResults").innerHTML = `<div class="text-red-600">Something went wrong. Please try again.</div>`;
+  }
+});
+
+// Helper function to render the meal plan as clean cards
+function renderMealPlan(plan) {
+  // Debug log
+  console.log("Rendering meal plan:", plan);
+
+  let html = "";
+
+  // Day
+  if (plan.day) {
+    html += `<div class="mb-6 text-2xl font-bold text-center text-[var(--primary-text)]">Day ${plan.day}</div>`;
+  }
+
+  // Meals
+  if (Array.isArray(plan.meals) && plan.meals.length > 0) {
+    html += `<div class="grid gap-6">`;
+    plan.meals.forEach(meal => {
+      html += `
+        <div class="border border-[var(--border-color)] rounded-xl shadow-sm bg-white p-6 flex flex-col md:flex-row md:items-center gap-4">
+          <div class="flex-1">
+            <div class="text-lg font-semibold text-[var(--primary-text)] mb-1">${meal.time || ""}</div>
+            <div class="text-xl font-bold text-[var(--primary-text)] mb-2">${meal.name || ""}</div>
+            <div class="mb-2 text-[var(--primary-text)]"><span class="font-semibold">Items:</span> ${meal.items && meal.items.length ? meal.items.join(", ") : "-"}</div>
+          </div>
+          <div class="flex flex-col gap-2 min-w-[160px]">
+            <div class="bg-[var(--input-bg)] text-[var(--primary-text)] rounded-lg px-4 py-2 text-center font-semibold">${meal.calories || 0} kcal</div>
+            <div class="flex flex-wrap gap-2 justify-center text-sm mt-1">
+              <span class="bg-[var(--input-bg)] text-[var(--primary-text)] rounded px-2 py-1"><strong>P:</strong> ${meal.macros?.protein_g ?? "-"}g</span>
+              <span class="bg-[var(--input-bg)] text-[var(--primary-text)] rounded px-2 py-1"><strong>C:</strong> ${meal.macros?.carbs_g ?? "-"}g</span>
+              <span class="bg-[var(--input-bg)] text-[var(--primary-text)] rounded px-2 py-1"><strong>F:</strong> ${meal.macros?.fat_g ?? "-"}g</span>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+    html += `</div>`;
+  } else {
+    html += `<div class="text-center text-[var(--secondary-text)] py-8">No meals found in the plan.</div>`;
+  }
+
+  // Totals
+  if (plan.totals) {
+    html += `
+      <div class="mt-8">
+        <div class="border-2 border-[var(--input-bg)] bg-white rounded-xl p-6 flex flex-col md:flex-row md:items-center gap-4 shadow">
+          <div class="flex-1">
+            <div class="text-lg font-bold text-[var(--primary-text)] mb-2">Daily Totals</div>
+            <div class="flex flex-wrap gap-4 text-base">
+              <span><strong>Calories:</strong> ${plan.totals.calories ?? "-"}</span>
+              <span><strong>Protein:</strong> ${plan.totals.macros?.protein_g ?? "-"}g</span>
+              <span><strong>Carbs:</strong> ${plan.totals.macros?.carbs_g ?? "-"}g</span>
+              <span><strong>Fat:</strong> ${plan.totals.macros?.fat_g ?? "-"}g</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  document.getElementById("mealPlanResults").innerHTML = html;
+}
+</script>
+<script>
 document.addEventListener('DOMContentLoaded', function () {
     const accordionButtons = document.querySelectorAll('.accordion-btn');
 
@@ -420,118 +554,6 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     });
-});
-</script>
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    document.getElementById('mealPlanForm').addEventListener('submit', async function(e) {
-        e.preventDefault();
-        const generateBtn = document.getElementById('generate-btn');
-        const loadingState = document.getElementById('loadingState');
-        const resultsSection = document.getElementById('resultsSection');
-        generateBtn.disabled = true;
-        generateBtn.innerHTML = `
-            <svg class="spinner h-5 w-5 mr-3" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke-width="4"></circle>
-                <path class="opacity-75" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" fill="currentColor"></path>
-            </svg>
-            Generating...`;
-        loadingState.classList.remove('hidden');
-        resultsSection.classList.add('hidden');
-        const formData = new FormData(this);
-        const data = Object.fromEntries(formData.entries());
-        // This prompt is now correctly structured for the Gemini API call
-        const prompt = `
-            Generate a personalized 1-day meal plan for a ${data.age}-year-old ${data.gender}, with a height of ${data.height} ${data.heightUnit} and weight of ${data.weight} ${data.weightUnit}. 
-            Their activity level is "${data.activityLevel}" and their primary goal is to "${data.goal}".
-            They have a dietary preference for "${data.diet_approach}" and want to eat ${data.mealsPerDay} meals per day.
-            Their allergies or restrictions are: "${data.allergies || 'None'}".
-            Please structure the response as a JSON object with a single top-level key "meal_plan". 
-            The value should be an array of meal objects, with the number of objects matching "mealsPerDay". 
-            Each meal object must have the following keys: 
-            "meal_name" (e.g., "Breakfast", "Lunch", "Dinner", "Snack 1"),
-            "dish_name" (e.g., "Protein Power Oatmeal"),
-            "ingredients" (an array of strings), 
-            "prep_time" (a short string like "10 min"), 
-            "notes" (a brief, helpful tip),
-            and "nutrition" (an object with "Calories", "Protein", "Carbs", and "Fat" as keys with string values like "X kcal" or "Yg").
-        `;
-        try {
-            // We will use a mock response for this demonstration.
-            // In a real application, you would make the fetch call here.
-            await new Promise(resolve => setTimeout(resolve, 2000));
-            const mockApiResponse = {
-                "meal_plan": [
-                    {"meal_name": "Breakfast", "dish_name": "Protein Power Oats", "ingredients": ["1/2 cup Rolled Oats", "1 cup Almond Milk", "1 scoop Protein Powder", "1/2 cup Berries"], "prep_time": "5 min", "notes": "A fast, fiber-rich start to your day.", "nutrition": { "Calories": "420 kcal", "Protein": "35g", "Carbs": "50g", "Fat": "12g" }},
-                    {"meal_name": "Lunch", "dish_name": "Grilled Chicken & Quinoa Salad", "ingredients": ["150g Chicken Breast", "1 cup Cooked Quinoa", "Mixed Greens", "Cucumber", "Cherry Tomatoes", "Lemon Vinaigrette"], "prep_time": "20 min", "notes": "A light yet satisfying meal to avoid afternoon slumps.", "nutrition": { "Calories": "550 kcal", "Protein": "45g", "Carbs": "40g", "Fat": "20g" }},
-                    {"meal_name": "Dinner", "dish_name": "Baked Salmon with Roasted Veggies", "ingredients": ["150g Salmon Fillet", "1 cup Broccoli Florets", "1/2 cup Sweet Potato, cubed", "1 tbsp Olive Oil"], "prep_time": "25 min", "notes": "Rich in Omega-3s for brain and heart health.", "nutrition": { "Calories": "480 kcal", "Protein": "40g", "Carbs": "30g", "Fat": "22g" }}
-                ]
-            };
-            const mealsToShow = parseInt(data.mealsPerDay);
-            let finalPlan = mockApiResponse.meal_plan;
-            if(mealsToShow > 3) {
-                finalPlan.push({"meal_name": "Snack 1", "dish_name": "Greek Yogurt with Almonds", "ingredients": ["1 cup Greek Yogurt (0% fat)", "1/4 cup Almonds", "Drizzle of honey"], "prep_time": "2 min", "notes": "Perfect for a mid-afternoon protein boost.", "nutrition": { "Calories": "280 kcal", "Protein": "22g", "Carbs": "15g", "Fat": "15g" }});
-            }
-            if(mealsToShow > 4) {
-                finalPlan.push({"meal_name": "Snack 2", "dish_name": "Apple with Peanut Butter", "ingredients": ["1 medium Apple", "2 tbsp Peanut Butter"], "prep_time": "3 min", "notes": "A simple and effective energy booster.", "nutrition": { "Calories": "250 kcal", "Protein": "8g", "Carbs": "25g", "Fat": "16g" }});
-            }
-            displayMealPlan(finalPlan.slice(0, mealsToShow));
-        } catch (error) {
-            console.error('Error generating meal plan:', error);
-            const resultsContainer = document.getElementById('mealPlanResults');
-            resultsContainer.innerHTML = `<p class="text-red-400 text-center">Failed to generate meal plan. Please try again.</p>`;
-            document.getElementById('resultsSection').classList.remove('hidden');
-        } finally {
-            loadingState.classList.add('hidden');
-            generateBtn.disabled = false;
-            generateBtn.innerHTML = 'Generate Meal Plan';
-        }
-    });
-    function displayMealPlan(mealPlan) {
-        const resultsContainer = document.getElementById('mealPlanResults');
-        const resultsSection = document.getElementById('resultsSection');
-        resultsContainer.innerHTML = '';
-        mealPlan.forEach(meal => {
-            const mealCard = document.createElement('div');
-            mealCard.className = 'bg-[var(--bg-dark-navy)] rounded-xl p-6 border border-[var(--border-color)]';
-            const ingredientsHtml = meal.ingredients.map(ingredient => `<span class="bg-[var(--card-bg)] px-3 py-1 rounded-full text-sm border border-[var(--border-color)]">${ingredient}</span>`).join('');
-            mealCard.innerHTML = `
-                <div class="flex justify-between items-start mb-4">
-                    <div>
-                        <h3 class="text-xl font-semibold text-[var(--primary-text)]">${meal.meal_name}</h3>
-                        <p class="text-lg font-medium text-[var(--primary-text)]">${meal.dish_name}</p>
-                    </div>
-                    <span class="text-sm text-[var(--secondary-text)] bg-[var(--bg-near-black)] px-3 py-1 rounded-full whitespace-nowrap">${meal.prep_time}</span>
-                </div>
-                <div class="mb-4">
-                    <h4 class="font-medium mb-2 text-[var(--primary-text)]">Ingredients:</h4>
-                    <div class="flex flex-wrap gap-2">${ingredientsHtml}</div>
-                </div>
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
-                    <div class="text-center p-3 bg-[var(--card-bg)] rounded-lg border border-[var(--border-color)]">
-                        <div class="text-lg font-bold text-[var(--primary-text)]">${meal.nutrition.Calories}</div>
-                        <div class="text-xs text-[var(--secondary-text)]">Calories</div>
-                    </div>
-                    <div class="text-center p-3 bg-[var(--card-bg)] rounded-lg border border-[var(--border-color)]">
-                        <div class="text-lg font-bold">${meal.nutrition.Protein}</div>
-                        <div class="text-xs text-[var(--secondary-text)]">Protein</div>
-                    </div>
-                    <div class="text-center p-3 bg-[var(--card-bg)] rounded-lg border border-[var(--border-color)]">
-                        <div class="text-lg font-bold">${meal.nutrition.Carbs}</div>
-                        <div class="text-xs text-[var(--secondary-text)]">Carbs</div>
-                    </div>
-                    <div class="text-center p-3 bg-[var(--card-bg)] rounded-lg border border-[var(--border-color)]">
-                        <div class="text-lg font-bold">${meal.nutrition.Fat}</div>
-                        <div class="text-xs text-[var(--secondary-text)]">Fat</div>
-                    </div>
-                </div>
-                <p class="text-sm text-[var(--primary-text)] italic">Note: ${meal.notes}</p>
-            `;
-            resultsContainer.appendChild(mealCard);
-        });
-        resultsSection.classList.remove('hidden');
-        resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
 });
 </script>
 {% endblock %}

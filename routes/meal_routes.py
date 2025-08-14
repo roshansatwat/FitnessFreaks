@@ -26,18 +26,18 @@ def generate_meal_plan():
     is_valid = result.get('success')
     errors_or_cleaned_data = result.get('errors') if not is_valid else result.get('data')
 
-    print(is_valid, errors_or_cleaned_data)
+    print(is_valid, data, errors_or_cleaned_data)
 
     try:
         target_macros = calculate_macros(
             int(data['age']),
-            data['gender']['value'],
+            data['gender'],
             float(data.get('height')),
-            data['height_unit']['value'],
+            data['height_unit'],
             float(data.get('weight')),
-            data['weight_unit']['value'],
-            data['current_activity_level']['value'],
-            data['main_goal']['value'],
+            data['weight_unit'],
+            data['current_activity_level'],
+            data['main_goal'],
         )
     except Exception as e:
         return jsonify({

@@ -26,11 +26,11 @@ def calculate_macros(age, gender, height, height_unit, weight, weight_unit, curr
 
     # Activity factor lookup
     activity_factors = {
-        "couch_potato": 1.2,
-        "weekend_warrior": 1.375,
-        "regular_gym_goer": 1.55,
-        "fitness_enthusiast": 1.725,
-        "athlete": 1.9
+        "Couch Potato (Little to no exercise)": 1.2,
+        "Weekend Warrior (Exercise 1-2 times per week)": 1.375,
+        "Regular Gym-Goer (3-4 times per week)": 1.55,
+        "Fitness Enthusiast (5+ times per week)": 1.725,
+        "Athlete/Very Active (Daily intense training)": 1.9
     }
     activity_factor = activity_factors.get(current_activity_level.lower(), 1.2)
     tdee = bmr * activity_factor

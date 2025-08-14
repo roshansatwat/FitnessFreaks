@@ -28,6 +28,8 @@
     --newsletter-gradient-end: #06B6D4;
     --warm-orange-10:  #FF95001A;
     --electric-blue-10: #1E90FF1A;
+    --accent-green: #22C55E;
+    --accent-green-2: #F0FDF4;
 }
 
 body {
@@ -171,4 +173,25 @@ body.menu-open {
 @keyframes ai-spin {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
+}
+
+.swap-button {
+    background-color: #1E90FF; 
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    padding: 1rem 1.25rem;
+    font-size: 1.125rem; 
+    font-weight: 600; 
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem; 
+    transition: background-color 0.3s ease;
+    width: 100%; 
+    margin-top: 1rem; 
+}
+.swap-button:hover {
+    background-color: #1872CC; 
 }

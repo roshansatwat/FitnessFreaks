@@ -1,7 +1,10 @@
-from flask import Blueprint, render_template, redirect, session
+from flask import Blueprint, render_template, redirect, session, request
 
 bp = Blueprint('blog_routes', __name__)
 
-@bp.route('/blogs')
+@bp.route('/blog', methods=["GET", "POST"])
 def blogs_page():
-    return render_template("blogs.html")
+    if request.method == "GET":
+        return render_template("blogs.html")
+    else: 
+        return redirect('/blog')

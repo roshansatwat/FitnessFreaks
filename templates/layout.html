@@ -27,10 +27,10 @@
             <div class="flex items-center gap-6">
                 <div class="hidden lg:flex items-center space-x-6 text-sm font-medium">
                     <a href="/" class="{% if active_page == 'home' %}text-[var(--accent-cyan)] font-medium{% else %}  {% endif %} hover:text-[var(--accent-cyan)] transition-colors">Home</a>
-                    <a href="/meal" class="{% if active_page == 'nutrition' %}text-[var(--accent-cyan)] font-medium{% else %} {% endif %} hover:text-[var(--accent-cyan)] transition-colors">AI Meal Planner</a>
-                    <a href="/blogs" class="{% if active_page == 'blog' %}text-[var(--accent-cyan)] font-medium{% else %}  {% endif %} hover:text-[var(--accent-cyan)] transition-colors">Blogs</a>
-                    <a href="/bmi" class="{% if active_page == 'about' %}text-[var(--accent-cyan)] font-medium{% else %} {% endif %} hover:text-[var(--accent-cyan)] transition-colors">BMI Calculator</a>
-                    <a href="/fatpercentage" class="{% if active_page == 'fatpercentage' %}text-[var(--accent-cyan)] font-medium{% else %} {% endif %} hover:text-[var(--accent-cyan)] transition-colors">Fat % Calculator</a>
+                    <a href="/tools/meal-planner" class="{% if active_page == 'nutrition' %}text-[var(--accent-cyan)] font-medium{% else %} {% endif %} hover:text-[var(--accent-cyan)] transition-colors">AI Meal Planner</a>
+                    <a href="/blog" class="{% if active_page == 'blog' %}text-[var(--accent-cyan)] font-medium{% else %}  {% endif %} hover:text-[var(--accent-cyan)] transition-colors">Blogs</a>
+                    <a href="/tools/bmi-calculator" class="{% if active_page == 'about' %}text-[var(--accent-cyan)] font-medium{% else %} {% endif %} hover:text-[var(--accent-cyan)] transition-colors">BMI Calculator</a>
+                    <a href="/tools/body-fat-calculator" class="{% if active_page == 'fatpercentage' %}text-[var(--accent-cyan)] font-medium{% else %} {% endif %} hover:text-[var(--accent-cyan)] transition-colors">Fat % Calculator</a>
                 </div> 
             </div>
                  <button id="mobile-menu-button" class="lg:hidden p-2">
@@ -44,10 +44,10 @@
     <div id="mobile-menu" class="fixed inset-0 z-40 flex flex-col items-start gap-4 text-2xl hidden transition-all duration-300">
         <button id="close-menu-button" class="absolute top-5 right-5 text-4xl text-[var(--accent-cyan)] hover:scale-110 transition">&times;</button>
         <a href="/" class="mobile-menu-link text-left hover:text-[var(--accent-cyan)] transition">Home</a>
-        <a href="/blogs" class="mobile-menu-link hover:text-[var(--accent-cyan)] transition">Blogs</a>
-        <a href="/meal" class="mobile-menu-link hover:text-[var(--accent-cyan)] transition">AI Meal Planner</a>
-        <a href="/fatpercentage" class="mobile-menu-link hover:text-[var(--accent-cyan)] transition">Fat % Calculator</a>
-        <a href="/bmi" class="mobile-menu-link hover:text-[var(--accent-cyan)] transition">BMI Calculator</a>
+        <a href="/blog" class="mobile-menu-link hover:text-[var(--accent-cyan)] transition">Blogs</a>
+        <a href="/tools/meal-planner" class="mobile-menu-link hover:text-[var(--accent-cyan)] transition">AI Meal Planner</a>
+        <a href="/tools/body-fat-calculator" class="mobile-menu-link hover:text-[var(--accent-cyan)] transition">Fat % Calculator</a>
+        <a href="/tools/bmi-calculator" class="mobile-menu-link hover:text-[var(--accent-cyan)] transition">BMI Calculator</a>
     </div>
     
     <main>
@@ -70,7 +70,7 @@
       <div class="text-center lg:text-left pl-14">
         <h4 class="font-semibold mb-4 text-white">Content</h4>
         <ul class="space-y-3 text-[var(--secondary-text-light)] text-sm">
-          <li><a href="/blogs" class="hover:text-[var(--accent-cyan)] transition-colors">Blogs</a></li>
+          <li><a href="/blog" class="hover:text-[var(--accent-cyan)] transition-colors">Blogs</a></li>
         </ul>
       </div>
 
@@ -78,9 +78,9 @@
       <div class="text-center lg:text-left pl-14">
         <h4 class="font-semibold mb-4 text-white">Tools</h4>
         <ul class="space-y-3 text-[var(--secondary-text-light)] text-sm">
-          <li><a href="/meal" class="hover:text-[var(--accent-cyan)] transition-colors">AI Meal Planner</a></li>
-          <li><a href="/fatpercentage" class="hover:text-[var(--accent-cyan)] transition-colors">BMI Calculator</a></li>
-          <li><a href="/bmi" class="hover:text-[var(--accent-cyan)] transition-colors">Fat Percentage Calculator</a></li>
+          <li><a href="/tools/meal-planner" class="hover:text-[var(--accent-cyan)] transition-colors">AI Meal Planner</a></li>
+          <li><a href="/tools/bmi-calculator" class="hover:text-[var(--accent-cyan)] transition-colors">BMI Calculator</a></li>
+          <li><a href="/tools/body-fat-calculator" class="hover:text-[var(--accent-cyan)] transition-colors">Fat Percentage Calculator</a></li>
         </ul>
       </div>
 
@@ -88,9 +88,10 @@
       <div class="text-center lg:text-left pl-14">
         <h4 class="font-semibold mb-4 text-white">Connect</h4>
         <ul class="space-y-3 text-[var(--secondary-text-light)] text-sm">
-          <li><a href="#" class="hover:text-[var(--accent-cyan)] transition-colors">Newsletter</a></li>
-          <li><a href="#" class="hover:text-[var(--accent-cyan)] transition-colors">Instagram</a></li>
-          <li><a href="#" class="hover:text-[var(--accent-cyan)] transition-colors">TikTok</a></li>
+          <li><a href="https://www.youtube.com/@FitnessFreaksdotcom" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent-cyan)] transition-colors">Youtube</a></li>
+          <li><a href="https://www.instagram.com/fitnessfreaksdotcom/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent-cyan)] transition-colors">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@fitnessfreaksdotcom" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent-cyan)] transition-colors">TikTok</a></li>
+          <li><a href="https://x.com/FitnessFreakss" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent-cyan)] transition-colors">X</a></li>
         </ul>
       </div>
     </div>
@@ -128,7 +129,7 @@
       <div class="lg:text-left">
         <h4 class="font-semibold mb-4 text-white">Content</h4>
         <ul class="space-y-3 text-[var(--secondary-text-light)] text-sm">
-          <li><a href="/blogs" class="hover:text-[var(--accent-cyan)] transition-colors">Blogs</a></li>
+          <li><a href="/blog" class="hover:text-[var(--accent-cyan)] transition-colors">Blogs</a></li>
         </ul>
       </div>
 
@@ -136,9 +137,9 @@
       <div class="lg:text-left">
         <h4 class="font-semibold mb-4 text-white">Tools</h4>
         <ul class="space-y-3 text-[var(--secondary-text-light)] text-sm">
-          <li><a href="/meal" class="hover:text-[var(--accent-cyan)] transition-colors">AI Meal Planner</a></li>
-          <li><a href="/fatpercentage" class="hover:text-[var(--accent-cyan)] transition-colors">BMI Calculator</a></li>
-          <li><a href="/bmi" class="hover:text-[var(--accent-cyan)] transition-colors">Fat Percentage Calculator</a></li>
+          <li><a href="/tools/meal-planner" class="hover:text-[var(--accent-cyan)] transition-colors">AI Meal Planner</a></li>
+          <li><a href="/tools/bmi-calculator" class="hover:text-[var(--accent-cyan)] transition-colors">BMI Calculator</a></li>
+          <li><a href="/tools/body-fat-calculator" class="hover:text-[var(--accent-cyan)] transition-colors">Fat Percentage Calculator</a></li>
         </ul>
       </div>
 
@@ -146,9 +147,10 @@
       <div class="lg:text-left">
         <h4 class="font-semibold mb-4 text-white">Connect</h4>
         <ul class="space-y-3 text-[var(--secondary-text-light)] text-sm">
-          <li><a href="#" class="hover:text-[var(--accent-cyan)] transition-colors">Newsletter</a></li>
-          <li><a href="#" class="hover:text-[var(--accent-cyan)] transition-colors">Instagram</a></li>
-          <li><a href="#" class="hover:text-[var(--accent-cyan)] transition-colors">TikTok</a></li>
+          <li><a href="https://www.youtube.com/@FitnessFreaksdotcom" class="hover:text-[var(--accent-cyan)] transition-colors">Youtube</a></li>
+          <li><a href="https://www.instagram.com/fitnessfreaksdotcom/" class="hover:text-[var(--accent-cyan)] transition-colors">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@fitnessfreaksdotcom" class="hover:text-[var(--accent-cyan)] transition-colors">TikTok</a></li>
+          <li><a href="https://x.com/FitnessFreakss" class="hover:text-[var(--accent-cyan)] transition-colors">X</a></li>
         </ul>
       </div>
     </div>

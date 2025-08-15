@@ -92,9 +92,9 @@ def generate_meal_plan():
         }), 500
 
 
-@bp.route('/meal', methods=['GET', 'POST'])
+@bp.route('/tools/meal-planner', methods=['GET', 'POST'])
 def meals_page():
     if request.method == 'POST':
         generate_meal_plan()
-        return redirect('/meal')
+        return redirect('/tools/meal-planner')
     return render_template("meal_planner.html")

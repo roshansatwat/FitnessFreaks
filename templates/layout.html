@@ -21,16 +21,16 @@
     <!-- Header -->
     <header id="main-nav" class="sticky top-0 z-50 p-4">
         <div class="container mx-auto flex justify-between items-center">
-             <a class="flex items-center text-2xl font-bold">
+             <a href="/" class="flex items-center text-2xl font-bold">
                 <span class="text-[var(--accent-cyan)]">Fitness</span><span class="text-white">Freaks</span>
             </a>
             <div class="flex items-center gap-6">
                 <div class="hidden lg:flex items-center space-x-6 text-sm font-medium">
                     <a href="/" class="{% if active_page == 'home' %}text-[var(--accent-cyan)] font-medium{% else %}  {% endif %} hover:text-[var(--accent-cyan)] transition-colors">Home</a>
-                    <a href="/tools/meal-planner" class="{% if active_page == 'nutrition' %}text-[var(--accent-cyan)] font-medium{% else %} {% endif %} hover:text-[var(--accent-cyan)] transition-colors">AI Meal Planner</a>
+                    <a href="/tools/meal-planner" class="{% if active_page == 'meal-planner' %}text-[var(--accent-cyan)] font-medium{% else %} {% endif %} hover:text-[var(--accent-cyan)] transition-colors">AI Meal Planner</a>
                     <a href="/blog" class="{% if active_page == 'blog' %}text-[var(--accent-cyan)] font-medium{% else %}  {% endif %} hover:text-[var(--accent-cyan)] transition-colors">Blogs</a>
-                    <a href="/tools/bmi-calculator" class="{% if active_page == 'about' %}text-[var(--accent-cyan)] font-medium{% else %} {% endif %} hover:text-[var(--accent-cyan)] transition-colors">BMI Calculator</a>
-                    <a href="/tools/body-fat-calculator" class="{% if active_page == 'fatpercentage' %}text-[var(--accent-cyan)] font-medium{% else %} {% endif %} hover:text-[var(--accent-cyan)] transition-colors">Fat % Calculator</a>
+                    <a href="/tools/bmi-calculator" class="{% if active_page == 'bmi-calculator' %}text-[var(--accent-cyan)] font-medium{% else %} {% endif %} hover:text-[var(--accent-cyan)] transition-colors">BMI Calculator</a>
+                    <a href="/tools/body-fat-calculator" class="{% if active_page == 'body-fat-calculator' %}text-[var(--accent-cyan)] font-medium{% else %} {% endif %} hover:text-[var(--accent-cyan)] transition-colors">Fat % Calculator</a>
                 </div> 
             </div>
                  <button id="mobile-menu-button" class="lg:hidden p-2">
@@ -109,7 +109,7 @@
 
     <!-- Footer Bottom -->
     <div class="border-t border-[var(--secondary-text-light)] pt-4 text-center text-[var(--secondary-text-light)] text-sm">
-      <p>&copy; 2024 FitnessFreaks. All rights reserved.</p>
+      <p>&copy; 2025 FitnessFreaks. All rights reserved.</p>
     </div>
 </footer>
 <!-- Mobile Footer -->

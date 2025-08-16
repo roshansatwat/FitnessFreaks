@@ -33,4 +33,4 @@ def subscribe_newsletter():
 
 @bp.route('/')
 def landing_page():
-    return render_template("homepage3.html")
+    return render_template("homepage3.html", active_page="home")

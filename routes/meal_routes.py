@@ -97,4 +97,4 @@ def meals_page():
     if request.method == 'POST':
         generate_meal_plan()
         return redirect('/tools/meal-planner')
-    return render_template("meal_planner.html")
+    return render_template("meal_planner.html", active_page="meal-planner")

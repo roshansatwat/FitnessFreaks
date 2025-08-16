@@ -138,8 +138,6 @@ body.menu-open {
     transition: background-color 0.3s ease-in-out;
     background-color: var(--dark-bg);
     color: white;
-    border-bottom: 1px solid var(--border-color);
-    border-color: var(--secondary-text-light)
 }
 
 #mobile-menu {

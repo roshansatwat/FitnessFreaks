@@ -3,265 +3,267 @@
 {% block title %}FitnessFreaks - Blog{% endblock %}
 
 {% block content %}
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        
-    <!-- Hero Section -->
-    <section class="mb-12">
-        <div class="text-center mb-8">
-            <h1 class="text-4xl md:text-5xl font-bold mb-4">
-                <span style="color: var(--accent-cyan);">Fitness</span><span class="primary-text">Freaks Blog</span>
-            </h1>
-            <p class="text-lg text-[var(--secondary-text)] max-w-2xl mx-auto">
-                Insights, supplements, meal planning, and fitness tips to fuel your journey 💪
-            </p>
-        </div>
-
-        <!-- Filter Tags -->
-        <p class="text-[var(--primary-text)] text-center font-semibold mb-3 text-xl">Browse by Category</p>
-        <div id="filter-container" class="flex flex-wrap justify-center gap-3 mb-8">
-            <button class="filter-button active" data-category="all">All Posts</button>
-            <button class="filter-button" data-category="beginner">Beginner</button>
-            <button class="filter-button" data-category="training">Training</button>
-            <button class="filter-button" data-category="nutrition">Nutrition</button>
-            <button class="filter-button"data-category="progress">Progress</button>
-        </div>
-    </section>
-
-    <!-- Featured Article -->
-    <section class="mb-12">
-        <article class="relative bg-white rounded-2xl overflow-hidden card-hover feature-card-hover cursor-pointer border border-[var(--border-color)]">
-            <div class="md:flex">
-                <div class="md:w-1/2">
-                    <img src="{{ url_for('static', filename='blog_cover_pictures/gym_beginner_confused.png') }}" 
-                         alt="Complete Supplement Guide" 
-                         class="w-full h-64 md:h-full object-cover">
-                </div>
-                <div class="md:w-1/2 p-8 flex flex-col justify-center">
-                    <div class="mb-1">
-                        <span class="inline-block px-3 py-1 bg-[var(--featured-tag-25)] text-[var(--featured-tag)] text-sm rounded-md">
-                            FEATURED ARTICLE
-                        </span>
-                    </div>
-                    <div class="mb-4">
-                        <span class="inline-block px-2 py-1 bg-[var(--beginner-tag-25)] text-[var(--beginner-tag)] text-sm font-medium rounded-md">
-                            BEGINNER
-                        </span>
-                    </div>
-                    <h2 class="text-3xl font-bold mb-4 leading-tight">
-                         "Am I Doing This Right?" Answering the Top 10 Beginner Questions We're All Afraid to Ask
-                    </h2>
-                    <p class="text-[var(--secondary-text)] mb-6 leading-relaxed">
-                        Let's Be Real, Starting Your Fitness Journey Can Be Intimidating. Here Are the No-Nonsense Answers to the Questions You've Been Secretly Googling. We've all been there—let's figure it out together.
-                    </p>
-                    <p class="text-[var(--electric-blue)] text-md font-medium hover:underline">Read More →</p>
-                </div>
-            </div>
-        </article>
-    </section>
-
-    <!-- Main Content Grid -->
-    <section class="grid lg:grid-cols-3 gap-8">
-        
-        <!-- Main Blog Grid (2 columns on large screens) -->
-        <div class="lg:col-span-2">
-            <div class="grid md:grid-cols-2 gap-6">
-                
-                <!-- Blog Card 1 -->
-                <article class="blog-card bg-white rounded-xl overflow-hidden card-hover cursor-pointer border border-[var(--border-color)]" data-category="progress">
-                    <img src="{{ url_for('static', filename='blog_cover_pictures/gym_progress.png') }}" 
-                         alt="Meal Prep Guide" 
-                         class="w-full h-48 object-cover">
-                    <div class="p-6">
-                        <div class="mb-3">
-                            <span class="inline-block px-2 py-1 bg-[var(--progress-tag-25)] text-[var(--progress-tag)] text-xs font-medium rounded-md mb-1">
-                                PROGRESS
-                            </span>
-                        </div>
-                        <h3 class="text-[var(--primary-text)] text-xl font-bold mb-3 leading-tight">
-                            Beyond the Scale: How to Track Progress & Love Your Body on the Journey
-                        </h3>
-                        <p class="text-[var(--secondary-text)] text-sm mb-4 line-clamp-3">
-                            Stop obsessing over the scale. We reveal smarter ways to measure progress: strength gains, how clothes fit & energy levels. Your body tells the truth.
-                        </p>
-                        <div class="flex items-center justify-between text-xs">
-                            <div class="flex items-center space-x-2">
-                                <span class="text-[var(--secondary-text)] mt-1">Dec 15</span>
-                            </div>
-                            <span class="text-[var(--electric-blue)] hover:underline">Read More</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Blog Card 2 -->
-                <article class="blog-card bg-white rounded-xl overflow-hidden card-hover cursor-pointer border border-[var(--border-color)]" data-category="training">
-                    <img src="{{ url_for('static', filename='blog_cover_pictures/gym_gear_info.png') }}" 
-                         alt="Gym Equipment Guide" 
-                         class="w-full h-48 object-cover">
-                    <div class="p-6">
-                        <div class="mb-3">
-                            <span class="inline-block px-2 py-1 bg-[var(--training-tag-25)] text-[var(--training-tag)] text-xs font-medium rounded-md mb-1">
-                                TRAINING
-                            </span>
-                        </div>
-                        <h3 class="text-[var(--primary-text)] text-xl font-bold mb-3 leading-tight">
-                            Grip Gear Breakdown: Straps, Wraps, or Gloves?
-                        </h3>
-                        <p class="text-[var(--secondary-text)] text-sm mb-4">
-                            Stop wasting money on grip gear you don't need. We reveal when to use straps, wraps, gloves, or go bare-handed for deadlifts, rows & pull-ups.
-                        </p>
-                        <div class="flex items-center justify-between text-xs">
-                            <div class="flex items-center space-x-2">
-                                <span class="text-[var(--secondary-text)] mt-1">Dec 12</span>
-                            </div>
-                            <span class="text-[var(--electric-blue)] hover:underline">Read More</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Blog Card 3 -->
-                <article class="blog-card bg-white rounded-xl overflow-hidden card-hover cursor-pointer border border-[var(--border-color)]" data-category="nutrition">
-                    <img src="{{ url_for('static', filename='blog_cover_pictures/5_day_meal_prep.png') }}" 
-                         alt="Meal Prep Guide" 
-                         class="w-full h-48 object-cover">
-                    <div class="p-6">
-                        <div class="mb-3">
-                            <span class="inline-block px-2 py-1 bg-[var(--nutrition-tag-25)] text-[var(--nutrition-tag)] text-xs font-medium rounded-md mb-1">
-                                NUTRITION
-                            </span>
-                        </div>
-                        <h3 class="text-[var(--primary-text)] text-xl font-bold mb-3 leading-tight">
-                            5-Day Meal Prep: High-Protein Recipes Under 30 Minutes
-                        </h3>
-                        <p class="text-[var(--secondary-text)] text-sm mb-4 line-clamp-3">
-                            Transform your week with these efficient meal prep strategies. Each recipe packs 25g+ protein and can be prepared in bulk for maximum convenience.
-                        </p>
-                        <div class="flex items-center justify-between text-xs">
-                            <div class="flex items-center space-x-2">
-                                <span class="text-[var(--secondary-text)] mt-1">Dec 15</span>
-                            </div>
-                            <span class="text-[var(--electric-blue)] hover:underline">Read More</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Blog Card 4 -->
-                 <article class="blog-card bg-white rounded-xl overflow-hidden card-hover cursor-pointer border border-[var(--border-color)]" data-category="nutrition">
-                    <img src="{{ url_for('static', filename='blog_cover_pictures/pre_workout_post_workout.png') }}" 
-                         alt="Gym Equipment Guide" 
-                         class="w-full h-48 object-cover">
-                    <div class="p-6">
-                        <div class="mb-3">
-                            <span class="inline-block px-2 py-1 bg-[var(--nutrition-tag-25)] text-[var(--nutrition-tag)] text-xs font-medium rounded-md mb-1">
-                                NUTRITION
-                            </span>
-                        </div>
-                        <h3 class="text-[var(--primary-text)] text-xl font-bold mb-3 leading-tight">
-                            The Pre & Post-Workout Fuel Guide for the Busy & the Broke
-                        </h3>
-                        <p class="text-[var(--secondary-text)] text-sm mb-4">
-                            Fuel your workouts without breaking the bank or your schedule. Simple, affordable pre & post-workout meals using ingredients you already have at home.
-                        </p>
-                        <div class="flex items-center justify-between text-xs">
-                            <div class="flex items-center space-x-2">
-                                <span class="text-[var(--secondary-text)] mt-1">Dec 12</span>
-                            </div>
-                            <span class="text-[var(--electric-blue)] hover:underline">Read More</span>
-                        </div>
-                    </div>
-                </article> 
-            </div>
-        </div>
-
-        <!-- Sidebar -->
-        <aside class="lg:col-span-1">
+<div class="bg-[var(--light-bg)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
             
-            <!-- Newsletter Signup -->
-                <div class="bg-gradient-to-br from-[var(--newsletter-gradient-start)] to-[var(--newsletter-gradient-end)] p-6 rounded-xl mb-5">
-                    <h3 class="text-xl font-bold text-white mb-3">
-                        Get Weekly Nutrition Tips
-                    </h3>
-                    <p class="text-white/80 text-sm mb-4">
-                        Join 50k+ fitness enthusiasts getting science-backed nutrition advice delivered every Tuesday.
-                    </p>
+        <!-- Hero Section -->
+        <section class="mb-12">
+            <div class="text-center mb-8">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">
+                    <span style="color: var(--accent-cyan);">Fitness</span><span class="primary-text">Freaks Blog</span>
+                </h1>
+                <p class="text-lg text-[var(--secondary-text)] max-w-2xl mx-auto">
+                    Insights, supplements, meal planning, and fitness tips to fuel your journey 💪
+                </p>
+            </div>
+
+            <!-- Filter Tags -->
+            <p class="text-[var(--primary-text)] text-center font-semibold mb-3 text-xl">Browse by Category</p>
+            <div id="filter-container" class="flex flex-wrap justify-center gap-3 mb-8">
+                <button class="filter-button active" data-category="all">All Posts</button>
+                <button class="filter-button" data-category="beginner">Beginner</button>
+                <button class="filter-button" data-category="training">Training</button>
+                <button class="filter-button" data-category="nutrition">Nutrition</button>
+                <button class="filter-button"data-category="progress">Progress</button>
+            </div>
+        </section>
+
+        <!-- Featured Article -->
+        <section class="mb-12">
+            <article class="relative bg-white rounded-2xl overflow-hidden card-hover feature-card-hover cursor-pointer border border-[var(--border-color)]">
+                <div class="md:flex">
+                    <div class="md:w-1/2">
+                        <img src="{{ url_for('static', filename='blog_cover_pictures/gym_beginner_confused.png') }}" 
+                            alt="Complete Supplement Guide" 
+                            class="w-full h-64 md:h-full object-cover">
+                    </div>
+                    <div class="md:w-1/2 p-8 flex flex-col justify-center">
+                        <div class="mb-1">
+                            <span class="inline-block px-3 py-1 bg-[var(--featured-tag-25)] text-[var(--featured-tag)] text-sm rounded-md">
+                                FEATURED ARTICLE
+                            </span>
+                        </div>
+                        <div class="mb-4">
+                            <span class="inline-block px-2 py-1 bg-[var(--beginner-tag-25)] text-[var(--beginner-tag)] text-sm font-medium rounded-md">
+                                BEGINNER
+                            </span>
+                        </div>
+                        <h2 class="text-3xl font-bold mb-4 leading-tight">
+                            "Am I Doing This Right?" Answering the Top 10 Beginner Questions We're All Afraid to Ask
+                        </h2>
+                        <p class="text-[var(--secondary-text)] mb-6 leading-relaxed">
+                            Let's Be Real, Starting Your Fitness Journey Can Be Intimidating. Here Are the No-Nonsense Answers to the Questions You've Been Secretly Googling. We've all been there—let's figure it out together.
+                        </p>
+                        <p class="text-[var(--electric-blue)] text-md font-medium hover:underline">Read More →</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- Main Content Grid -->
+        <section class="grid lg:grid-cols-3 gap-8">
+            
+            <!-- Main Blog Grid (2 columns on large screens) -->
+            <div class="lg:col-span-2">
+                <div class="grid md:grid-cols-2 gap-6">
+                    
+                    <!-- Blog Card 1 -->
+                    <article class="blog-card bg-white rounded-xl overflow-hidden card-hover cursor-pointer border border-[var(--border-color)]" data-category="progress">
+                        <img src="{{ url_for('static', filename='blog_cover_pictures/gym_progress.png') }}" 
+                            alt="Meal Prep Guide" 
+                            class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="mb-3">
+                                <span class="inline-block px-2 py-1 bg-[var(--progress-tag-25)] text-[var(--progress-tag)] text-xs font-medium rounded-md mb-1">
+                                    PROGRESS
+                                </span>
+                            </div>
+                            <h3 class="text-[var(--primary-text)] text-xl font-bold mb-3 leading-tight">
+                                Beyond the Scale: How to Track Progress & Love Your Body on the Journey
+                            </h3>
+                            <p class="text-[var(--secondary-text)] text-sm mb-4 line-clamp-3">
+                                Stop obsessing over the scale. We reveal smarter ways to measure progress: strength gains, how clothes fit & energy levels. Your body tells the truth.
+                            </p>
+                            <div class="flex items-center justify-between text-xs">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-[var(--secondary-text)] mt-1">Dec 15</span>
+                                </div>
+                                <span class="text-[var(--electric-blue)] hover:underline">Read More</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Blog Card 2 -->
+                    <article class="blog-card bg-white rounded-xl overflow-hidden card-hover cursor-pointer border border-[var(--border-color)]" data-category="training">
+                        <img src="{{ url_for('static', filename='blog_cover_pictures/gym_gear_info.png') }}" 
+                            alt="Gym Equipment Guide" 
+                            class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="mb-3">
+                                <span class="inline-block px-2 py-1 bg-[var(--training-tag-25)] text-[var(--training-tag)] text-xs font-medium rounded-md mb-1">
+                                    TRAINING
+                                </span>
+                            </div>
+                            <h3 class="text-[var(--primary-text)] text-xl font-bold mb-3 leading-tight">
+                                Grip Gear Breakdown: Straps, Wraps, or Gloves?
+                            </h3>
+                            <p class="text-[var(--secondary-text)] text-sm mb-4">
+                                Stop wasting money on grip gear you don't need. We reveal when to use straps, wraps, gloves, or go bare-handed for deadlifts, rows & pull-ups.
+                            </p>
+                            <div class="flex items-center justify-between text-xs">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-[var(--secondary-text)] mt-1">Dec 12</span>
+                                </div>
+                                <span class="text-[var(--electric-blue)] hover:underline">Read More</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Blog Card 3 -->
+                    <article class="blog-card bg-white rounded-xl overflow-hidden card-hover cursor-pointer border border-[var(--border-color)]" data-category="nutrition">
+                        <img src="{{ url_for('static', filename='blog_cover_pictures/5_day_meal_prep.png') }}" 
+                            alt="Meal Prep Guide" 
+                            class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="mb-3">
+                                <span class="inline-block px-2 py-1 bg-[var(--nutrition-tag-25)] text-[var(--nutrition-tag)] text-xs font-medium rounded-md mb-1">
+                                    NUTRITION
+                                </span>
+                            </div>
+                            <h3 class="text-[var(--primary-text)] text-xl font-bold mb-3 leading-tight">
+                                5-Day Meal Prep: High-Protein Recipes Under 30 Minutes
+                            </h3>
+                            <p class="text-[var(--secondary-text)] text-sm mb-4 line-clamp-3">
+                                Transform your week with these efficient meal prep strategies. Each recipe packs 25g+ protein and can be prepared in bulk for maximum convenience.
+                            </p>
+                            <div class="flex items-center justify-between text-xs">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-[var(--secondary-text)] mt-1">Dec 15</span>
+                                </div>
+                                <span class="text-[var(--electric-blue)] hover:underline">Read More</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Blog Card 4 -->
+                    <article class="blog-card bg-white rounded-xl overflow-hidden card-hover cursor-pointer border border-[var(--border-color)]" data-category="nutrition">
+                        <img src="{{ url_for('static', filename='blog_cover_pictures/pre_workout_post_workout.png') }}" 
+                            alt="Gym Equipment Guide" 
+                            class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="mb-3">
+                                <span class="inline-block px-2 py-1 bg-[var(--nutrition-tag-25)] text-[var(--nutrition-tag)] text-xs font-medium rounded-md mb-1">
+                                    NUTRITION
+                                </span>
+                            </div>
+                            <h3 class="text-[var(--primary-text)] text-xl font-bold mb-3 leading-tight">
+                                The Pre & Post-Workout Fuel Guide for the Busy & the Broke
+                            </h3>
+                            <p class="text-[var(--secondary-text)] text-sm mb-4">
+                                Fuel your workouts without breaking the bank or your schedule. Simple, affordable pre & post-workout meals using ingredients you already have at home.
+                            </p>
+                            <div class="flex items-center justify-between text-xs">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-[var(--secondary-text)] mt-1">Dec 12</span>
+                                </div>
+                                <span class="text-[var(--electric-blue)] hover:underline">Read More</span>
+                            </div>
+                        </div>
+                    </article> 
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="lg:col-span-1">
+                
+                <!-- Newsletter Signup -->
+                    <div class="bg-gradient-to-br from-[var(--newsletter-gradient-start)] to-[var(--newsletter-gradient-end)] p-6 rounded-xl mb-5">
+                        <h3 class="text-xl font-bold text-white mb-3">
+                            Get Weekly Nutrition Tips
+                        </h3>
+                        <p class="text-white/80 text-sm mb-4">
+                            Join 50k+ fitness enthusiasts getting science-backed nutrition advice delivered every Tuesday.
+                        </p>
+                        <div class="space-y-3">
+                            <form action="#" method="POST" id="newsletter-form" class="relative w-full">
+                                <input type="email" name="email" placeholder="Your email address" class="w-full px-4 py-3 mb-2 bg-white/10 border border-white/30 rounded-lg text-white placeholder-white/80 focus:outline-none focus:border-white" required>
+                                <p id="newsletter-message" class="text-white text-sm mb-2"></p>
+                                <button type="submit" class="w-full bg-white text-[var(--accent-blue)] py-3 rounded-lg font-medium text-lg hover:bg-opacity-90 transition-all">Subscribe</button>
+                            </form>
+                        </div>
+                    </div>
+
+                <!-- Quick Tools -->
+                <div class="bg-white p-6 rounded-xl mb-5 border border-[var(--border-color)]">
+                    <h3 class="text-[var(--primary-text)] text-lg font-bold mb-4">Quick Calculators</h3>
                     <div class="space-y-3">
-                        <form action="#" method="POST" id="newsletter-form" class="relative w-full">
-                            <input type="email" name="email" placeholder="Your email address" class="w-full px-4 py-3 mb-2 bg-white/10 border border-white/30 rounded-lg text-white placeholder-white/80 focus:outline-none focus:border-white" required>
-                            <p id="newsletter-message" class="text-white text-sm mb-2"></p>
-                            <button type="submit" class="w-full bg-white text-[var(--accent-blue)] py-3 rounded-lg font-medium text-lg hover:bg-opacity-90 transition-all">Subscribe</button>
-                        </form>
+                        <a href="/tools/meal-planner" class="flex items-center justify-between p-3 bg-[var(--input-bg)] rounded-lg hover:bg-opacity-80 transition-all group">
+                            <span class="text-[var(--primary-text)] text-sm font-medium">AI Meal Planner</span>
+                            <span class="text-[var(--electric-blue)] group-hover:translate-x-1 transition-transform">→</span>
+                        </a>
+                        <a href="/tools/body-fat-calculator" class="flex items-center justify-between p-3 bg-[var(--input-bg)] rounded-lg hover:bg-opacity-80 transition-all group">
+                            <span class="text-[var(primary-text)] text-sm font-medium">Fat Percentage Calculator</span>
+                            <span class="text-[var(--electric-blue)] group-hover:translate-x-1 transition-transform">→</span>
+                        </a>
+                        <a href="/tools/bmi-calculator" class="flex items-center justify-between p-3 bg-[var(--input-bg)] rounded-lg hover:bg-opacity-80 transition-all group">
+                            <span class="text-[var(primary-text)] text-sm font-medium">BMI Calculator</span>
+                            <span class="text-[var(--electric-blue)] group-hover:translate-x-1 transition-transform">→</span>
+                        </a>
                     </div>
                 </div>
 
-            <!-- Quick Tools -->
-            <div class="bg-white p-6 rounded-xl mb-5 border border-[var(--border-color)]">
-                <h3 class="text-[var(--primary-text)] text-lg font-bold mb-4">Quick Calculators</h3>
-                <div class="space-y-3">
-                    <a href="/tools/meal-planner" class="flex items-center justify-between p-3 bg-[var(--input-bg)] rounded-lg hover:bg-opacity-80 transition-all group">
-                        <span class="text-[var(--primary-text)] text-sm font-medium">AI Meal Planner</span>
-                        <span class="text-[var(--electric-blue)] group-hover:translate-x-1 transition-transform">→</span>
-                    </a>
-                    <a href="/tools/body-fat-calculator" class="flex items-center justify-between p-3 bg-[var(--input-bg)] rounded-lg hover:bg-opacity-80 transition-all group">
-                        <span class="text-[var(primary-text)] text-sm font-medium">Fat Percentage Calculator</span>
-                        <span class="text-[var(--electric-blue)] group-hover:translate-x-1 transition-transform">→</span>
-                    </a>
-                    <a href="/tools/bmi-calculator" class="flex items-center justify-between p-3 bg-[var(--input-bg)] rounded-lg hover:bg-opacity-80 transition-all group">
-                        <span class="text-[var(primary-text)] text-sm font-medium">BMI Calculator</span>
-                        <span class="text-[var(--electric-blue)] group-hover:translate-x-1 transition-transform">→</span>
-                    </a>
-                </div>
-            </div>
+                <!-- Popular Posts -->
+                <div class="bg-white py-4 px-6 rounded-xl border border-[var(--border-color)]">
+                    <h3 class="text-[var(primary-text)] text-lg font-bold mb-4">Trending Articles</h3>
+                    <div class="space-y-4">
+                        <article class="flex space-x-3 group cursor-pointer">
+                            <img src="{{ url_for('static', filename='blog_cover_pictures/gym_beginner_confused.png') }}" 
+                                alt="Protein Guide" class="w-12 h-12 rounded-lg object-cover">
+                            <div class="flex-1">
+                                <h4 class="text-[var(primary-text)] text-sm font-medium line-clamp-2 group-hover:underline transition">
+                                    "Am I Doing This Right?" Answering the Top 10 Beginner Questions We're All Afraid to Ask
+                                </h4>
+                                <p class="text-xs text-[var(--secondary-text)] mt-1">Dec 5</p>
+                            </div>
+                        </article>
+                        
+                        <article class="flex space-x-3 group cursor-pointer">
+                            <img src="{{ url_for('static', filename='blog_cover_pictures/gym_progress.png') }}" 
+                                alt="Meal Prep" class="w-12 h-12 rounded-lg object-cover">
+                            <div class="flex-1">
+                                <h4 class="text-[var(primary-text)] text-sm font-medium line-clamp-2 group-hover:underline transition">
+                                    Beyond the Scale: How to Track Progress & Love Your Body on the Journey
+                                </h4>
+                                <p class="text-xs text-[var(--secondary-text)] mt-1">Dec 3</p>
+                            </div>
+                        </article>
+                        
+                        <article class="flex space-x-3 group cursor-pointer">
+                            <img src="{{ url_for('static', filename='blog_cover_pictures/5_day_meal_prep.png') }}" 
+                                alt="Home Gym" class="w-12 h-12 rounded-lg object-cover">
+                            <div class="flex-1">
+                                <h4 class="text-[var(primary-text)] text-sm font-medium line-clamp-2 group-hover:underline transition">
+                                    5-Day Meal Prep: High-Protein Recipes Under 30 Minutes
+                                </h4>
+                                <p class="text-xs text-[var(--secondary-text)] mt-1">Nov 28</p>
+                            </div>
+                        </article>
 
-            <!-- Popular Posts -->
-            <div class="bg-white py-4 px-6 rounded-xl border border-[var(--border-color)]">
-                <h3 class="text-[var(primary-text)] text-lg font-bold mb-4">Trending Articles</h3>
-                <div class="space-y-4">
-                    <article class="flex space-x-3 group cursor-pointer">
-                        <img src="{{ url_for('static', filename='blog_cover_pictures/gym_beginner_confused.png') }}" 
-                             alt="Protein Guide" class="w-12 h-12 rounded-lg object-cover">
-                        <div class="flex-1">
-                            <h4 class="text-[var(primary-text)] text-sm font-medium line-clamp-2 group-hover:underline transition">
-                                "Am I Doing This Right?" Answering the Top 10 Beginner Questions We're All Afraid to Ask
-                            </h4>
-                            <p class="text-xs text-[var(--secondary-text)] mt-1">Dec 5</p>
-                        </div>
-                    </article>
-                    
-                    <article class="flex space-x-3 group cursor-pointer">
-                        <img src="{{ url_for('static', filename='blog_cover_pictures/gym_progress.png') }}" 
-                             alt="Meal Prep" class="w-12 h-12 rounded-lg object-cover">
-                        <div class="flex-1">
-                            <h4 class="text-[var(primary-text)] text-sm font-medium line-clamp-2 group-hover:underline transition">
-                                Beyond the Scale: How to Track Progress & Love Your Body on the Journey
-                            </h4>
-                            <p class="text-xs text-[var(--secondary-text)] mt-1">Dec 3</p>
-                        </div>
-                    </article>
-                    
-                    <article class="flex space-x-3 group cursor-pointer">
-                        <img src="{{ url_for('static', filename='blog_cover_pictures/5_day_meal_prep.png') }}" 
-                             alt="Home Gym" class="w-12 h-12 rounded-lg object-cover">
-                        <div class="flex-1">
-                            <h4 class="text-[var(primary-text)] text-sm font-medium line-clamp-2 group-hover:underline transition">
-                                5-Day Meal Prep: High-Protein Recipes Under 30 Minutes
-                            </h4>
-                            <p class="text-xs text-[var(--secondary-text)] mt-1">Nov 28</p>
-                        </div>
-                    </article>
-
-                    <article class="flex space-x-3 group cursor-pointer">
-                        <img src="{{ url_for('static', filename='blog_cover_pictures/gym_gear_info.png') }}" 
-                             alt="Home Gym" class="w-12 h-12 rounded-lg object-cover">
-                        <div class="flex-1">
-                            <h4 class="text-[var(primary-text)] text-sm font-medium line-clamp-2 group-hover:underline transition">
-                                Grip Gear Breakdown: Straps, Wraps, or Gloves?
-                            </h4>
-                            <p class="text-xs text-[var(--secondary-text)] mt-1">Nov 28</p>
-                        </div>
-                    </article>
+                        <article class="flex space-x-3 group cursor-pointer">
+                            <img src="{{ url_for('static', filename='blog_cover_pictures/gym_gear_info.png') }}" 
+                                alt="Home Gym" class="w-12 h-12 rounded-lg object-cover">
+                            <div class="flex-1">
+                                <h4 class="text-[var(primary-text)] text-sm font-medium line-clamp-2 group-hover:underline transition">
+                                    Grip Gear Breakdown: Straps, Wraps, or Gloves?
+                                </h4>
+                                <p class="text-xs text-[var(--secondary-text)] mt-1">Nov 28</p>
+                            </div>
+                        </article>
+                    </div>
                 </div>
-            </div>
-        </aside>
-    </section>
+            </aside>
+        </section>
+    </div>
 </div>
 {% endblock %}
 

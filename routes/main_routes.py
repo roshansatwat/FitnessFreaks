@@ -33,4 +33,4 @@ def subscribe_newsletter():
 
 @bp.route('/')
 def landing_page():
-    return render_template("homepage3.html", active_page="home")
+    return render_template("homepage3.html", active_page="home", page_bg="bg-[var(--dark-bg)]")

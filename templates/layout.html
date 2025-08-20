@@ -17,39 +17,81 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
 
 </head>
-<body>
-    <!-- Header -->
-    <header id="main-nav" class="sticky top-0 z-50 p-4">
-        <div class="container mx-auto flex justify-between items-center">
-             <a href="/" class="flex items-center text-2xl font-bold">
-                <span class="text-[var(--accent-cyan)]">Fitness</span><span class="text-white">Freaks</span>
-            </a>
-            <div class="flex items-center gap-6">
-                <div class="hidden lg:flex items-center space-x-6 text-sm font-medium">
-                    <a href="/" class="{% if active_page == 'home' %}text-[var(--accent-cyan)] font-medium{% else %}  {% endif %} hover:text-[var(--accent-cyan)] transition-colors">Home</a>
-                    <a href="/tools/meal-planner" class="{% if active_page == 'meal-planner' %}text-[var(--accent-cyan)] font-medium{% else %} {% endif %} hover:text-[var(--accent-cyan)] transition-colors">AI Meal Planner</a>
-                    <a href="/blog" class="{% if active_page == 'blog' %}text-[var(--accent-cyan)] font-medium{% else %}  {% endif %} hover:text-[var(--accent-cyan)] transition-colors">Blogs</a>
-                    <a href="/tools/bmi-calculator" class="{% if active_page == 'bmi-calculator' %}text-[var(--accent-cyan)] font-medium{% else %} {% endif %} hover:text-[var(--accent-cyan)] transition-colors">BMI Calculator</a>
-                    <a href="/tools/body-fat-calculator" class="{% if active_page == 'body-fat-calculator' %}text-[var(--accent-cyan)] font-medium{% else %} {% endif %} hover:text-[var(--accent-cyan)] transition-colors">Fat % Calculator</a>
-                </div> 
-            </div>
-                 <button id="mobile-menu-button" class="lg:hidden p-2">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
-                 </button>
-            </div>
-        </div>
-    </header>
+<body class="{{ page_bg }}">
+    <div id="background-container">
+        <div class="dust-layer"></div>
+    </div>
 
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="fixed inset-0 z-40 flex flex-col items-start gap-4 text-2xl hidden transition-all duration-300">
-        <button id="close-menu-button" class="absolute top-5 right-5 text-4xl text-[var(--accent-cyan)] hover:scale-110 transition">&times;</button>
+    <!-- Mobile Nav Bar (below md) -->
+   <header class="md:hidden flex items-center justify-between w-full bg-[var(--dark-bg)] backdrop-blur-lg border-b border-white/10 pl-6 pr-4 py-2 sticky top-0 z-50">
+        <!-- Logo (Left) -->
+        <a href="/" class="logo-futura-mobile tracking-wider flex items-center">
+            <span class="text-cyan-400">Fitness</span><span class="text-white">Freaks</span>
+        </a>
+
+      <!-- Login and Menu Icon (Right) -->
+      <div class="flex items-center gap-2">
+          <a href="/login" class="font-light text-white">Login</a>
+          <button id="mobile-menu-button" class="p-2">
+              <div class="flex items-center justify-center w-12 h-9 bg-white rounded-2xl transition-colors">
+                  <div class="w-5 h-5 text-black">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                          <path fill-rule="evenodd" d="M12 2.25c.414 0 .75.336.75.75v8.25h8.25a.75.75 0 010 1.5H12.75v8.25a.75.75 0 01-1.5 0V12.75H3a.75.75 0 010-1.5h8.25V3a.75.75 0 01.75-.75z" clip-rule="evenodd" />
+                      </svg>
+                  </div>
+              </div>
+          </button>
+      </div>
+  </header>
+
+    <!-- Desktop Nav Bar (md and up) -->
+    <div class="hidden md:block pt-4 sticky top-0 z-50">
+        <nav id="main-nav" class="relative w-full max-w-7xl mx-auto bg-black/70 backdrop-blur-lg border border-white/10 rounded-full pl-8 pr-4 py-3">
+            <div class="flex items-center justify-between px-4">
+                <!-- Desktop Nav Links (Left) -->
+                <div class="flex items-center gap-6">
+                    <a href="/blog" class="{% if active_page == 'blog' %}text-[var(--accent-cyan)] font-semibold{% else %}text-white{% endif %} hover:text-[var(--accent-cyan)] transition-colors">Blogs</a>
+                    <a href="/tools/meal-planner" class="{% if active_page == 'meal-planner' %}text-[var(--accent-cyan)] font-semibold{% else %}text-white{% endif %} hover:text-white transition-colors">AI Meal Planner</a>
+                    <div class="relative" id="tools-menu-container">
+                        <button id="tools-menu-button" class="flex items-center gap-1 text-white hover:text-[var(--accent-cyan)] transition-colors">
+                            <span>Tools</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-200"><path d="m6 9 6 6 6-6"></path></svg>
+                        </button>
+                        <!-- Dropdown Menu -->
+                        <div id="tools-dropdown" class="dropdown-menu absolute top-full mt-3 w-48 bg-black/70 backdrop-blur-xl border border-white/10 rounded-lg p-2 opacity-0 transform scale-95 pointer-events-none">
+                            <a href="/tools/bmi-calculator" class="block px-3 py-1.5 text-white hover:bg-white/5 rounded-md">BMI Calculator</a>
+                            <a href="/tools/body-fat-calculator" class="block px-3 py-1.5 text-white hover:bg-white/5 rounded-md">Fat % Calculator</a>
+                            <a href="/tools/macro-calculator" class="block px-3 py-1.5 text-white hover:bg-white/5 rounded-md">Macro Calculator</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Logo (Center) -->
+                <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+                    <a href="/" class="logo-futura tracking-wider flex items-center">
+                        <span class="text-cyan-400">Fitness</span><span class="text-white">Freaks</span>
+                    </a>
+                </div>
+                <!-- Desktop: Log In Button (Right) -->
+                <div class="flex items-center gap-6">
+                    <a href="/aboutus" class="{% if active_page == 'about-us' %}text-[var(--accent-cyan)] font-semibold{% else %}text-white{% endif %} hover:text-[var(--accent-cyan)] transition-colors">About Us</a>
+                    <a href="/privacy-policy" class="{% if active_page == 'privacy-policy' %}text-[var(--accent-cyan)] font-semibold{% else %}text-white{% endif %} hover:text-[var(--accent-cyan)] transition-colors">Privacy Policy</a>
+                    <a href="/contact-us" class="{% if active_page == 'contact-us' %}text-[var(--accent-cyan)] font-semibold{% else %}text-white{% endif %} hover:text-[var(--accent-cyan)] transition-colors">Contact Us</a>
+                    <a href="/login" class="bg-white text-black font-semibold px-6 py-2 rounded-full hover:bg-gray-200 transition-colors">Log In</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Mobile Menu (your custom version, only for mobile) -->
+    <div id="mobile-menu" class="fixed inset-0 z-40 flex flex-col items-start gap-4 text-2xl bg-black/90 px-8 py-16 hidden transition-all duration-300">
+        <button id="close-menu-button" class="absolute top-5 right-6 text-xl text-white transition">Close</button>
         <a href="/" class="mobile-menu-link text-left hover:text-[var(--accent-cyan)] transition">Home</a>
         <a href="/blog" class="mobile-menu-link hover:text-[var(--accent-cyan)] transition">Blogs</a>
         <a href="/tools/meal-planner" class="mobile-menu-link hover:text-[var(--accent-cyan)] transition">AI Meal Planner</a>
         <a href="/tools/body-fat-calculator" class="mobile-menu-link hover:text-[var(--accent-cyan)] transition">Fat % Calculator</a>
         <a href="/tools/bmi-calculator" class="mobile-menu-link hover:text-[var(--accent-cyan)] transition">BMI Calculator</a>
     </div>
-    
+
     <main>
         {% block content %}{% endblock %}
     </main>
@@ -168,7 +210,7 @@
 
     <!-- Footer Bottom -->
     <div class="border-t border-[var(--secondary-text-light)] pt-4 text-center text-[var(--secondary-text-light)] text-sm">
-      <p>&copy; 2024 FitnessFreaks. All rights reserved.</p>
+      <p>&copy; 2025 FitnessFreaks. All rights reserved.</p>
     </div>
   </div>
 </footer>
@@ -176,21 +218,50 @@
 <!-- JavaScript for Mobile Menu -->
 <script src="/static/js/main.js"></script>
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const body = document.body;
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileMenuButton = document.getElementById('mobile-menu-button');
-        const closeMenuButton = document.getElementById('close-menu-button');
-        const mobileMenuLinks = document.querySelectorAll('.mobile-menu-link');
+    // --- Dropdown Menu Logic ---
+    const toolsMenuContainer = document.getElementById('tools-menu-container');
+    const toolsMenuButton = document.getElementById('tools-menu-button');
+    const toolsDropdown = document.getElementById('tools-dropdown');
+    const chevron = toolsMenuButton.querySelector('svg');
 
-        function toggleMenu() {
-            mobileMenu.classList.toggle('hidden');
-            body.classList.toggle('menu-open');
+    toolsMenuButton.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isVisible = !toolsDropdown.classList.contains('opacity-0');
+        if (isVisible) {
+            toolsDropdown.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
+            chevron.style.transform = 'rotate(0deg)';
+        } else {
+            toolsDropdown.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
+            chevron.style.transform = 'rotate(180deg)';
         }
-        mobileMenuButton.addEventListener('click', toggleMenu);
-        closeMenuButton.addEventListener('click', toggleMenu);
-        mobileMenuLinks.forEach(link => link.addEventListener('click', toggleMenu));
     });
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', (event) => {
+        if (!toolsMenuContainer.contains(event.target)) {
+            toolsDropdown.classList.add('opacity-0', 'scale-95', 'pointer-events-none');
+            chevron.style.transform = 'rotate(0deg)';
+        }
+    });
+
+    // --- Mobile Menu Logic ---
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const closeMenuButton = document.getElementById('close-menu-button');
+
+    if (mobileMenuButton && mobileMenu && closeMenuButton) {
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+        });
+        closeMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+        });
+        document.querySelectorAll('.mobile-menu-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    }
 </script>
     
 <!-- Allow child templates to add their own page-specific scripts -->

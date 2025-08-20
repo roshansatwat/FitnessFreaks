@@ -1,3 +1,9 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 :root {
     --dark-bg: #0B0F19;
     --light-bg: #FAFBFC;
@@ -34,7 +40,20 @@
 
 body {
     font-family: 'Outfit', sans-serif;
-    background-color: var(--dark-bg);
+}
+
+.logo-futura {
+    font-family: 'Futura', 'Outfit', Arial, sans-serif;
+    font-weight: 800;
+    font-size: 1.75rem;
+    letter-spacing: 0.04em;
+}
+
+.logo-futura-mobile {
+    font-family: 'Futura', 'Outfit', Arial, sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: 0.04em;
 }
 
 .fade-in-section {
@@ -136,7 +155,7 @@ body.menu-open {
 }
 
 #main-nav {
-    background: rgba(11, 15, 25, 0.90); /* nearly solid dark, but still allows blur */
+    background: rgba(11, 15, 25, 0.85); /* nearly solid dark, but still allows blur */
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     color: white;
@@ -200,12 +219,12 @@ body.menu-open {
 }
 
 #background-container {
-    height: 100vh;
+    position: fixed;
+    top: 0; left: 0;
     width: 100vw;
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
+    height: 100vh;
     z-index: 0;
+    overflow: hidden;
     pointer-events: none;
 }
 

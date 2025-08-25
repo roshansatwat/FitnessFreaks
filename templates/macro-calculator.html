@@ -1,0 +1,218 @@
+{% extends "layout.html" %}
+
+{% block title %}FitnessFreaks – Macro Nutrient Calculator{% endblock %}
+
+{% block content %}
+<div class="bg-[var(--light-bg)] pb-12">
+    <!-- ======== Hero Section ======== -->
+    <section class="text-center py-12 px-4">
+        <div class="container mx-auto px-4">
+            <h1 class="text-5xl md:text-6xl font-bold tracking-tight drop-shadow-md [var(--primary-text)]">Macro Nutrient Calculator</h1>
+            <p class="mt-4 mx-auto text-2xl text-[var(--secondary-text)]">
+                Calculate your daily calories, protein, carbs, and fat targets based on your stats and goals.
+            </p>
+        </div>
+    </section>
+
+    <!-- ======== Calculator Section ======== -->
+    <section class="py-12 md:py-12">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <!-- Unit Toggle -->
+            <div class="flex justify-center mb-8">
+                <div class="unit-toggle-bg p-1 rounded-lg inline-flex">
+                    <button id="macro-metric-btn" class="unit-toggle-btn font-semibold px-6 py-2 rounded-md">Metric Units</button>
+                    <button id="macro-us-btn" class="unit-toggle-btn font-semibold px-6 py-2 rounded-md">US Units</button>
+                </div>
+            </div>
+
+            <!-- Macro Calculator Card -->
+            <div class="bg-white backdrop-blur-md border border-[var(--border-color)] rounded-3xl p-8 space-y-8 max-w-3xl mx-auto">
+                <form id="macro-form" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="macro-age" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Age</label>
+                            <input type="number" id="macro-age" name="age" min="13" max="100" required class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 28">
+                        </div>
+                        <div>
+                            <label for="macro-gender" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Gender</label>
+                            <select id="macro-gender" name="gender" required class="bg-[var(--input-bg)] form-input form-select w-full p-3 rounded-lg appearance-none">
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Metric Fields -->
+                        <div class="macro-metric-fields">
+                            <label for="macro-height-cm" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Height (cm)</label>
+                            <input type="number" id="macro-height-cm" name="height_cm" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 175">
+                        </div>
+                        <div class="macro-metric-fields">
+                            <label for="macro-weight-kg" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Weight (kg)</label>
+                            <input type="number" id="macro-weight-kg" name="weight_kg" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 70" step="0.1">
+                        </div>
+                        <!-- US Fields -->
+                        <div class="macro-us-fields hidden">
+                            <label class="block text-sm font-medium text-[var(--primary-text)] mb-2">Height</label>
+                            <div class="flex gap-4">
+                                <input type="number" id="macro-height-ft" name="height_ft" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="ft">
+                                <input type="number" id="macro-height-in" name="height_in" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="in">
+                            </div>
+                        </div>
+                        <div class="macro-us-fields hidden">
+                            <label for="macro-weight-lbs" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Weight (lbs)</label>
+                            <input type="number" id="macro-weight-lbs" name="weight_lbs" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 155" step="0.1">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="macro-activity" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Current Activity Level</label>
+                        <select id="macro-activity" name="activity_level" required class="bg-[var(--input-bg)] form-input form-select w-full p-3 rounded-lg appearance-none">
+                            <option value="">Select Activity Level</option>
+                            <option value="Couch Potato (Little to no exercise)">Couch Potato (Little to no exercise)</option>
+                            <option value="Weekend Warrior (Exercise 1-2 times per week)">Weekend Warrior (Exercise 1-2 times per week)</option>
+                            <option value="Regular Gym-Goer (3-4 times per week)">Regular Gym-Goer (3-4 times per week)</option>
+                            <option value="Fitness Enthusiast (5+ times per week)">Fitness Enthusiast (5+ times per week)</option>
+                            <option value="Athlete/Very Active (Daily intense training)">Athlete/Very Active (Daily intense training)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="macro-goal" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Main Goal</label>
+                        <select id="macro-goal" name="main_goal" required class="bg-[var(--input-bg)] form-input form-select w-full p-3 rounded-lg appearance-none">
+                            <option value="">Select Main Goal</option>
+                            <option value="loose_weight">Lose weight and feel great</option>
+                            <option value="build_muscle">Build muscle and get stronger</option>
+                            <option value="maintain_weight">Maintain current weight</option>
+                            <option value="body_recomposition">Lose fat while building muscle (body recomposition)</option>
+                            <option value="eat_healthier">Just eat healthier (no specific weight goal)</option>
+                            <option value="boost_energy">Boost energy levels</option>
+                            <option value="get_competition_ready">Get competition/event ready</option>
+                        </select>
+                    </div>
+                    <div class="pt-2">
+                        <button type="submit" class="bg-[var(--accent-blue)] text-white w-full text-center py-4 px-4 font-bold rounded-lg">Calculate Macros</button>
+                    </div>
+                </form>
+                <!-- Macro Results -->
+                <div id="macro-results" class="results-card hidden p-6 bg-[var(--input-bg)] rounded-2xl text-center space-y-4"></div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // --- Unit Toggle Logic ---
+    const metricBtn = document.getElementById('macro-metric-btn');
+    const usBtn = document.getElementById('macro-us-btn');
+    const metricFields = document.querySelectorAll('.macro-metric-fields');
+    const usFields = document.querySelectorAll('.macro-us-fields');
+    let currentUnit = 'metric';
+
+    function updateUnits(unit) {
+        currentUnit = unit;
+        if (unit === 'metric') {
+            metricBtn.classList.add('active');
+            usBtn.classList.remove('active');
+            metricFields.forEach(el => el.classList.remove('hidden'));
+            usFields.forEach(el => el.classList.add('hidden'));
+        } else {
+            usBtn.classList.add('active');
+            metricBtn.classList.remove('active');
+            usFields.forEach(el => el.classList.remove('hidden'));
+            metricFields.forEach(el => el.classList.add('hidden'));
+        }
+        document.getElementById('macro-form').reset();
+        document.getElementById('macro-results').classList.add('hidden');
+    }
+
+    metricBtn.addEventListener('click', () => updateUnits('metric'));
+    usBtn.addEventListener('click', () => updateUnits('us'));
+
+    // --- Macro Calculator Logic ---
+    const macroForm = document.getElementById('macro-form');
+    const macroResultsEl = document.getElementById('macro-results');
+
+    macroForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const showError = (message) => {
+            macroResultsEl.innerHTML = `<p class="text-red-400">${message}</p>`;
+            macroResultsEl.classList.remove('hidden');
+        };
+
+        // Gather form data
+        const age = parseInt(document.getElementById('macro-age').value);
+        const gender = document.getElementById('macro-gender').value;
+        let height, height_unit, weight, weight_unit;
+        if (currentUnit === 'metric') {
+            height = parseFloat(document.getElementById('macro-height-cm').value);
+            weight = parseFloat(document.getElementById('macro-weight-kg').value);
+            height_unit = 'cm';
+            weight_unit = 'kg';
+        } else {
+            const ft = parseFloat(document.getElementById('macro-height-ft').value) || 0;
+            const inch = parseFloat(document.getElementById('macro-height-in').value) || 0;
+            height = (ft * 12) + inch;
+            weight = parseFloat(document.getElementById('macro-weight-lbs').value);
+            height_unit = 'in';
+            weight_unit = 'lb';
+        }
+        const activity_level = document.getElementById('macro-activity').value;
+        const main_goal = document.getElementById('macro-goal').value;
+
+        // Basic validation
+        if (!age || !gender || !height || !weight || !activity_level || !main_goal) {
+            return showError('Please fill in all fields.');
+        }
+
+        // Send to backend
+        try {
+            const response = await fetch("/api/macro-calculator", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    age, gender, height, height_unit, weight, weight_unit, current_activity_level: activity_level, main_goal
+                })
+            });
+            const result = await response.json();
+
+            if (response.ok && result.success && result.macros) {
+                const macros = result.macros;
+                macroResultsEl.innerHTML = `
+                    <div class="text-2xl font-bold text-[var(--primary-text)] mb-4">Your Daily Macro Targets</div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 justify-center">
+                        <div>
+                            <div class="text-[var(--secondary-text)] text-sm">Calories</div>
+                            <div class="text-3xl font-bold text-[var(--primary-text)]">${macros.calories}</div>
+                        </div>
+                        <div>
+                            <div class="text-[var(--secondary-text)] text-sm">Protein (g)</div>
+                            <div class="text-3xl font-bold text-[var(--primary-text)]">${macros.target_protein}</div>
+                        </div>
+                        <div>
+                            <div class="text-[var(--secondary-text)] text-sm">Carbs (g)</div>
+                            <div class="text-3xl font-bold text-[var(--primary-text)]">${macros.target_carbs}</div>
+                        </div>
+                        <div>
+                            <div class="text-[var(--secondary-text)] text-sm">Fat (g)</div>
+                            <div class="text-3xl font-bold text-[var(--primary-text)]">${macros.target_fats}</div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                showError(result.error || "Could not calculate macros. Please check your inputs.");
+            }
+            macroResultsEl.classList.remove('hidden');
+        } catch (err) {
+            showError("Network error. Please try again.");
+        }
+    });
+
+    // Initial setup
+    updateUnits('metric');
+});
+</script>
+{% endblock %}

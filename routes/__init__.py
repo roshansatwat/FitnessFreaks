@@ -3,3 +3,8 @@ from .blog_routes import bp as blog_routes
 from .meal_routes import bp as meal_routes
 from .bmi_routes import bp as bmi_routes
 from .fatpercentage_routes import bp as fatpercentage_routes
+from .aboutus_routes import bp as aboutus_routes
+from .contactus_routes import bp as contactus_routes
+from .privacypolicy_routes import bp as privacypolicy_routes
+from .login_routes import bp as login_routes
+from .macro_calculator_routes import bp as macro_calculator_routes

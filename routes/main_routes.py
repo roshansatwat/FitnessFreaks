@@ -10,7 +10,6 @@ allowed_origins=[
 
 bp = Blueprint('main_routes', __name__)
 @bp.route("/api/newsletter", methods=["POST"])
-@cross_origin(origins=allowed_origins)
 def subscribe_newsletter():
     data = request.get_json()
     email = data.get('email') if data else None
@@ -31,6 +30,6 @@ def subscribe_newsletter():
 
     return jsonify({"success": True, "message": "Email added successfully!"}), 200
 
-@bp.route('/')
+@bp.route("/", methods=["GET", "POST"])
 def landing_page():
-    return render_template("homepage3.html", active_page="home", page_bg="bg-[var(--dark-bg)]")
+    return render_template("homepage3.html", active_page="home")

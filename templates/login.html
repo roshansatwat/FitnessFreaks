@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+
+{% block title %}Login — FitnessFreaks{% endblock %}
+
+{% block content %}
+<section class="relative min-h-[100vh] flex items-center justify-center bg-[var(--dark-bg)] text-center overflow-hidden">
+    <div class="max-w-xl mx-auto px-6 py-16 rounded-3xl shadow-xl">
+        <div class="text-6xl mb-6">🚧</div>
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-4 tracking-tight">
+            Hold up!
+        </h1>
+        <p class="text-lg sm:text-xl text-white/80 mb-8">
+            Our login feature isn’t ready yet—we’re cooking it up for a future update.<br>
+            <span class="block mt-2">For now, enjoy all our tools <span class="text-[var(--accent-cyan)] font-semibold">without signing in!</span></span>
+        </p>
+        <a href="/" class="inline-block mt-6 bg-[var(--accent-blue)] text-white font-bold px-8 py-3 text-lg rounded-lg transition-transform duration-300 hover:scale-105 shadow">
+            Back to Home
+        </a>
+        <div class="mt-8 text-white/60 text-sm">
+            Want to see what’s coming? <a href="/about-us" class="text-[var(--accent-cyan)] underline hover:text-[var(--accent-blue)] transition">Learn more about us</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

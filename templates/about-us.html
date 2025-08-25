@@ -1,0 +1,96 @@
+{% extends "layout.html" %}
+
+{% block title %}About Us — FitnessFreaks{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative bg-[var(--dark-bg)] text-white pt-20 pb-5 px-4 text-center overflow-hidden">
+    <div class="max-w-3xl mx-auto">
+        <h1 class="text-4xl sm:text-5xl font-extrabold mb-4 tracking-tight">
+            About <span class="text-[var(--accent-cyan)]">Fitness</span>Freaks
+        </h1>
+        <p class="text-lg sm:text-xl text-white/80 mb-6">
+            Science-backed fitness, nutrition, and wellness tools for everyone.<br>
+            No hype. No gatekeeping. Just real results.
+        </p>
+    </div>
+</section>
+
+<!-- Mission & Story -->
+<section class="bg-white py-16 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl sm:text-4xl font-bold text-[var(--primary-text)] mb-4">Our Mission</h2>
+        <p class="text-lg text-[var(--secondary-text)] mb-8">
+            We started FitnessFreaks to make evidence-based fitness and nutrition accessible to everyone—no matter your background, experience, or goals.  
+            <br>
+            Our AI tools and guides are designed to empower you to take control of your health, your way.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-8 justify-center mt-8">
+            <div class="flex-1 bg-[var(--light-bg)] rounded-2xl p-6 border border-[var(--border-color)] shadow ">
+                <h3 class="text-xl font-bold text-[var(--primary-text)] mb-2">Why We Exist</h3>
+                <p class="text-[var(--secondary-text)] text-base">
+                    We believe fitness should be simple, honest, and free from fads. Our mission is to break down barriers and help you build habits that last.
+                </p>
+            </div>
+            <div class="flex-1 bg-[var(--light-bg)] rounded-2xl p-6 border border-[var(--border-color)] shadow ">
+                <h3 class="text-xl font-bold text-[var(--primary-text)] mb-2">What Makes Us Different</h3>
+                <p class="text-[var(--secondary-text)] text-base">
+                    No sign-ups required. No hidden fees. Just actionable tools, personalized plans, and a supportive community—always free.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Values Section -->
+<section class="bg-[var(--light-bg)] py-16 px-4">
+    <div class="max-w-5xl mx-auto text-center">
+        <h2 class="text-3xl sm:text-4xl font-bold text-[var(--primary-text)] mb-8 ">Our Values</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+            <div class="bg-white rounded-2xl p-6 border border-[var(--border-color)] shadow ">
+                <h3 class="text-xl font-bold text-[var(--accent-cyan)] mb-2">Science-First</h3>
+                <p class="text-[var(--secondary-text)] text-base">Everything we share is rooted in research and real-world results, not trends.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-[var(--border-color)] shadow ">
+                <h3 class="text-xl font-bold text-[var(--accent-cyan)] mb-2">No Judgement</h3>
+                <p class="text-[var(--secondary-text)] text-base">All journeys are welcome. We celebrate progress, not perfection.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-[var(--border-color)] shadow ">
+                <h3 class="text-xl font-bold text-[var(--accent-cyan)] mb-2">Community-Driven</h3>
+                <p class="text-[var(--secondary-text)] text-base">We grow together. Our tools and content are shaped by your feedback and needs.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section (Optional, can be removed if solo founder) -->
+<section class="bg-white py-16 px-4">
+    <div class="max-w-4xl mx-auto text-center ">
+        <h2 class="text-3xl sm:text-4xl font-bold text-[var(--primary-text)] mb-8">Meet the Team</h2>
+        <div class="flex flex-col sm:flex-row gap-8 justify-center items-center">
+            <div class="flex flex-col items-center">
+                <img src="{{ url_for('static', filename='team/roshan.jpg') }}" alt="Roshan Satwat" class="w-28 h-28 rounded-full object-cover mb-3 border-4 border-[var(--accent-cyan)] shadow">
+                <h3 class="text-xl font-bold text-[var(--primary-text)]">Roshan Satwat</h3>
+                <p class="text-[var(--secondary-text)] text-base">Founder & Developer</p>
+            </div>
+            <!-- Add more team members as needed -->
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="bg-[var(--light-bg)] py-16 px-4 text-center">
+    <div class="max-w-2xl mx-auto ">
+        <h2 class="text-3xl sm:text-4xl font-bold text-[var(--primary-text)] mb-4">Ready to Start Your Journey?</h2>
+        <p class="text-lg text-[var(--secondary-text)] mb-8">Try our free AI tools or join the FitnessFreaks community today.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/tools/meal-planner" class="bg-[var(--accent-blue)] text-white font-bold px-8 py-3 text-lg rounded-lg transition-transform duration-300 hover:scale-105 flex items-center justify-center">
+                Plan Meals with AI
+            </a>
+            <a href="https://discord.gg/HUnFAa4BVB" target="_blank" rel="noopener noreferrer" class="border-2 border-[var(--accent-blue)] text-[var(--accent-blue)] hover:bg-white/10 px-8 py-3 text-lg font-semibold rounded-lg transition-all duration-300 hover:scale-105 flex items-center justify-center">
+                Join Community
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

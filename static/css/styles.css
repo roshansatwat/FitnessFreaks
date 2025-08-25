@@ -28,18 +28,20 @@ html, body {
     --electric-blue: #007AFF;
     --success-green: #34C759;
     --warm-orange: #FF9500;
-    --input-bg: #F8F9FA;
-    --input-border: #D1D5DB;
+    --input-bg: #FAFBFC;
+    --input-border: #E5E7EB;
     --newsletter-gradient-start: #0EA5E9;
     --newsletter-gradient-end: #06B6D4;
     --warm-orange-10:  #FF95001A;
     --electric-blue-10: #1E90FF1A;
     --accent-green: #22C55E;
+    --accent-green-25: #22C55E40;
     --accent-green-2: #F0FDF4;
 }
 
 body {
     font-family: 'Outfit', sans-serif;
+    background-color: var(--dark-bg);
 }
 
 .logo-futura {
@@ -216,6 +218,24 @@ body.menu-open {
 
 .swap-button:hover {
     background-color: #1872CC; 
+}
+
+.shopping-list-button {
+    background-color: var(--success-green); 
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    padding: 1rem 1.25rem;
+    font-size: 1.125rem; 
+    font-weight: 600; 
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem; 
+    transition: background-color 0.3s ease;
+    width: 100%; 
+    margin-top: 1rem; 
 }
 
 #background-container {

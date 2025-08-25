@@ -17,12 +17,22 @@ from routes.meal_routes import bp as meal_routes
 from routes.blog_routes import bp as blog_routes
 from routes.bmi_routes import bp as bmi_routes
 from routes.fatpercentage_routes import bp as fatpercentage_routes
+from routes.aboutus_routes import bp as aboutus_routes
+from routes.contactus_routes import bp as contactus_routes
+from routes.privacypolicy_routes import bp as privacypolicy_routes
+from routes.login_routes import bp as login_routes
+from routes.macro_calculator_routes import bp as macro_calculator_routes
 
 app.register_blueprint(main_routes)
 app.register_blueprint(meal_routes)
 app.register_blueprint(blog_routes)
 app.register_blueprint(bmi_routes)
 app.register_blueprint(fatpercentage_routes)
+app.register_blueprint(aboutus_routes)
+app.register_blueprint(contactus_routes)
+app.register_blueprint(privacypolicy_routes)
+app.register_blueprint(login_routes)
+app.register_blueprint(macro_calculator_routes)
 
 if __name__ == "__main__":
     app.run(debug=True)

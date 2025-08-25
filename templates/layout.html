@@ -18,15 +18,11 @@
 
 </head>
 <body class="{{ page_bg }}">
-    <div id="background-container">
-        <div class="dust-layer"></div>
-    </div>
-
     <!-- Mobile Nav Bar (below md) -->
    <header class="md:hidden flex items-center justify-between w-full bg-[var(--dark-bg)] backdrop-blur-lg border-b border-white/10 pl-6 pr-4 py-2 sticky top-0 z-50">
         <!-- Logo (Left) -->
-        <a href="/" class="logo-futura-mobile tracking-wider flex items-center">
-            <span class="text-cyan-400">Fitness</span><span class="text-white">Freaks</span>
+        <a href="/" class="text-white text-4xl font-extrabold tracking-tight">
+            <span class="text-[var(--accent-cyan)]">Fitness</span>Freaks
         </a>
 
       <!-- Login and Menu Icon (Right) -->
@@ -45,11 +41,12 @@
   </header>
 
     <!-- Desktop Nav Bar (md and up) -->
-    <div class="hidden md:block pt-4 sticky top-0 z-50">
-        <nav id="main-nav" class="relative w-full max-w-7xl mx-auto bg-black/70 backdrop-blur-lg border border-white/10 rounded-full pl-8 pr-4 py-3">
+    <div class="hidden md:block sticky top-0 z-50">
+        <nav id="main-nav" class="relative w-full mx-auto bg-black/70 backdrop-blur-lg border border-white/10 pl-8 pr-4 py-3">
             <div class="flex items-center justify-between px-4">
                 <!-- Desktop Nav Links (Left) -->
-                <div class="flex items-center gap-6">
+                <div class="flex items-center gap-5">
+                    <a href="/" class="{% if active_page == 'home' %}text-[var(--accent-cyan)] font-semibold{% else %}text-white{% endif %} hover:text-[var(--accent-cyan)] transition-colors">Home</a>
                     <a href="/blog" class="{% if active_page == 'blog' %}text-[var(--accent-cyan)] font-semibold{% else %}text-white{% endif %} hover:text-[var(--accent-cyan)] transition-colors">Blogs</a>
                     <a href="/tools/meal-planner" class="{% if active_page == 'meal-planner' %}text-[var(--accent-cyan)] font-semibold{% else %}text-white{% endif %} hover:text-white transition-colors">AI Meal Planner</a>
                     <div class="relative" id="tools-menu-container">
@@ -67,13 +64,13 @@
                 </div>
                 <!-- Logo (Center) -->
                 <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-                    <a href="/" class="logo-futura tracking-wider flex items-center">
-                        <span class="text-cyan-400">Fitness</span><span class="text-white">Freaks</span>
-                    </a>
+                  <a href="/" class="text-4xl font-extrabold tracking-tight">
+                      <span class="text-[var(--accent-cyan)]">Fitness</span>Freaks
+                  </a>
                 </div>
                 <!-- Desktop: Log In Button (Right) -->
-                <div class="flex items-center gap-6">
-                    <a href="/aboutus" class="{% if active_page == 'about-us' %}text-[var(--accent-cyan)] font-semibold{% else %}text-white{% endif %} hover:text-[var(--accent-cyan)] transition-colors">About Us</a>
+                <div class="flex items-center gap-5">
+                    <a href="/about-us" class="{% if active_page == 'about-us' %}text-[var(--accent-cyan)] font-semibold{% else %}text-white{% endif %} hover:text-[var(--accent-cyan)] transition-colors">About Us</a>
                     <a href="/privacy-policy" class="{% if active_page == 'privacy-policy' %}text-[var(--accent-cyan)] font-semibold{% else %}text-white{% endif %} hover:text-[var(--accent-cyan)] transition-colors">Privacy Policy</a>
                     <a href="/contact-us" class="{% if active_page == 'contact-us' %}text-[var(--accent-cyan)] font-semibold{% else %}text-white{% endif %} hover:text-[var(--accent-cyan)] transition-colors">Contact Us</a>
                     <a href="/login" class="bg-white text-black font-semibold px-6 py-2 rounded-full hover:bg-gray-200 transition-colors">Log In</a>

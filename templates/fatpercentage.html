@@ -7,8 +7,8 @@
     <!-- ======== Hero Section ======== -->
     <section class="text-center py-12 px-4">
         <div class="container mx-auto px-4">
-            <h1 class="text-5xl md:text-6xl font-bold tracking-tight drop-shadow-md [var(--primary-text)]">Body Fat % Calculator</h1>
-            <p class="mt-4 mx-auto text-2xl text-[var(--secondary-text)]">Estimate your body fat percentage.</p>
+            <h1 class="text-5xl font-bold tracking-tight drop-shadow-md [var(--primary-text)]">Body Fat % Calculator</h1>
+            <p class="mt-4 mx-auto text-xl text-[var(--secondary-text)]">Estimate your body fat percentage.</p>
         </div>
     </section>
 
@@ -40,7 +40,7 @@
                             </div>
                             <!-- Shared Inputs -->
                             <div class="metric-fields space-y-6">
-                                <div><label for="bfp-height-cm" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Height (cm)</label><input type="number" id="bfp-height-cm" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 175" required></div>
+                                <div><label for="bfp-height-cm" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Height (cm)</label><input type="number" id="bfp-height-cm" step="any" min="0" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 175" required></div>
                                 <div><label for="bfp-weight-kg" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Weight (kg)</label><input type="number" id="bfp-weight-kg" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 70" step="0.1" required></div>
                                 <div><label for="bfp-neck-cm" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Neck (cm)</label><input type="number" id="bfp-neck-cm" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 38" step="0.1" required></div>
                                 <div><label for="bfp-waist-cm" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Waist (cm)</label><input type="number" id="bfp-waist-cm" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 85" step="0.1" required></div>
@@ -50,13 +50,13 @@
                                 <div>
                                     <label class="block text-sm font-medium text-[var(--primary-text)] mb-2">Height</label>
                                     <div class="flex gap-4">
-                                        <input type="number" id="bfp-height-ft" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="ft">
-                                        <input type="number" id="bfp-height-in" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="in">
+                                        <input type="number" step="any" min="0" id="bfp-height-ft" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="ft">
+                                        <input type="number" step="any" min="0" id="bfp-height-in" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="in">
                                     </div>
                                 </div>
                                 <div>
                                     <label for="bfp-weight-lbs" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Weight (lbs)</label>
-                                    <input type="number" id="bfp-weight-lbs" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 155" required>
+                                    <input type="number" step="any" id="bfp-weight-lbs" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 155" required>
                                 </div>
                                 <div>
                                     <label for="bfp-neck-in" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Neck (in)</label>
@@ -144,7 +144,25 @@
             </button>
             <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 text-[var(--secondary-text)] p-0">
                 <p class="px-6 pb-4">
-                    To be written.
+                    Body fat percentages that are generally considered healthy: <br><br>
+
+                    <span class="text-lg text-[var(--primary-text)] font-bold">For Men:</span> <br>
+                    <span class="text-[var(--primary-text)] font-semibold">Essential fat:</span> 2-5% <br>
+                    <span class="text-[var(--primary-text)] font-semibold">Athletes:</span> 6-13% <br>
+                    <span class="text-[var(--primary-text)] font-semibold">Fitness:</span> 14-17% <br>
+                    <span class="text-[var(--primary-text)] font-semibold">Average:</span> 18-24% <br>
+                    <span class="text-[var(--primary-text)] font-semibold">Above average:</span> 25%+ <br><br>
+
+                    <span class="text-lg text-[var(--primary-text)] font-bold">For Women:</span> <br>
+                    <span class="text-[var(--primary-text)] font-semibold">Essential fat:</span> 10-13% <br>
+                    <span class="text-[var(--primary-text)] font-semibold">Athletes:</span> 14-20% <br>
+                    <span class="text-[var(--primary-text)] font-semibold">Fitness:</span> 21-24% <br>
+                    <span class="text-[var(--primary-text)] font-semibold">Average:</span> 25-31% <br>
+                    <span class="text-[var(--primary-text)] font-semibold">Above average:</span> 32%+ <br><br>
+
+                    Women naturally need higher body fat for hormone production so ladies, don't stress about hitting super low numbers!
+                    Want the full picture? Check your <span class="underline text-[var(--accent-blue)]"><a href="/tools/bmi-calculator">BMI Calculator</span></a> 
+                    results alongside these numbers.
                 </p>
             </div>
             </div>
@@ -159,7 +177,22 @@
                 </button>
                 <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 text-[var(--secondary-text)] p-0">
                     <p class="px-6 pb-4">
-                        To be written.
+                        Too much body fat, especially around your midsection, can increase risks for: <br><br>
+
+                        <span class="text-[var(--primary-text)] font-semibold">
+                            Heart disease and stroke <br>
+                            Type 2 diabetes and insulin resistance <br>
+                            High blood pressure <br>
+                            Sleep apnea <br>
+                            Certain cancers <br>
+                            Joint problems and arthritis <br><br>
+                        </span>
+
+                        The good news? Even losing 5-10% of your body weight can significantly improve your health markers. Ready to take action?
+                        Use our <span class="underline text-[var(--accent-blue)]"><a href="/tools/macro-calculator">Macro Calculator</a></span> 
+                        to set nutrition targets, then get personalized meal plans with our <span class="underline text-[var(--accent-blue)]"><a href="/tools/meal-planner">AI Meal Planner.</a></span>
+                        Our <span class="underline text-[var(--accent-blue)]"><a href="/blog">Blogs</a></span> 
+                        also have tons of tips on nutrition and fitness!
                     </p>
                 </div>
             </div>

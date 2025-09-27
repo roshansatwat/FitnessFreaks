@@ -1,6 +1,7 @@
 from flask import Blueprint, render_template, redirect, request, jsonify
 from flask_cors import CORS, cross_origin
 from dotenv import load_dotenv
+from app import limiter
 from utils.validations import validate_meal_planner_input
 from utils.openai_api import call_openai
 from utils.formatter import build_meal_plan_prompt 
@@ -8,25 +9,22 @@ from utils.ai_helpers import get_geolocation, calculate_macros  # Fixed import
 
 load_dotenv()
 
-allowed_origins=[
-    "http://127.0.0.1:5000"
-]
-
 bp = Blueprint('meal_routes', __name__)
 
 @bp.route('/api/meal-planner', methods=['POST'])
-@cross_origin(origins=allowed_origins)
+@limiter.limit("1000 per day")
 def generate_meal_plan():
     data = request.get_json()
     ip_address = request.headers.get('X-Forwarded-For', request.remote_addr)
     location = get_geolocation(ip_address)
     data['country'] = location['country']
-
     result = validate_meal_planner_input(data)
     is_valid = result.get('success')
     errors_or_cleaned_data = result.get('errors') if not is_valid else result.get('data')
 
-    print(is_valid, data, errors_or_cleaned_data)
+    # Convert timeframe in months from frontend
+    months = int(data.get('goal_weight_timeframe', 0))
+    timeframe_days = months * 30 if months > 0 else None
 
     try:
         target_macros = calculate_macros(
@@ -38,17 +36,20 @@ def generate_meal_plan():
             data['weight_unit'],
             data['current_activity_level'],
             data['main_goal'],
+            float(data.get('goal_weight')) if data.get('goal_weight') else None,
+            timeframe_days
         )
     except Exception as e:
+        print(f"{str(e)}")
         return jsonify({
             "success": False,
             "errors": {"macros": f"Error calculating macros: {str(e)}"}
         }), 400
 
     data['target_calories'] = target_macros.get('calories')
-    data['target_protein'] = target_macros.get('target_protein')
-    data['target_carbs'] = target_macros.get('target_carbs')
-    data['target_fats'] = target_macros.get('target_fats')
+    data['target_protein'] = target_macros.get('protein_g')
+    data['target_carbs'] = target_macros.get('carbs_g')
+    data['target_fats'] = target_macros.get('fats_g')
 
     print(result, is_valid, errors_or_cleaned_data)
     if not is_valid:
@@ -98,3 +99,10 @@ def meals_page():
         generate_meal_plan()
         return redirect('/tools/meal-planner')
     return render_template("meal_planner.html", active_page="meal-planner")
+
+@bp.errorhandler(429)
+def ratelimit_handler(e):
+    return jsonify({
+        "success": False,
+        "message": "Rate limit exceeded: You can only generate 3 meal plans per day."
+    }), 429

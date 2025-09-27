@@ -7,8 +7,8 @@
     <!-- ======== Hero Section ======== -->
     <section class="text-center py-12 px-4">
         <div class="container mx-auto px-4">
-            <h1 class="text-5xl md:text-6xl font-bold tracking-tight drop-shadow-md [var(--primary-text)]">Macro Nutrient Calculator</h1>
-            <p class="mt-4 mx-auto text-2xl text-[var(--secondary-text)]">
+            <h1 class="text-5xl font-bold tracking-tight drop-shadow-md [var(--primary-text)]">Macro Nutrient Calculator</h1>
+            <p class="mt-4 mx-auto text-xl text-[var(--secondary-text)]">
                 Calculate your daily calories, protein, carbs, and fat targets based on your stats and goals.
             </p>
         </div>
@@ -46,7 +46,7 @@
                         <!-- Metric Fields -->
                         <div class="macro-metric-fields">
                             <label for="macro-height-cm" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Height (cm)</label>
-                            <input type="number" id="macro-height-cm" name="height_cm" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 175">
+                            <input type="number" step="any" id="macro-height-cm" name="height_cm" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 175">
                         </div>
                         <div class="macro-metric-fields">
                             <label for="macro-weight-kg" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Weight (kg)</label>
@@ -62,31 +62,46 @@
                         </div>
                         <div class="macro-us-fields hidden">
                             <label for="macro-weight-lbs" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Weight (lbs)</label>
-                            <input type="number" id="macro-weight-lbs" name="weight_lbs" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 155" step="0.1">
+                            <input type="number" step="any" id="macro-weight-lbs" name="weight_lbs" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 155" step="0.1">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <!-- Metric Goal Weight -->
+                            <div class="macro-metric-fields">
+                                <label for="goal_weight_metric" class="block text-sm font-medium mb-2 text-[var(--primary-text)]">Goal Weight (kg)</label>
+                                <input type="number" step="any" id="goal_weight_metric" name="goal_weight_metric" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 70">
+                            </div>
+                            <!-- US Goal Weight -->
+                            <div class="macro-us-fields hidden">
+                                <label for="goal_weight_us" class="block text-sm font-medium mb-2 text-[var(--primary-text)]">Goal Weight (lbs)</label>
+                                <input type="number" step="any" id="goal_weight_us" name="goal_weight_us" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 155">
+                            </div>
+                    <!-- Goal Weight Timeframe -->
+                        <div>
+                            <label for="goal_weight_timeframe" class="block text-sm font-medium mb-2 text-[var(--primary-text)]">When do you want to reach your goal? (In Months)</label>
+                            <input type="number" id="goal_weight_timeframe" name="goal_weight_timeframe" min="1" max="36" required class="bg-[var(--input-bg)] border-[var(--input-border)] w-full px-4 py-3 form-input" placeholder="e.g., 12">
                         </div>
                     </div>
                     <div>
                         <label for="macro-activity" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Current Activity Level</label>
                         <select id="macro-activity" name="activity_level" required class="bg-[var(--input-bg)] form-input form-select w-full p-3 rounded-lg appearance-none">
-                            <option value="">Select Activity Level</option>
-                            <option value="Couch Potato (Little to no exercise)">Couch Potato (Little to no exercise)</option>
-                            <option value="Weekend Warrior (Exercise 1-2 times per week)">Weekend Warrior (Exercise 1-2 times per week)</option>
-                            <option value="Regular Gym-Goer (3-4 times per week)">Regular Gym-Goer (3-4 times per week)</option>
-                            <option value="Fitness Enthusiast (5+ times per week)">Fitness Enthusiast (5+ times per week)</option>
-                            <option value="Athlete/Very Active (Daily intense training)">Athlete/Very Active (Daily intense training)</option>
+                            <option value="Sedentary">Sedentary (Little to no exercise)</option>
+                            <option value="lightly_active">Lightly Active (Light exercise/sports 1-3 days/week)</option>
+                            <option value="moderately_active">Moderately Active (Moderate exercise 3-5 days/week)</option>
+                            <option value="active">Active (Hard exercise/sports 6-7 days/week)</option>
+                            <option value="very_active">Very Active (Twice-daily training / physical job / athlete)</option>
                         </select>
                     </div>
                     <div>
                         <label for="macro-goal" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Main Goal</label>
                         <select id="macro-goal" name="main_goal" required class="bg-[var(--input-bg)] form-input form-select w-full p-3 rounded-lg appearance-none">
-                            <option value="">Select Main Goal</option>
-                            <option value="loose_weight">Lose weight and feel great</option>
-                            <option value="build_muscle">Build muscle and get stronger</option>
-                            <option value="maintain_weight">Maintain current weight</option>
-                            <option value="body_recomposition">Lose fat while building muscle (body recomposition)</option>
-                            <option value="eat_healthier">Just eat healthier (no specific weight goal)</option>
-                            <option value="boost_energy">Boost energy levels</option>
-                            <option value="get_competition_ready">Get competition/event ready</option>
+                            <option value="lose_weight">Lose Fat / Weight Loss</option>
+                            <option value="build_muscle">Build Muscle & Strength</option>
+                            <option value="maintain_weight">Maintain Weight</option>
+                            <option value="body_recomposition">Body Recomposition (Lose Fat + Build Muscle)</option>
+                            <option value="improve_health">Improve Health & Nutrition (No strict weight goal)</option>
+                            <option value="boost_energy">Boost Energy / Feel Better</option>
+                            <option value="competition_ready">Competition / Event Prep</option>
                         </select>
                     </div>
                     <div class="pt-2">
@@ -98,10 +113,145 @@
             </div>
         </div>
     </section>
+    
+<!-- FAQs Section -->
+    <section class="mx-auto px-4 max-w-4xl">
+        <div class="space-y-4">
+            <!-- Q1 -->
+            <div class="bg-white border border-[var(--border-color)] rounded-lg overflow-hidden shadow">
+            <button class="w-full flex justify-between items-center p-6 text-left text-[var(--primary-text)] font-bold text-xl accordion-btn">
+                FAQs
+                <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+            </button>
+            <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 p-0">
+                <h2 class="px-6 py-4 text-xl font-bold [var(--text-primary)]">What are macros and why should I care?</h2>
+                <p class="px-6 text-[var(--secondary-text)]">
+                    Macros (macronutrients) are the big three nutrients your body needs in large amounts: protein (builds muscle), 
+                    carbs (energy), and fats (hormones & brain function). Tracking them helps you eat for your goals instead of 
+                    just winging it!
+                </p>
+                <h2 class="px-6 py-4 text-xl font-bold [var(--text-primary)]">How accurate is this macro calculator?</h2>
+                <p class="px-6 text-[var(--secondary-text)]">
+                    Pretty darn accurate for most people! We use proven formulas considering your age, gender, weight, height, 
+                    activity level, and goals. These are starting points though—your body might need slight tweaks, and that's 
+                    totally normal.
+                </p>
+                <h2 class="px-6 py-4 text-xl font-bold [var(--text-primary)]">Should I hit my macros exactly every day?</h2>
+                <p class="px-6 text-[var(--secondary-text)]">
+                    Nah, you're not a robot! Aim to get close most days (within 5-10g is totally fine). Focus on weekly averages 
+                    rather than daily perfection. Life happens—sometimes you'll eat more carbs at brunch, less protein at dinner.
+                </p>
+                <h2 class="px-6 py-4 text-xl font-bold [var(--text-primary)]">What if I'm not seeing results with these macros?</h2>
+                <p class="px-6 text-[var(--secondary-text)]">
+                    Give it 2-3 weeks first—your body needs time to adjust. Still nothing? Try tweaking calories by 100-200 up or down. 
+                    Feeling tired? Add carbs. Always hungry? Bump up protein and fiber.
+                </p>
+                <h2 class="px-6 py-4 text-xl font-bold [var(--text-primary)]">Can I eat whatever I want if it fits my macros?</h2>
+                <p class="px-6 pb-4 text-[var(--secondary-text)]">
+                    Technically yes, but you'll feel way better eating mostly whole foods! The 80/20 rule works great—hit your macros 
+                    with nutritious foods 80% of the time, then enjoy flexibility for the fun stuff.
+                </p>
+            </div>
+        </div>
+
+            <!-- Q2 -->
+            <div class="bg-white border border-[var(--border-color)] rounded-lg overflow-hidden shadow">
+            <button class="w-full flex justify-between items-center p-6 text-left text-[var(--primary-text)] font-bold text-xl accordion-btn">
+                Understanding your macro breakdown
+                <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+            </button>
+            <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 text-[var(--secondary-text)] p-0">
+                <p class="px-6 pb-4">
+                    Here's what each macro does and typical ranges: <br><br>
+
+                    <span class="text-lg text-[var(--primary-text)] font-bold">Protein (4 calories per gram):</span> <br>
+                    <span class="text-[var(--primary-text)] font-semibold">Purpose:</span> Builds/repairs muscle, keeps you full <br>
+                    <span class="text-[var(--primary-text)] font-semibold">Range:</span> 0.8-1.2g per lb bodyweight <br>
+                    <span class="text-[var(--primary-text)] font-semibold">Sources:</span> Chicken, fish, eggs, beans, Greek yogurt <br><br>
+
+                    <span class="text-lg text-[var(--primary-text)] font-bold">Carbohydrates (4 calories per gram):</span> <br>
+                    <span class="text-[var(--primary-text)] font-semibold">Purpose:</span> Primary energy source, brain fuel <br>
+                    <span class="text-[var(--primary-text)] font-semibold">Range:</span> 30-60% of total calories <br>
+                    <span class="text-[var(--primary-text)] font-semibold">Sources:</span> Rice, oats, fruits, vegetables, potatoes <br><br>
+
+                    <span class="text-lg text-[var(--primary-text)] font-bold">Fats (9 calories per gram):</span> <br>
+                    <span class="text-[var(--primary-text)] font-semibold">Purpose:</span> Hormone production, vitamin absorption <br>
+                    <span class="text-[var(--primary-text)] font-semibold">Range:</span> 20-35% of total calories <br>
+                    <span class="text-[var(--primary-text)] font-semibold">Sources:</span> Avocado, nuts, olive oil, salmon <br><br>
+
+                    Want meals that hit these targets perfectly? Try our <span class="underline text-[var(--accent-blue)]"><a href="/tools/meal-planner">AI Meal Planner</a></span> 
+                    for personalized recipes!
+                </p>
+            </div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="bg-white border border-[var(--border-color)] rounded-lg overflow-hidden shadow">
+                <button class="w-full flex justify-between items-center p-6 text-left text-[var(--primary-text)] font-bold text-xl accordion-btn">
+                    Macro tracking tips for beginners
+                    <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 text-[var(--secondary-text)] p-0">
+                    <p class="px-6 pb-4">
+                        Starting macro tracking? Here's how to make it actually sustainable: <br><br>
+
+                        <span class="text-[var(--primary-text)] font-semibold">
+                            Start simple - Track just protein for the first week <br>
+                            Use a food scale - Eyeballing portions is surprisingly inaccurate <br>
+                            Prep similar meals - Makes tracking way easier <br>
+                            Log as you go - Don't wait until the end of the day <br>
+                            Focus on fiber-rich carbs - They'll keep you fuller longer <br>
+                            Don't stress minor overages - 5-10g over is totally fine <br><br>
+                        </span>
+
+                        Pro tip: Get your <span class="underline text-[var(--accent-blue)]"><a href="/tools/bmi-calculator">BMI</a></span> 
+                        and <span class="underline text-[var(--accent-blue)]"><a href="/tools/body-fat-calculator">Body Fat Percentage</a></span> 
+                        first for more accurate targets. Our <span class="underline text-[var(--accent-blue)]"><a href="/blog">Blogs</a></span> 
+                        have detailed guides on meal prep and macro-friendly recipes too!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
 </div>
 {% endblock %}
 
 {% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const accordionButtons = document.querySelectorAll('.accordion-btn');
+
+    accordionButtons.forEach(button => {
+        button.addEventListener('click', function () {
+            const content = this.nextElementSibling;
+            const icon = this.querySelector('svg');
+
+            // Close all other accordions
+            document.querySelectorAll('.accordion-content').forEach(c => {
+                if (c !== content) {
+                    c.style.maxHeight = null;
+                    c.previousElementSibling.querySelector('svg').classList.remove('rotate-180');
+                }
+            });
+
+            // Toggle the clicked accordion
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                icon.classList.remove('rotate-180');
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+                icon.classList.add('rotate-180');
+            }
+        });
+    });
+});
+</script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     // --- Unit Toggle Logic ---
@@ -146,35 +296,49 @@ document.addEventListener('DOMContentLoaded', function () {
         // Gather form data
         const age = parseInt(document.getElementById('macro-age').value);
         const gender = document.getElementById('macro-gender').value;
-        let height, height_unit, weight, weight_unit;
+        let height, weight, goal_weight;
+        let height_unit = 'cm', weight_unit = 'kg', goal_weight_unit = 'kg';
+
         if (currentUnit === 'metric') {
             height = parseFloat(document.getElementById('macro-height-cm').value);
             weight = parseFloat(document.getElementById('macro-weight-kg').value);
-            height_unit = 'cm';
-            weight_unit = 'kg';
+            goal_weight = parseFloat(document.getElementById('goal_weight_metric').value);
+            // All units are metric
         } else {
             const ft = parseFloat(document.getElementById('macro-height-ft').value) || 0;
             const inch = parseFloat(document.getElementById('macro-height-in').value) || 0;
-            height = (ft * 12) + inch;
-            weight = parseFloat(document.getElementById('macro-weight-lbs').value);
-            height_unit = 'in';
-            weight_unit = 'lb';
+            // Convert to cm
+            height = ((ft * 12) + inch) * 2.54;
+            // Convert lbs to kg
+            weight = parseFloat(document.getElementById('macro-weight-lbs').value) * 0.453592;
+            goal_weight = parseFloat(document.getElementById('goal_weight_us').value) * 0.453592;
+            // All units are metric for backend
         }
-        const activity_level = document.getElementById('macro-activity').value;
-        const main_goal = document.getElementById('macro-goal').value;
+
+        const activitySelect = document.getElementById('macro-activity');
+        const activity_level = activitySelect.options[activitySelect.selectedIndex].textContent.trim();
+
+        const goalSelect = document.getElementById('macro-goal');
+        const main_goal = goalSelect.options[goalSelect.selectedIndex].textContent.trim();
+
+        const goal_weight_timeframe = parseInt(document.getElementById('goal_weight_timeframe').value);
 
         // Basic validation
-        if (!age || !gender || !height || !weight || !activity_level || !main_goal) {
+        if (!age || !gender || !height || !weight || !activity_level || !main_goal || !goal_weight || !goal_weight_timeframe) {
             return showError('Please fill in all fields.');
         }
 
-        // Send to backend
+        // Send to backend (all metric units)
         try {
             const response = await fetch("/api/macro-calculator", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    age, gender, height, height_unit, weight, weight_unit, current_activity_level: activity_level, main_goal
+                    age, gender, height, height_unit, weight, weight_unit,
+                    goal_weight, goal_weight_unit,
+                    goal_weight_timeframe,
+                    current_activity_level: activity_level,
+                    main_goal: main_goal
                 })
             });
             const result = await response.json();
@@ -190,15 +354,15 @@ document.addEventListener('DOMContentLoaded', function () {
                         </div>
                         <div>
                             <div class="text-[var(--secondary-text)] text-sm">Protein (g)</div>
-                            <div class="text-3xl font-bold text-[var(--primary-text)]">${macros.target_protein}</div>
+                            <div class="text-3xl font-bold text-[var(--primary-text)]">${macros.protein_g}</div>
                         </div>
                         <div>
                             <div class="text-[var(--secondary-text)] text-sm">Carbs (g)</div>
-                            <div class="text-3xl font-bold text-[var(--primary-text)]">${macros.target_carbs}</div>
+                            <div class="text-3xl font-bold text-[var(--primary-text)]">${macros.carbs_g}</div>
                         </div>
                         <div>
                             <div class="text-[var(--secondary-text)] text-sm">Fat (g)</div>
-                            <div class="text-3xl font-bold text-[var(--primary-text)]">${macros.target_fats}</div>
+                            <div class="text-3xl font-bold text-[var(--primary-text)]">${macros.fats_g}</div>
                         </div>
                     </div>
                 `;

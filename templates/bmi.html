@@ -7,14 +7,14 @@
     <!-- ======== Hero Section ======== -->
     <section class="text-center py-12 px-4">
         <div class="container mx-auto px-4">
-            <h1 class="text-5xl md:text-6xl font-bold tracking-tight drop-shadow-md [var(--primary-text)]">BMI Calculator</h1>
-            <p class="mt-4 mx-auto text-2xl text-[var(--secondary-text)]">Quickly calculate your Body Mass Index.</p>
+            <h1 class="text-5xl font-bold tracking-tight drop-shadow-md [var(--primary-text)]">BMI Calculator</h1>
+            <p class="mt-4 mx-auto text-xl text-[var(--secondary-text)]">Quickly calculate your Body Mass Index.</p>
         </div>
     </section>
 
     <!-- ======== Calculator Section ======== -->
     <section class="py-12 md:py-12">
-        <div class="container mx-auto px-4 max-w-4xl">
+        <div class="mx-auto px-4 max-w-4xl">
             <!-- Unit Toggle -->
             <div class="flex justify-center mb-8">
                 <div class="unit-toggle-bg p-1 rounded-lg inline-flex">
@@ -37,14 +37,14 @@
                                     </div>
                                     <div>
                                         <label for="bmi-height-cm" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Height (cm)</label>
-                                        <input type="number" id="bmi-height-cm" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 175">
+                                        <input type="number" step="any" id="bmi-height-cm" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 175">
                                     </div>
                                 </div>
                                 <!-- US Inputs -->
                                 <div class="us-fields hidden space-y-6">
                                     <div>
                                         <label for="bmi-weight-lbs" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Weight (lbs)</label>
-                                        <input type="number" id="bmi-weight-lbs" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 155">
+                                        <input type="number" step="any" id="bmi-weight-lbs" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 155">
                                     </div>
                                     <div>
                                         <label class="block text-sm font-medium text-[var(--primary-text)] mb-2">Height</label>
@@ -60,7 +60,7 @@
                             </div>
                         </form>
                         <!-- BMI Results -->
-                        <div id="bmi-results" class="results-card hidden p-6 bg-[var(--input-bg)] rounded-2xl text-center space-y-4"></div>
+                        <div id="bmi-results" class="results-card hidden"></div>
                     </div>
                 </div>
                 <!-- Did You Know? (takes 4 of 12 columns) -->
@@ -126,7 +126,15 @@
             </button>
             <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 text-[var(--secondary-text)] p-0">
                 <p class="px-6 pb-4">
-                    To be written.
+                    Here's the standard BMI breakdown for adults (18+): <br><br>
+
+                    <span class="text-[var(--primary-text)] font-semibold">Underweight:</span> Below 18.5 <br>
+                    <span class="text-[var(--primary-text)] font-semibold">Normal weight:</span> 18.5-24.9 <br>
+                    <span class="text-[var(--primary-text)] font-semibold">Overweight:</span> 25-29.9 <br>
+                    <span class="text-[var(--primary-text)] font-semibold">Obese:</span> 30 and above <br><br>
+
+                    Remember, BMI is just one piece of the puzzle—it doesn't account for muscle mass, bone density, or where you carry weight. A rugby player might have a "high" BMI but be in incredible shape!
+                    For a more complete picture, make sure to try our <span class="underline text-[var(--accent-blue)]"><a href="/tools/body-fat-calculator">Fat % Calculator</span></a> too!
                 </p>
             </div>
             </div>
@@ -141,7 +149,14 @@
                 </button>
                 <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 text-[var(--secondary-text)] p-0">
                     <p class="px-6 pb-4">
-                        To be written.
+                        Kids' BMI is trickier because they're constantly growing. Instead of fixed numbers, we use percentiles compared to other kids their age: <br><br>
+
+                        <span class="text-[var(--primary-text)] font-semibold">Underweight:</span> Below 5th percentile <br>
+                        <span class="text-[var(--primary-text)] font-semibold">Normal weight:</span> 5th to 85th percentile <br>
+                        <span class="text-[var(--primary-text)] font-semibold">Overweight:</span> 85th to 95th percentile <br>
+                        <span class="text-[var(--primary-text)] font-semibold">Obese:</span> Above 95th percentile <br><br>
+
+                        Always chat with your pediatrician about kids' growth—they're the experts on what's healthy for your little human.
                     </p>
                 </div>
             </div>
@@ -156,7 +171,17 @@
                 </button>
                 <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 text-[var(--secondary-text)] p-0">
                     <p class="px-6 pb-4">
-                        To be written.
+                        Being significantly overweight can increase risks for: <br><br>
+
+                        <span class="text-[var(--primary-text)] font-semibold">
+                            Heart disease and high blood pressure <br>
+                            Type 2 diabetes <br>
+                            Sleep apnea and breathing issues <br>
+                            Joint problems (your knees will thank you for staying healthy!) <br><br>
+                        </span>
+
+                        But here's the thing—small, sustainable changes make huge differences. Ready to start? Use our <span class="underline text-[var(--accent-blue)]"><a href="/tools/macro-calculator">Macro Calculator</a></span>
+                        to find your ideal daily nutrition targets, then let our <span class="underline text-[var(--accent-blue)]"><a href="/tools/meal-planner">AI Meal Planner</a></span> create meals that fit your goals.
                     </p>
                 </div>
             </div>
@@ -171,7 +196,21 @@
                 </button>
                 <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 text-[var(--secondary-text)] p-0">
                     <p class="px-6 pb-4">
-                        To be written.
+                        Being underweight isn't automatically healthy either. It can lead to: <br><br>
+
+                        <span class="text-[var(--primary-text)] font-semibold">
+                            Weakened immune system (getting sick more often) <br>
+                            Bone loss and fractures <br>
+                            Fertility issues <br>
+                            Feeling constantly cold or tired <br>
+                            Poor wound healing <br><br>
+                        </span>
+
+                        If you're naturally lean, that's totally fine! But if you've lost weight unintentionally, it's worth checking in with a doctor.
+                        If you wanna gain weight healthily, try our <span class="underline text-[var(--accent-blue)]"><a href="/tools/macro-calculator">Macro Calculator</a></span> to find your daily nutrition needs,
+                        then let our <span class="underline text-[var(--accent-blue)]"><a href="/tools/meal-planner">AI Meal Planner</a></span> suggest meals that will help you bulk up smartly. 
+                        Our <span class="underline text-[var(--accent-blue)]"><a href="/blog">Blogs</a></span> 
+                        are also packed with tips on nutrition and fitness!
                     </p>
                 </div>
             </div>
@@ -286,10 +325,19 @@ document.addEventListener('DOMContentLoaded', function() {
         else if (bmiPrime >= 1.2) classification = 'Obese';
         
         bmiResultsEl.innerHTML = `
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div><p class="text-[var(--secondary-text)] text-sm">BMI</p><p class="text-[var(--primary-text)] text-3xl font-bold">${bmi.toFixed(1)}</p></div>
-                <div><p class="text-[var(--secondary-text)] text-sm">BMI Prime</p><p class="text-[var(--primary-text)] text-3xl font-bold">${bmiPrime.toFixed(2)}</p></div>
-                <div><p class="text-[var(--secondary-text)] text-sm">Classification</p><p class="text-[var(--primary-text)] text-3xl font-bold">${classification}</p></div>
+            <div class="p-6 bg-[var(--input-bg)] rounded-2xl flex flex-col sm:flex-row justify-center items-stretch gap-4 text-center">
+                <div class="flex-1 flex flex-col justify-center items-center">
+                    <p class="text-[var(--secondary-text)] text-sm mb-1">BMI Score</p>
+                    <p class="text-[var(--primary-text)] text-3xl font-bold">${bmi.toFixed(1)}</p>
+                </div>
+                <div class="flex-1 flex flex-col justify-center items-center">
+                    <p class="text-[var(--secondary-text)] text-sm mb-1">BMI Prime</p>
+                    <p class="text-[var(--primary-text)] text-3xl font-bold">${bmiPrime.toFixed(2)}</p>
+                </div>
+                <div class="flex-1 flex flex-col justify-center items-center">
+                    <p class="text-[var(--secondary-text)] text-sm mb-1">Classification</p>
+                    <p class="text-[var(--primary-text)] text-3xl font-bold break-words truncate max-w-[120px] sm:max-w-none">${classification}</p>
+                </div>
             </div>
         `;
         bmiResultsEl.classList.remove('hidden');

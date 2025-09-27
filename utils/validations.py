@@ -109,23 +109,23 @@ def validate_meal_planner_input(data):
         errors['gender'] = "Invalid gender option selected."
 
     ALLOWED_ACTIVITY_LEVEL = [
-        'Couch Potato (Little to no exercise)',
-        'Weekend Warrior (Exercise 1-2 times per week)',
-        'Regular Gym-Goer (3-4 times per week)',
-        'Fitness Enthusiast (5+ times per week)',
-        'Athlete/Very Active (Daily intense training)'
+        'Sedentary (Little to no exercise)',
+        'Lightly Active (Light exercise/sports 1-3 days/week)',
+        'Moderately Active (Moderate exercise 3-5 days/week)',
+        'Active (Hard exercise/sports 6-7 days/week)',
+        'Very Active (Twice-daily training / physical job / athlete)'
     ]
     if data['current_activity_level'] not in ALLOWED_ACTIVITY_LEVEL:
         errors['current_activity_level'] = "Invalid activity level selected."
 
     ALLOWED_MAIN_GOAL = [
-        'Lose weight and feel great',
-        'Build muscle and get stronger',
-        'Maintain current weight',
-        'Lose fat while building muscle (body recomposition)',
-        'Just eat healthier (no specific weight goal)',
-        'Boost energy levels',
-        'Get competition/event ready'
+        'Lose Fat / Weight Loss',
+        'Build Muscle & Strength',
+        'Maintain Weight',
+        'Body Recomposition (Lose Fat + Build Muscle)',
+        'Improve Health & Nutrition (No strict weight goal)',
+        'Boost Energy / Feel Better',
+        'Competition/Event Prep'
     ]
     if data['main_goal'] not in ALLOWED_MAIN_GOAL:
         errors['main_goal'] = "Invalid main goal selected."

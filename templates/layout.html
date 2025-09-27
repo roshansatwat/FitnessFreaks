@@ -21,22 +21,13 @@
     <!-- Mobile Nav Bar (below md) -->
    <header class="md:hidden flex items-center justify-between w-full bg-[var(--dark-bg)] backdrop-blur-lg border-b border-white/10 pl-6 pr-4 py-2 sticky top-0 z-50">
         <!-- Logo (Left) -->
-        <a href="/" class="text-white text-4xl font-extrabold tracking-tight">
+        <a href="/" class="text-white text-3xl font-extrabold tracking-tight">
             <span class="text-[var(--accent-cyan)]">Fitness</span>Freaks
         </a>
 
       <!-- Login and Menu Icon (Right) -->
       <div class="flex items-center gap-2">
-          <a href="/login" class="font-light text-white">Login</a>
-          <button id="mobile-menu-button" class="p-2">
-              <div class="flex items-center justify-center w-12 h-9 bg-white rounded-2xl transition-colors">
-                  <div class="w-5 h-5 text-black">
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                          <path fill-rule="evenodd" d="M12 2.25c.414 0 .75.336.75.75v8.25h8.25a.75.75 0 010 1.5H12.75v8.25a.75.75 0 01-1.5 0V12.75H3a.75.75 0 010-1.5h8.25V3a.75.75 0 01.75-.75z" clip-rule="evenodd" />
-                      </svg>
-                  </div>
-              </div>
-          </button>
+          <a href="/login" class="font-light text-xl text-white">Login</a>
       </div>
   </header>
 
@@ -79,16 +70,6 @@
         </nav>
     </div>
 
-    <!-- Mobile Menu (your custom version, only for mobile) -->
-    <div id="mobile-menu" class="fixed inset-0 z-40 flex flex-col items-start gap-4 text-2xl bg-black/90 px-8 py-16 hidden transition-all duration-300">
-        <button id="close-menu-button" class="absolute top-5 right-6 text-xl text-white transition">Close</button>
-        <a href="/" class="mobile-menu-link text-left hover:text-[var(--accent-cyan)] transition">Home</a>
-        <a href="/blog" class="mobile-menu-link hover:text-[var(--accent-cyan)] transition">Blogs</a>
-        <a href="/tools/meal-planner" class="mobile-menu-link hover:text-[var(--accent-cyan)] transition">AI Meal Planner</a>
-        <a href="/tools/body-fat-calculator" class="mobile-menu-link hover:text-[var(--accent-cyan)] transition">Fat % Calculator</a>
-        <a href="/tools/bmi-calculator" class="mobile-menu-link hover:text-[var(--accent-cyan)] transition">BMI Calculator</a>
-    </div>
-
     <main>
         {% block content %}{% endblock %}
     </main>
@@ -110,6 +91,9 @@
         <h4 class="font-semibold mb-4 text-white">Content</h4>
         <ul class="space-y-3 text-[var(--secondary-text-light)] text-sm">
           <li><a href="/blog" class="hover:text-[var(--accent-cyan)] transition-colors">Blogs</a></li>
+          <li><a href="/about-us" class="hover:text-[var(--accent-cyan)] transition-colors">About Us</a></li>
+          <li><a href="/contact-us" class="hover:text-[var(--accent-cyan)] transition-colors">Contact Us</a></li>
+          <li><a href="/privacy-policy" class="hover:text-[var(--accent-cyan)] transition-colors">Privacy Policy</a></li>
         </ul>
       </div>
 
@@ -118,6 +102,7 @@
         <h4 class="font-semibold mb-4 text-white">Tools</h4>
         <ul class="space-y-3 text-[var(--secondary-text-light)] text-sm">
           <li><a href="/tools/meal-planner" class="hover:text-[var(--accent-cyan)] transition-colors">AI Meal Planner</a></li>
+          <li><a href="/tools/macro-calculator" class="hover:text-[var(--accent-cyan)] transition-colors">Macro Calculator</a></li>
           <li><a href="/tools/bmi-calculator" class="hover:text-[var(--accent-cyan)] transition-colors">BMI Calculator</a></li>
           <li><a href="/tools/body-fat-calculator" class="hover:text-[var(--accent-cyan)] transition-colors">Fat Percentage Calculator</a></li>
         </ul>
@@ -169,6 +154,9 @@
         <h4 class="font-semibold mb-4 text-white">Content</h4>
         <ul class="space-y-3 text-[var(--secondary-text-light)] text-sm">
           <li><a href="/blog" class="hover:text-[var(--accent-cyan)] transition-colors">Blogs</a></li>
+          <li><a href="/about-us" class="hover:text-[var(--accent-cyan)] transition-colors">About Us</a></li>
+          <li><a href="/contact-us" class="hover:text-[var(--accent-cyan)] transition-colors">Contact Us</a></li>
+          <li><a href="/privacy-policy" class="hover:text-[var(--accent-cyan)] transition-colors">Privacy Policy</a></li>
         </ul>
       </div>
 
@@ -177,6 +165,7 @@
         <h4 class="font-semibold mb-4 text-white">Tools</h4>
         <ul class="space-y-3 text-[var(--secondary-text-light)] text-sm">
           <li><a href="/tools/meal-planner" class="hover:text-[var(--accent-cyan)] transition-colors">AI Meal Planner</a></li>
+          <li><a href="/tools/macro-calculator" class="hover:text-[var(--accent-cyan)] transition-colors">Macro Calculator</a></li>
           <li><a href="/tools/bmi-calculator" class="hover:text-[var(--accent-cyan)] transition-colors">BMI Calculator</a></li>
           <li><a href="/tools/body-fat-calculator" class="hover:text-[var(--accent-cyan)] transition-colors">Fat Percentage Calculator</a></li>
         </ul>
@@ -211,6 +200,109 @@
     </div>
   </div>
 </footer>
+
+<!-- Modern Mobile Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 z-50 bg-black/90 border-t border-white/10 flex justify-between items-center px-2 py-1 md:hidden shadow-2xl">
+    <!-- Home -->
+    <a href="/" class="flex flex-col items-center flex-1 py-2 text-white hover:text-[var(--accent-cyan)] transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l9-9 9 9M4 10v10a1 1 0 001 1h3m10-11v10a1 1 0 01-1 1h-3m-6 0h6"/></svg>
+        <span class="text-xs">Home</span>
+    </a>
+    <!-- Blogs -->
+    <a href="/blog" class="flex flex-col items-center flex-1 py-2 text-white hover:text-[var(--accent-cyan)] transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21H5a2 2 0 01-2-2V7a2 2 0 012-2h4l2-2 2 2h4a2 2 0 012 2v12a2 2 0 01-2 2z"/></svg>
+        <span class="text-xs">Blogs</span>
+    </a>
+    <!-- AI Meal Planner (Floating Action Button) -->
+    <a href="/tools/meal-planner" class="relative -mt-8 z-10 flex flex-col items-center">
+        <span class="flex items-center justify-center w-14 h-14 rounded-full bg-[var(--accent-cyan)] shadow-lg border-4 border-black text-black hover:bg-cyan-400 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </span>
+        <span class="text-xs mt-1 text-white">Meal Plan</span>
+    </a>
+    <!-- Tools Dropdown (Sheet) -->
+    <button id="mobile-tools-btn" class="flex flex-col items-center flex-1 py-2 text-white hover:text-[var(--accent-cyan)] transition focus:outline-none">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="10" stroke-width="2"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h8m-4-4v8"/></svg>
+        <span class="text-xs">Tools</span>
+    </button>
+    <!-- More (Drawer) -->
+    <button id="mobile-more-btn" class="flex flex-col items-center flex-1 py-2 text-white hover:text-[var(--accent-cyan)] transition focus:outline-none">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="12" r="2"/></svg>
+        <span class="text-xs">More</span>
+    </button>
+</nav>
+
+<!-- Tools Sheet (Bottom Sheet) -->
+<div id="mobile-tools-sheet" class="fixed inset-0 z-50 bg-black/60 flex items-end justify-center pointer-events-none opacity-0 transition-opacity duration-200 md:hidden">
+    <div class="w-full max-w-md bg-[var(--dark-bg)] rounded-t-3xl p-6 pb-10 shadow-2xl">
+        <h3 class="text-lg font-semibold text-white mb-4">Tools</h3>
+        <ul class="space-y-3">
+            <li><a href="/tools/meal-planner" class="block text-white hover:text-[var(--accent-cyan)] transition">AI Meal Planner</a></li>
+            <li><a href="/tools/macro-calculator" class="block text-white hover:text-[var(--accent-cyan)] transition">Macro Calculator</a></li>
+            <li><a href="/tools/bmi-calculator" class="block text-white hover:text-[var(--accent-cyan)] transition">BMI Calculator</a></li>
+            <li><a href="/tools/body-fat-calculator" class="block text-white hover:text-[var(--accent-cyan)] transition">Fat % Calculator</a></li>
+        </ul>
+        <button id="close-tools-sheet" class="mt-6 w-full py-2 rounded-lg bg-[var(--accent-cyan)] text-black font-semibold">Close</button>
+    </div>
+</div>
+
+<!-- More Drawer (Side Drawer) -->
+<div id="mobile-more-drawer" class="fixed inset-0 z-50 bg-black/60 flex justify-end pointer-events-none opacity-0 transition-opacity duration-200 md:hidden">
+    <div class="w-64 h-full bg-[var(--dark-bg)] p-6 shadow-2xl flex flex-col">
+        <button id="close-more-drawer" class="mb-6 text-right text-white text-lg">✕</button>
+        <a href="/about-us" class="block text-white hover:text-[var(--accent-cyan)] mb-4">About Us</a>
+        <a href="/privacy-policy" class="block text-white hover:text-[var(--accent-cyan)] mb-4">Privacy Policy</a>
+        <a href="/contact-us" class="block text-white hover:text-[var(--accent-cyan)] mb-4">Contact Us</a>
+        <a href="/login" class="block text-white hover:text-[var(--accent-cyan)] mb-4">Log In</a>
+        <div class="mt-8">
+            <span class="block text-[var(--accent-cyan)] font-semibold mb-2">Connect</span>
+            <a href="https://www.youtube.com/@FitnessFreaksdotcom" target="_blank" class="block text-white hover:text-[var(--accent-cyan)] mb-2">YouTube</a>
+            <a href="https://www.instagram.com/fitnessfreaksdotcom/" target="_blank" class="block text-white hover:text-[var(--accent-cyan)] mb-2">Instagram</a>
+            <a href="https://www.tiktok.com/@fitnessfreaksdotcom" target="_blank" class="block text-white hover:text-[var(--accent-cyan)] mb-2">TikTok</a>
+            <a href="https://x.com/FitnessFreakss" target="_blank" class="block text-white hover:text-[var(--accent-cyan)]">X</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Tools Sheet Logic
+    const toolsBtn = document.getElementById('mobile-tools-btn');
+    const toolsSheet = document.getElementById('mobile-tools-sheet');
+    const closeToolsSheet = document.getElementById('close-tools-sheet');
+    toolsBtn && toolsBtn.addEventListener('click', () => {
+        toolsSheet.classList.remove('pointer-events-none', 'opacity-0');
+        toolsSheet.classList.add('pointer-events-auto', 'opacity-100');
+    });
+    closeToolsSheet && closeToolsSheet.addEventListener('click', () => {
+        toolsSheet.classList.add('pointer-events-none', 'opacity-0');
+        toolsSheet.classList.remove('pointer-events-auto', 'opacity-100');
+    });
+    toolsSheet && toolsSheet.addEventListener('click', (e) => {
+        if (e.target === toolsSheet) {
+            toolsSheet.classList.add('pointer-events-none', 'opacity-0');
+            toolsSheet.classList.remove('pointer-events-auto', 'opacity-100');
+        }
+    });
+
+    // More Drawer Logic
+    const moreBtn = document.getElementById('mobile-more-btn');
+    const moreDrawer = document.getElementById('mobile-more-drawer');
+    const closeMoreDrawer = document.getElementById('close-more-drawer');
+    moreBtn && moreBtn.addEventListener('click', () => {
+        moreDrawer.classList.remove('pointer-events-none', 'opacity-0');
+        moreDrawer.classList.add('pointer-events-auto', 'opacity-100');
+    });
+    closeMoreDrawer && closeMoreDrawer.addEventListener('click', () => {
+        moreDrawer.classList.add('pointer-events-none', 'opacity-0');
+        moreDrawer.classList.remove('pointer-events-auto', 'opacity-100');
+    });
+    moreDrawer && moreDrawer.addEventListener('click', (e) => {
+        if (e.target === moreDrawer) {
+            moreDrawer.classList.add('pointer-events-none', 'opacity-0');
+            moreDrawer.classList.remove('pointer-events-auto', 'opacity-100');
+        }
+    });
+</script>
 
 <!-- JavaScript for Mobile Menu -->
 <script src="/static/js/main.js"></script>

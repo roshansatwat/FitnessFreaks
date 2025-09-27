@@ -1,7 +1,8 @@
 from flask import Flask 
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
 from dotenv import load_dotenv
 # from utils.database import init_db  # Removed for PostgreSQL migration
-from flask_cors import CORS
 import os 
 
 load_dotenv()
@@ -9,6 +10,11 @@ load_dotenv()
 
 # Create flask app
 app = Flask(__name__)
+limiter = Limiter(
+    get_remote_address,
+    app=app,
+    default_limits=[]
+)
 app.secret_key = os.getenv("SECRET_KEY")
 
 #Register blueprints

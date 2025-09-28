@@ -32,6 +32,7 @@
                         <div>
                             <label for="macro-age" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Age</label>
                             <input type="number" id="macro-age" name="age" min="13" max="100" required class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 28">
+                            <div class="field-error text-red-500 text-xs mt-1" id="error-age"></div>
                         </div>
                         <div>
                             <label for="macro-gender" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Gender</label>
@@ -40,6 +41,7 @@
                                 <option value="male">Male</option>
                                 <option value="female">Female</option>
                             </select>
+                            <div class="field-error text-red-500 text-xs mt-1" id="error-gender"></div>
                         </div>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -47,10 +49,12 @@
                         <div class="macro-metric-fields">
                             <label for="macro-height-cm" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Height (cm)</label>
                             <input type="number" step="any" id="macro-height-cm" name="height_cm" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 175">
+                            <div class="field-error text-red-500 text-xs mt-1" id="error-height"></div>
                         </div>
                         <div class="macro-metric-fields">
                             <label for="macro-weight-kg" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Weight (kg)</label>
                             <input type="number" id="macro-weight-kg" name="weight_kg" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 70" step="0.1">
+                            <div class="field-error text-red-500 text-xs mt-1" id="error-weight"></div>
                         </div>
                         <!-- US Fields -->
                         <div class="macro-us-fields hidden">
@@ -58,11 +62,13 @@
                             <div class="flex gap-4">
                                 <input type="number" id="macro-height-ft" name="height_ft" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="ft">
                                 <input type="number" id="macro-height-in" name="height_in" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="in">
+                                <div class="field-error text-red-500 text-xs mt-1" id="error-height"></div>
                             </div>
                         </div>
                         <div class="macro-us-fields hidden">
                             <label for="macro-weight-lbs" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Weight (lbs)</label>
                             <input type="number" step="any" id="macro-weight-lbs" name="weight_lbs" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 155" step="0.1">
+                            <div class="field-error text-red-500 text-xs mt-1" id="error-weight"></div>
                         </div>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -70,16 +76,19 @@
                             <div class="macro-metric-fields">
                                 <label for="goal_weight_metric" class="block text-sm font-medium mb-2 text-[var(--primary-text)]">Goal Weight (kg)</label>
                                 <input type="number" step="any" id="goal_weight_metric" name="goal_weight_metric" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 70">
+                                <div class="field-error text-red-500 text-xs mt-1" id="error-goal_weight_metric"></div>
                             </div>
                             <!-- US Goal Weight -->
                             <div class="macro-us-fields hidden">
                                 <label for="goal_weight_us" class="block text-sm font-medium mb-2 text-[var(--primary-text)]">Goal Weight (lbs)</label>
                                 <input type="number" step="any" id="goal_weight_us" name="goal_weight_us" class="bg-[var(--input-bg)] form-input w-full p-3 rounded-lg" placeholder="e.g., 155">
+                                <div class="field-error text-red-500 text-xs mt-1" id="error-goal_weight_us"></div>
                             </div>
                     <!-- Goal Weight Timeframe -->
                         <div>
                             <label for="goal_weight_timeframe" class="block text-sm font-medium mb-2 text-[var(--primary-text)]">When do you want to reach your goal? (In Months)</label>
                             <input type="number" id="goal_weight_timeframe" name="goal_weight_timeframe" min="1" max="36" required class="bg-[var(--input-bg)] border-[var(--input-border)] w-full px-4 py-3 form-input" placeholder="e.g., 12">
+                            <div class="field-error text-red-500 text-xs mt-1" id="error-goal_weight_timeframe"></div>
                         </div>
                     </div>
                     <div>
@@ -91,6 +100,7 @@
                             <option value="active">Active (Hard exercise/sports 6-7 days/week)</option>
                             <option value="very_active">Very Active (Twice-daily training / physical job / athlete)</option>
                         </select>
+                        <div class="field-error text-red-500 text-xs mt-1" id="error-activity_level"></div>
                     </div>
                     <div>
                         <label for="macro-goal" class="block text-sm font-medium text-[var(--primary-text)] mb-2">Main Goal</label>
@@ -103,6 +113,7 @@
                             <option value="boost_energy">Boost Energy / Feel Better</option>
                             <option value="competition_ready">Competition / Event Prep</option>
                         </select>
+                        <div class="field-error text-red-500 text-xs mt-1" id="error-main_goal"></div>
                     </div>
                     <div class="pt-2">
                         <button type="submit" class="bg-[var(--accent-blue)] text-white w-full text-center py-4 px-4 font-bold rounded-lg">Calculate Macros</button>
@@ -303,7 +314,7 @@ document.addEventListener('DOMContentLoaded', function () {
             height = parseFloat(document.getElementById('macro-height-cm').value);
             weight = parseFloat(document.getElementById('macro-weight-kg').value);
             goal_weight = parseFloat(document.getElementById('goal_weight_metric').value);
-            // All units are metric
+        // All units are metric
         } else {
             const ft = parseFloat(document.getElementById('macro-height-ft').value) || 0;
             const inch = parseFloat(document.getElementById('macro-height-in').value) || 0;
@@ -342,6 +353,12 @@ document.addEventListener('DOMContentLoaded', function () {
                 })
             });
             const result = await response.json();
+
+            // Show errors under each field
+            for (const [field, message] of Object.entries(result.errors)) {
+                const errorDiv = document.getElementById(`error-${field.replace(/_/g, '-')}`);
+                if (errorDiv) errorDiv.textContent = message;
+            }
 
             if (response.ok && result.success && result.macros) {
                 const macros = result.macros;

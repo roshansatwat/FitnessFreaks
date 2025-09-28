@@ -1,6 +1,6 @@
 from flask import Blueprint, request, jsonify, render_template
 from utils.ai_helpers import calculate_macros
-from utils.validations import validate_meal_planner_input
+from utils.validations import validate_macro_calculator_input
 
 bp = Blueprint('macro_calculator_routes', __name__)
 
@@ -11,7 +11,14 @@ def macro_calculator_page():
 @bp.route('/api/macro-calculator', methods=['POST'])
 def macro_calculator_api():
     data = request.get_json()
+    print(data)
 
+    # Validate input
+    validation = validate_macro_calculator_input(data)
+    if not validation.get("success"):
+        print(validation.get("errors"))
+        return jsonify(success=False, errors=validation.get("errors")), 400
+    
     # Convert months to days for macro calculation
     months = int(data.get('goal_weight_timeframe', 0))
     timeframe_days = months * 30 if months > 0 else None

@@ -31,7 +31,7 @@ def validate_meal_planner_input(data):
                        'health_considerations', 'foods_to_avoid', 'must_have_foods', 'allergies', 'budget_comfort_level', 'food_shopping_style',
                        'breakfast', 'lunch', 'dinner', 'snack1', 'snack2']
     
-    field_limits = {"allergies": 100, "breakfast": 200, "lunch": 200, "dinner": 200, "snack1": 200, "snack2": 200}
+    field_limits = {"allergies": 100, "foods_to_avoid": 100, "must_have_foods": 100, "breakfast": 200, "lunch": 200, "dinner": 200, "snack1": 200, "snack2": 200}
 
     for field in required_fields:
         if field not in data or data[field] in [None, "", [], {}]:
@@ -101,7 +101,7 @@ def validate_meal_planner_input(data):
     for field, limit in field_limits.items():
         value = data.get(field, "").strip()
         if len(value) > limit:
-            errors.append(f"Field {field.replace('snack', 'snack ')} is too long. Please limit to {limit} characters.")
+            errors[field] = f"Field {field.replace('snack', 'snack ')} is too long. Please limit to {limit} characters."
 
     # Validate dropdowns
     ALLOWED_GENDERS = ['Male', 'Female']
@@ -228,6 +228,137 @@ def validate_meal_planner_input(data):
     ]
     if data['food_shopping_style'] not in ALLOWED_FOOD_SHOPPING_STYLE:
         errors['food_shopping_style'] = "Invalid food shopping style selected."
+
+    if errors:
+        return {"success": False, "errors": errors}
+    else:
+        return {"success": True}
+    
+def validate_macro_calculator_input(data):
+    errors = {}
+
+    # Detect unit system
+    metric = False
+    if (
+        ('height' in data and data['height_unit'] == "cm") and
+        ('weight' in data and data['weight_unit'] == "kg") and
+        ('goal_weight' in data and data['goal_weight_unit'] == "kg")
+    ):
+        metric = True
+
+    # Required fields
+    if metric:
+        required_fields = [
+            'age', 'gender', 'height', 'height_unit', 'weight', 'weight_unit', 'goal_weight', 'goal_weight_unit', 'goal_weight_timeframe',
+            'current_activity_level', 'main_goal'
+        ]
+    else:
+        required_fields = [
+            'age', 'gender', 'height', 'height_unit', 'weight', 'weight_unit', 'goal_weight', 'goal_weight_unit', 'goal_weight_timeframe',
+            'current_activity_level', 'main_goal'
+        ]
+
+    for field in required_fields:
+        if field not in data or data[field] in [None, "", [], {}]:
+            errors[field] = f"{field.replace('_', ' ').capitalize()} is required."
+
+    # Age
+    if 'age' in data and data['age'] not in [None, "", [], {}]:
+        try:
+            age = int(data['age'])
+            if not (10 <= age <= 100):
+                errors['age'] = "Age must be between 10 and 100."
+        except:
+            errors['age'] = "Age must be a valid integer."
+
+    # Timeframe
+    if 'goal_weight_timeframe' in data and data['goal_weight_timeframe'] not in [None, "", [], {}]:
+        try:
+            months = int(data['goal_weight_timeframe'])
+            if not (1 <= months <= 36):
+                errors['goal_weight_timeframe'] = "Timeframe must be between 1 and 36 months."
+        except:
+            errors['goal_weight_timeframe'] = "Timeframe must be a valid integer."
+
+    # Metric validation
+    if metric:
+        # Height
+        if 'height' in data and data['height'] not in [None, "", [], {}]:
+            try:
+                h = float(data['height'])
+                if not (100 <= h <= 250):
+                    errors['height'] = "Height should be between 100 and 250 cm."
+            except:
+                errors['height'] = "Height must be a number."
+        # Weight
+        if 'weight' in data and data['weight'] not in [None, "", [], {}]:
+            try:
+                w = float(data['weight'])
+                if not (30 <= w <= 150):
+                    errors['weight'] = "Weight should be between 30 and 150 kg."
+            except:
+                errors['weight'] = "Weight must be a number."
+        # Goal Weight
+        if 'goal_weight' in data and data['goal_weight'] not in [None, "", [], {}]:
+            try:
+                gw = float(data['goal_weight'])
+                if not (30 <= gw <= 150):
+                    errors['goal_weight'] = "Goal weight should be between 30 and 150 kg."
+            except:
+                errors['goal_weight'] = "Goal weight must be a number."
+    # US validation
+    else:
+        # Height
+        if ('height' in data and data['height'] not in [None, "", [], {}]) or ('height' in data and data['height'] not in [None, "", [], {}]):
+            try:
+                h = float(data['height'])
+                if not (100 <= h <= 250):
+                    errors['height'] = "Height should be between 3ft 3in and 8ft 2in."
+            except:
+                errors['height'] = "Height must be a number."
+        # Weight
+        if 'weight' in data and data['weight'] not in [None, "", [], {}]:
+            try:
+                w = float(data['weight'])
+                if not (30 <= w <= 150):
+                    errors['weight'] = "Weight should be between 66 and 330 lbs."
+            except:
+                errors['weight'] = "Weight must be a number."
+        # Goal Weight
+        if 'goal_weight' in data and data['goal_weight'] not in [None, "", [], {}]:
+            try:
+                gw = float(data['goal_weight'])
+                if not (30 <= gw <= 150):
+                    errors['goal_weight'] = "Goal weight should be between 66 and 330 lbs."
+            except:
+                errors['goal_weight'] = "Goal weight must be a number."
+
+    # Dropdowns
+    ALLOWED_GENDERS = ['Male', 'Female', 'male', 'female']
+    if data.get('gender') not in ALLOWED_GENDERS:
+        errors['gender'] = "Invalid gender option selected."
+
+    ALLOWED_ACTIVITY_LEVEL = [
+        'Sedentary (Little to no exercise)',
+        'Lightly Active (Light exercise/sports 1-3 days/week)',
+        'Moderately Active (Moderate exercise 3-5 days/week)',
+        'Active (Hard exercise/sports 6-7 days/week)',
+        'Very Active (Twice-daily training / physical job / athlete)'
+    ]
+    if data.get('current_activity_level') not in ALLOWED_ACTIVITY_LEVEL:
+        errors['current_activity_level'] = "Invalid activity level selected."
+
+    ALLOWED_MAIN_GOAL = [
+        'Lose Fat / Weight Loss',
+        'Build Muscle & Strength',
+        'Maintain Weight',
+        'Body Recomposition (Lose Fat + Build Muscle)',
+        'Improve Health & Nutrition (No strict weight goal)',
+        'Boost Energy / Feel Better',
+        'Competition/Event Prep'
+    ]
+    if data.get('main_goal') not in ALLOWED_MAIN_GOAL:
+        errors['main_goal'] = "Invalid main goal selected."
 
     if errors:
         return {"success": False, "errors": errors}

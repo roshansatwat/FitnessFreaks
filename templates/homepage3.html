@@ -352,33 +352,6 @@
             observer.observe(section);
         });
 
-        // --- Newsletter Form Logic ---
-        const newsletterForm = document.getElementById('newsletter-form');
-        if(newsletterForm) {
-            newsletterForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const email = e.target.querySelector('input[type="email"]').value;
-                const name = e.target.querySelector('input[type="text"]').value;
-                if(email && name) {
-                    newsletterForm.innerHTML = `
-                        <div class="text-center py-12">
-                            <div class="text-8xl mb-6">🎉</div>
-                            <h3 class="text-3xl font-bold text-cool-gray-900 mb-4">Welcome to the family, ${name}!</h3>
-                            <p class="text-cool-gray-700 text-lg mb-6">Your fitness journey starts now. Check your email for your welcome package!</p>
-                            <div class="bg-cool-gray-100 rounded-xl p-4 max-w-md mx-auto">
-                                <div class="flex items-center justify-center gap-2 text-cool-gray-700">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                    </svg>
-                                    <span>First newsletter arriving Tuesday!</span>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                }
-            });
-        }
-
         // --- Accordion Logic for Q&A ---
         document.querySelectorAll(".accordion-btn").forEach((btn) => {
             btn.addEventListener("click", () => {

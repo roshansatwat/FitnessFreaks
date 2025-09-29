@@ -2,6 +2,7 @@ from flask import Flask
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 from dotenv import load_dotenv
+from extensions import limiter
 # from utils.database import init_db  # Removed for PostgreSQL migration
 import os 
 
@@ -10,12 +11,10 @@ load_dotenv()
 
 # Create flask app
 app = Flask(__name__)
-limiter = Limiter(
-    get_remote_address,
-    app=app,
-    default_limits=[]
-)
 app.secret_key = os.getenv("SECRET_KEY")
+
+# Initialize limiter with the app
+limiter.init_app(app)
 
 #Register blueprints
 from routes.main_routes import bp as main_routes
@@ -28,6 +27,7 @@ from routes.contactus_routes import bp as contactus_routes
 from routes.privacypolicy_routes import bp as privacypolicy_routes
 from routes.login_routes import bp as login_routes
 from routes.macro_calculator_routes import bp as macro_calculator_routes
+from routes.programs_routes import bp as programs_routes
 
 app.register_blueprint(main_routes)
 app.register_blueprint(meal_routes)
@@ -39,6 +39,7 @@ app.register_blueprint(contactus_routes)
 app.register_blueprint(privacypolicy_routes)
 app.register_blueprint(login_routes)
 app.register_blueprint(macro_calculator_routes)
+app.register_blueprint(programs_routes)
 
 if __name__ == "__main__":
     app.run(debug=True)

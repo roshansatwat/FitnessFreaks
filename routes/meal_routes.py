@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template, redirect, request, jsonify
 from flask_cors import CORS, cross_origin
 from dotenv import load_dotenv
-from app import limiter
+from extensions import limiter
 from utils.validations import validate_meal_planner_input
 from utils.openai_api import call_openai
 from utils.formatter import build_meal_plan_prompt 

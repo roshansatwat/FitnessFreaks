@@ -1,0 +1,123 @@
+{% extends "layout.html" %}
+
+{% block title %}Programs — FitnessFreaks{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="relative bg-[var(--dark-bg)] text-white pt-20 pb-10 px-4 text-center">
+  <div class="max-w-3xl mx-auto">
+    <h1 class="text-4xl sm:text-5xl font-extrabold mb-4 tracking-tight">
+     <span class="text-[var(--accent-cyan)]">Free</span> Programs
+    </h1>
+    <p class="text-lg text-white/80">Choose a program and start your journey with expert guidance.</p>
+  </div>
+</section>
+
+<!-- Programs List -->
+<section class="bg-white py-16 px-4">
+  <div class="max-w-4xl mx-auto">
+    <!-- Program Card -->
+    <div class="bg-[var(--light-bg)] rounded-2xl shadow p-6 border border-[var(--border-color)] mb-8">
+      <h2 class="text-2xl font-bold text-[var(--primary-text)] mb-2">
+        The Complete Home Transformation Guide
+      </h2>
+      <p class="text-[var(--secondary-text)] mb-4">
+        A 4-week science-backed workout + meal plan program you can follow at home with minimal equipment.
+      </p>
+        <ul class="list-disc list-inside text-[var(--secondary-text)] mb-4">
+            <li>Duration: 4 weeks</li>
+            <li>Workouts: 5 days/week, 30-45 minutes each</li>
+            <li>Equipment: Minimal (resistance bands, dumbbells)</li>
+            <li>Nutrition: Balanced meal plan with grocery list</li>
+            <li>Extras: Progress tracker, video demos, expert tips</li>
+        </ul>
+        <p class="text-[var(--secondary-text)] mb-6">
+            Perfect for beginners to intermediates looking to build strength, improve fitness, and eat healthier from home.
+        </p>
+    <form id="downloadForm" onsubmit="handleDownload(event)">
+        <input type="email" id="email" placeholder="Enter your email" required
+            class="border px-3 py-2 rounded-lg w-full sm:w-auto mb-1 sm:mb-0">
+        <div id="errorMessage" class="text-red-600 text-sm mb-3"></div>
+        <button type="submit" 
+            class="bg-[var(--accent-blue)] text-white font-bold px-6 py-2 rounded-lg hover:scale-105 transition-transform">
+            Get the Program
+        </button>
+    </form>
+
+      <!-- Hidden Products Section -->
+      <div id="program1" class="hidden mt-10">
+        <h3 class="text-xl font-semibold text-[var(--primary-text)] mb-6">
+          Essentials That Will Help You Get the Most Out of This Program
+        </h3>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Product Card (repeat 10 times with your content) -->
+          <div class="bg-white border border-[var(--border-color)] rounded-xl shadow p-4 flex flex-col items-center text-center">
+            <img src="/static/images/product1.jpg" alt="Product 1" class="w-24 h-24 object-contain mb-4">
+            <h4 class="text-lg font-bold mb-1">Resistance Bands</h4>
+            <p class="text-[var(--secondary-text)] text-sm mb-3">Perfect for rows, presses, squats, and warm-ups.</p>
+            <a href="#" target="_blank" class="bg-[var(--accent-blue)] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:scale-105 transition-transform">
+              Buy Now
+            </a>
+          </div>
+
+          <!-- Duplicate above card for 10 products -->
+          <!-- Product 2 -->
+          <div class="bg-white border border-[var(--border-color)] rounded-xl shadow p-4 flex flex-col items-center text-center">
+            <img src="/static/images/product2.jpg" alt="Product 2" class="w-24 h-24 object-contain mb-4">
+            <h4 class="text-lg font-bold mb-1">Adjustable Dumbbells</h4>
+            <p class="text-[var(--secondary-text)] text-sm mb-3">Compact, versatile, replaces a full rack of weights.</p>
+            <a href="#" target="_blank" class="bg-[var(--accent-blue)] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:scale-105 transition-transform">
+              Buy Now
+            </a>
+          </div>
+
+          <!-- … Add 8 more similar cards here -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  async function handleDownload(event) {
+    event.preventDefault();
+    const emailInput = document.getElementById("email");
+    const errorMessage = document.getElementById("errorMessage");
+    errorMessage.textContent = "";
+
+    const email = emailInput.value.trim();
+    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+    // Simple email validation regex
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      errorMessage.textContent = "Please enter a valid email address.";
+      return;
+    }
+
+    try {
+      const response = await fetch("/api/programs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, timezone })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        errorMessage.textContent = data.error || "An error occurred. Please try again.";
+        return;
+      }
+
+      // Trigger download
+      window.open("/static/complete-guide.pdf", "_blank");
+
+      // Show products
+      document.getElementById("program1").classList.remove("hidden");
+    } catch (error) {
+      errorMessage.textContent = "Network error. Please try again later.";
+    }
+  }
+</script>
+{% endblock %}

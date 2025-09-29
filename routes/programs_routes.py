@@ -21,7 +21,7 @@ def collect_email():
         return jsonify({
             "success": True,
             "message": "Thanks for subscribing 😄",
-            "download_url": url_for('download_home_course', _external=True)
+            "download_url": url_for('programs_routes.download_home_course', _external=True)
         }), 200
 
     # New email → store + allow download
@@ -32,7 +32,7 @@ def collect_email():
     return jsonify({
         "success": True,
         "message": "Thanks for subscribing 😄",
-        "download_url": url_for('download_home_course', _external=True)
+        "download_url": url_for('programs_routes.download_home_course', _external=True)
     }), 200
 
 @bp.route("/download/home-course", methods=["GET"])

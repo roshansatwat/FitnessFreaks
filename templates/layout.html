@@ -121,11 +121,11 @@
     <div class="max-w-md mx-auto text-center mt-8">
         <h4 class="font-semibold text-white">Newsletter Sign Up</h4>
         <p class="text-[var(--secondary-text-light)] py-2 text-sm">Subscribe for the latest tips, guides, and exclusive content.</p>
-        <form action="#" method="POST" id="newsletter-form" class="relative w-full">
+        <form action="#" method="POST" class="newsletter-form relative w-full">
             <input type="email" name="email" placeholder="Enter your email address" class="w-full pl-4 py-3 rounded bg-[var(--input-bg)] border border-[var(--input-border)] text-[var(--primary-text)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-cyan)] transition-colors text-sm" required>
             <button type="submit" class="absolute right-1 top-1 bottom-1 px-4 py-2 text-sm text-white font-semibold rounded bg-[var(--dark-bg)] hover:bg-black/70 transition-colors">Subscribe</button>
         </form>
-        <p id="newsletter-message" class="text-[var(--success-green)] text-sm py-2"></p>
+        <p class="newsletter-message text-[var(--success-green)] text-sm py-2"></p>
     </div>
 
     <!-- Footer Bottom -->
@@ -186,11 +186,11 @@
     <div class="max-w-6xl mx-auto mt-8">
         <h4 class="font-semibold text-white">Newsletter Sign Up</h4>
         <p class="text-[var(--secondary-text-light)] py-2 text-sm">Subscribe for the latest tips, guides, and exclusive content.</p>
-        <form action="#" method="POST" id="newsletter-form" class="relative w-full">
+        <form action="#" method="POST" class="newsletter-form relative w-full">
             <input type="email" name="email" placeholder="Enter your email address" class="w-full pl-4 py-3 rounded bg-[var(--input-bg)] border border-[var(--input-border)] text-[var(--primary-text)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-cyan)] transition-colors text-sm" required>
             <button type="submit" class="absolute right-1 top-1 bottom-1 px-4 py-2 text-sm text-white font-semibold rounded bg-[var(--dark-bg)] hover:bg-black/70 transition-colors">Subscribe</button>
         </form>
-        <p id="newsletter-message" class="text-[var(--success-green)] text-sm py-2"></p>
+        <p class="newsletter-message text-[var(--success-green)] text-sm py-2"></p>
     </div>
 
     <!-- Footer Bottom -->
@@ -307,38 +307,6 @@
 
 <!-- JavaScript for Mobile Menu -->
 <script src="/static/js/main.js"></script>
-<script>
-const newsletterForm = document.getElementById("newsletter-form");
-const newsletterMessage = document.getElementById("newsletter-message");
-
-if (newsletterForm) {
-  newsletterForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const email = newsletterForm.querySelector("input[name='email']").value;
-    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone; // get user timezone
-
-    try {
-      const res = await fetch("/api/newsletter", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, timezone }),
-      });
-
-      const data = await res.json();
-      if (res.ok) {
-        newsletterMessage.textContent = "🎉 Subscribed successfully!";
-        newsletterMessage.style.color = "limegreen";
-      } else {
-        newsletterMessage.textContent = data.error || "Subscription failed.";
-        newsletterMessage.style.color = "red";
-      }
-    } catch (err) {
-      newsletterMessage.textContent = "Something went wrong. Try again.";
-      newsletterMessage.style.color = "red";
-    }
-  });
-}
-</script>
 <script>
     // --- Dropdown Menu Logic ---
     const toolsMenuContainer = document.getElementById('tools-menu-container');

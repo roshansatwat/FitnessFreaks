@@ -121,7 +121,14 @@
       emailInput.value = "";
 
       // Trigger download using URL from backend
-      window.open(data.download_url, "_blank");
+      if (data.download_url) {
+        const link = document.createElement("a");
+        link.href = data.download_url;
+        link.download = "Home-Course.pdf";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
 
       // Show products
       document.getElementById("program1").classList.remove("hidden");

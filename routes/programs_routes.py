@@ -17,9 +17,15 @@ def collect_email():
     if not email or not validate_user_email(email):
         return jsonify({"error": "Invalid email format."}), 400
 
+    download_url = url_for('static', filename='programs/Home-Course.pdf', _external=True)
+
     # Duplicate email → allow download, skip storing
     if email in existing_emails:
-        return jsonify({"success": True, "message": "Thanks for subscribing 😄"}), 200
+        return jsonify({
+            "success": True,
+            "message": "Thanks for subscribing 😄",
+            "download_url": download_url
+        }), 200
 
     # New email → collect location + store
     ip_address = request.headers.get('X-Forwarded-For', request.remote_addr)
@@ -29,7 +35,7 @@ def collect_email():
     return jsonify({
         "success": True,
         "message": "Thanks for subscribing 😄",
-        "download_url": url_for('static', filename='programs/Home-Course.pdf', _external=True)
+        "download_url": download_url
     }), 200
 
 

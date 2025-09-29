@@ -9,17 +9,26 @@ bp = Blueprint('programs_routes', __name__)
 def collect_email():
     data = request.get_json()
     email = data.get('email') if data else None
-    timezone  = data.get('timezone') if data else None
+    timezone = data.get('timezone') if data else None
+
     existing_emails = set(get_all_emails())
-    if not email or not validate_user_email(email, existing_emails):
-        return jsonify({"success": False, "error": "Invalid or existing email."}), 400
-    
+
+    # Validate email
+    if not email or not validate_user_email(email):
+        return jsonify({"error": "Invalid email format."}), 400
+    if not timezone:
+        return jsonify({"error": "Timezone missing."}), 400
+
+    # Duplicate email → allow download, skip storing
+    if email in existing_emails:
+        print(f"Duplicate email (not stored): {email}")
+        return jsonify({"success": True, "message": "Thanks for subscribing 😄"}), 200
+
+    # New email → collect location + store
     ip_address = request.headers.get('X-Forwarded-For', request.remote_addr)
     location = get_geolocation(ip_address)
+    add_subscriber(email, location.get('country'), location.get('city'), timezone)
 
-    add_subscriber(email, location['country'], location['city'], None)
-
-    # Here you would typically save the email to your database
     return jsonify({"success": True, "message": "Email collected successfully!"}), 200
 
 @bp.route("/programs", methods=["GET", "POST"])

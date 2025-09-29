@@ -105,16 +105,21 @@
 
       const data = await response.json();
 
-      if (!response.ok) {
-        errorMessage.textContent = data.error || "An error occurred. Please try again.";
-        return;
-      }
+    if (!response.ok) {
+    errorMessage.textContent = data.error || "An error occurred. Please try again.";
+    return;
+    }
 
-      // Trigger download
-      window.open("/static/complete-guide.pdf", "_blank");
+    // Show success message
+    errorMessage.textContent = data.message || "Success!";
+    errorMessage.style.color = "green";
 
-      // Show products
-      document.getElementById("program1").classList.remove("hidden");
+    // Trigger download
+    window.open("/static/complete-guide.pdf", "_blank");
+
+    // Show products
+    document.getElementById("program1").classList.remove("hidden");
+    
     } catch (error) {
       errorMessage.textContent = "Network error. Please try again later.";
     }

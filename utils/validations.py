@@ -125,7 +125,7 @@ def validate_meal_planner_input(data):
         'Body Recomposition (Lose Fat + Build Muscle)',
         'Improve Health & Nutrition (No strict weight goal)',
         'Boost Energy / Feel Better',
-        'Competition/Event Prep'
+        'Competition / Event Prep'
     ]
     if data['main_goal'] not in ALLOWED_MAIN_GOAL:
         errors['main_goal'] = "Invalid main goal selected."
@@ -355,7 +355,7 @@ def validate_macro_calculator_input(data):
         'Body Recomposition (Lose Fat + Build Muscle)',
         'Improve Health & Nutrition (No strict weight goal)',
         'Boost Energy / Feel Better',
-        'Competition/Event Prep'
+        'Competition / Event Prep'
     ]
     if data.get('main_goal') not in ALLOWED_MAIN_GOAL:
         errors['main_goal'] = "Invalid main goal selected."

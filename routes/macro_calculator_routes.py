@@ -16,7 +16,7 @@ def macro_calculator_api():
     # Validate input
     validation = validate_macro_calculator_input(data)
     if not validation.get("success"):
-        print(validation.get("errors"))
+        print("Validation errors:", validation.get("errors"))
         return jsonify(success=False, errors=validation.get("errors")), 400
     
     # Convert months to days for macro calculation

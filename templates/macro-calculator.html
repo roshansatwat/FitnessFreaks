@@ -7,7 +7,7 @@
     <!-- ======== Hero Section ======== -->
     <section class="text-center py-12 px-4">
         <div class="container mx-auto px-4">
-            <h1 class="text-5xl font-bold tracking-tight drop-shadow-md [var(--primary-text)]">Macro Nutrient Calculator</h1>
+            <h1 class="text-5xl font-bold tracking-tight [var(--primary-text)]">Macro Nutrient Calculator</h1>
             <p class="mt-4 mx-auto text-xl text-[var(--secondary-text)]">
                 Calculate your daily calories, protein, carbs, and fat targets based on your stats and goals.
             </p>
@@ -352,15 +352,28 @@ document.addEventListener('DOMContentLoaded', function () {
                     main_goal: main_goal
                 })
             });
-            const result = await response.json();
 
-            // Show errors under each field
-            for (const [field, message] of Object.entries(result.errors)) {
-                const errorDiv = document.getElementById(`error-${field.replace(/_/g, '-')}`);
-                if (errorDiv) errorDiv.textContent = message;
+            let result;
+            try {
+                result = await response.json();
+            } catch {
+                throw new Error("Invalid JSON response from server.");
             }
 
-            if (response.ok && result.success && result.macros) {
+            // Clear previous field errors
+            document.querySelectorAll(".field-error").forEach(el => el.textContent = "");
+
+            if (!response.ok) {
+                if (result.errors) {
+                    for (const [field, message] of Object.entries(result.errors)) {
+                        const errorDiv = document.getElementById(`error-${field.replace(/_/g, '-')}`);
+                        if (errorDiv) errorDiv.textContent = message;
+                    }
+                }
+                return showError(result.error || "Could not calculate macros. Please check your inputs.");
+            }
+
+            if (result.success && result.macros) {
                 const macros = result.macros;
                 macroResultsEl.innerHTML = `
                     <div class="text-2xl font-bold text-[var(--primary-text)] mb-4">Your Daily Macro Targets</div>
@@ -384,11 +397,12 @@ document.addEventListener('DOMContentLoaded', function () {
                     </div>
                 `;
             } else {
-                showError(result.error || "Could not calculate macros. Please check your inputs.");
+                showError(result.error || "Unexpected response from server.");
             }
+
             macroResultsEl.classList.remove('hidden');
         } catch (err) {
-            showError("Network error. Please try again.");
+            showError(err.message || "Network error. Please try again.");
         }
     });
 

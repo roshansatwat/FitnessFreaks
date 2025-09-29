@@ -21,15 +21,14 @@ def collect_email():
 
     # Duplicate email → allow download, skip storing
     if email in existing_emails:
-        print(f"Duplicate email (not stored): {email}")
-        return jsonify({"success": True, "message": "Thanks for subscribing 😄"}), 200
+        return jsonify({"success": True, "error": "Thanks for subscribing 😄"}), 200
 
     # New email → collect location + store
     ip_address = request.headers.get('X-Forwarded-For', request.remote_addr)
     location = get_geolocation(ip_address)
     add_subscriber(email, location.get('country'), location.get('city'), timezone)
 
-    return jsonify({"success": True, "message": "Email collected successfully!"}), 200
+    return jsonify({"success": True, "error": "Thanks for subscribing 😄"}), 200
 
 @bp.route("/programs", methods=["GET", "POST"])
 def programs():

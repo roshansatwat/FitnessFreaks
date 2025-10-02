@@ -9,3 +9,4 @@ from .privacypolicy_routes import bp as privacypolicy_routes
 from .login_routes import bp as login_routes
 from .macro_calculator_routes import bp as macro_calculator_routes
 from .programs_routes import bp as programs_routes
+from .blog1_routes import bp as blog1_routes

@@ -287,3 +287,198 @@ body.menu-open {
     cursor: not-allowed;
     background: #b6c6d6;
 }
+
+/* Blog Page Layout */
+.blog-page {
+  max-width: 1150px;
+  margin: 48px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 32px;
+  color: var(--primary-text);
+  background: transparent;
+}
+@media (max-width: 980px) {
+  .blog-page {
+    grid-template-columns: 1fr;
+    padding: 0 16px;
+  }
+}
+.blog-page h1,
+.blog-page h2,
+.blog-page h3,
+.blog-page h4,
+.blog-page h5,
+.blog-page h6 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  color: var(--primary-text);
+}
+.blog-page p,
+.blog-page ul,
+.blog-page li,
+.blog-page span {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #333333;
+}
+
+/* Article */
+.blog-article {
+  background: white;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 8px 24px rgba(10, 15, 25, 0.03);
+}
+.blog-hero {
+  margin-bottom: 18px;
+}
+.blog-title {
+  font-size: 2rem;
+  line-height: 1.05;
+  margin: 0 0 8px 0;
+  color: var(--primary-text);
+  font-weight: 700;
+}
+.blog-meta {
+  color: var(--secondary-text);
+  font-size: 0.95rem;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-bottom: 18px;
+}
+.lead {
+  color: var(--secondary-text);
+  margin-bottom: 18px;
+  font-size: 1.02rem;
+}
+
+/* Content area */
+.article-content h2 {
+  margin-top: 10px;
+  margin-bottom: 8px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--primary-text);
+}
+.article-content p {
+  line-height: 1.7;
+  margin-bottom: 12px;
+  font-size: 1rem;
+}
+.article-content ul {
+  margin-left: 20px;
+  margin-bottom: 12px;
+  font-size: 1rem;
+  list-style-type: disc;
+}
+
+/* Sticky aside */
+.blog-aside {
+  align-self: start;
+}
+
+.aside-card {
+  background: white;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 18px;
+  box-shadow: 0 6px 16px rgba(10,15,25,0.03);
+}
+.aside-sticky {
+  position: sticky;
+  top: 88px; /* matches header height */
+}
+
+/* Trending list */
+.trend-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--border-color-light);
+}
+.trend-item:last-child {
+  border-bottom: none;
+}
+.trend-thumb {
+  width: 64px;
+  height: 48px;
+  background: var(--border-color-light);
+  border-radius: 6px;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+/* Mini CTA in sidebar */
+.subscribe-cta {
+  display: flex;
+  flex-direction: column;
+  gap:10px;
+}
+.subscribe-cta input[type="email"] {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--input-bg);
+  width: 100%;
+}
+.subscribe-cta button {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: none;
+  background: var(--accent-blue);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Table of contents */
+.toc {
+  margin: 14px 0 20px 0;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--featured-tag-25);
+  color: var(--primary-text);
+  font-size: 0.95rem;
+}
+.toc a {
+  color: var(--primary-text);
+  text-decoration: none;
+  display: block;
+  padding: 6px 0;
+}
+.toc a:hover {
+  text-decoration: underline;
+}
+
+.cool-link {
+    position: relative;
+    padding-bottom: 1px; /* Gives space for the underline to grow */
+    text-decoration: none;
+    color: inherit;
+}
+
+.cool-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1.5px; /* Initial thin underline */
+    background-color: currentColor; /* Use the text's color for the line */
+    /* Transition has been removed for an instant effect */
+}
+
+.cool-link:hover::after {
+    height: 7px; /* Thicker highlight on hover */
+    background-color: rgba(255, 241, 118, 0.25); /* Bright cyan from your image */
+}

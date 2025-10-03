@@ -482,3 +482,85 @@ body.menu-open {
     height: 7px; /* Thicker highlight on hover */
     background-color: rgba(255, 241, 118, 0.25); /* Bright cyan from your image */
 }
+
+.mobile-drawer {
+  width: 18rem; /* 288px */
+  max-width: 78vw;
+  background: var(--dark-bg);
+  color: white;
+  height: 100%;
+  box-shadow: 0 20px 40px rgba(2,6,23,0.6);
+}
+
+/* Close button */
+#close-menu-button {
+  font-size: 1.15rem;
+  line-height: 1;
+  padding: 6px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+/* Login / Sign Up inline links (underlined) */
+.mobile-auth-links a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 300;
+}
+
+/* Drawer nav links */
+.mobile-drawer nav a {
+  display: block;
+  padding: 0.5rem 0;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Tools accordion */
+#tools-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+.plus-icon {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.06);
+  transition: transform 0.25s ease;
+}
+.plus-icon.rotate {
+  transform: rotate(45deg);
+}
+
+/* Nested tools links */
+#tools-content a {
+  display:block;
+  padding: 0.45rem 0;
+  font-weight: 600;
+  margin-left: 1rem;
+}
+
+/* Drawer footer */
+.mobile-drawer .drawer-footer {
+  margin-top: 1.25rem;
+  border-top: 1px solid rgba(255,255,255,0.04);
+  padding-top: 12px;
+  color: var(--secondary-text-light);
+}
+
+/* Small responsiveness tweaks */
+@media (min-width: 980px) {
+  /* Ensure drawer hidden on desktop */
+  #mobile-menu { display: none !important; }
+}

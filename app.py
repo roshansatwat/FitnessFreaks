@@ -29,6 +29,7 @@ from routes.login_routes import bp as login_routes
 from routes.macro_calculator_routes import bp as macro_calculator_routes
 from routes.programs_routes import bp as programs_routes
 from routes.blog1_routes import bp as blog1_routes
+from routes.blog2_routes import bp as blog2_routes
 
 app.register_blueprint(main_routes)
 app.register_blueprint(meal_routes)
@@ -42,6 +43,7 @@ app.register_blueprint(login_routes)
 app.register_blueprint(macro_calculator_routes)
 app.register_blueprint(programs_routes)
 app.register_blueprint(blog1_routes)
+app.register_blueprint(blog2_routes)
 
 if __name__ == "__main__":
     app.run(debug=True)

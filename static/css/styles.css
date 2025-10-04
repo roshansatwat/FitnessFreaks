@@ -368,6 +368,13 @@ body.menu-open {
   font-weight: bold;
   color: var(--primary-text);
 }
+.article-content h3 {
+  margin-top: 8px;
+  margin-bottom: 6px;
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--primary-text);
+}
 .article-content p {
   line-height: 1.7;
   margin-bottom: 12px;

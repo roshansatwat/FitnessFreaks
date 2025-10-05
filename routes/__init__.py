@@ -11,3 +11,4 @@ from .macro_calculator_routes import bp as macro_calculator_routes
 from .programs_routes import bp as programs_routes
 from .blog1_routes import bp as blog1_routes
 from .blog2_routes import bp as blog2_routes
+from .blog3_routes import bp as blog3_routes

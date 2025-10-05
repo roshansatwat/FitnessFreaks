@@ -113,6 +113,58 @@ body {
     cursor: default;
 }
 
+.featured-tag {
+  display: inline-block;
+  padding: 0.25rem 0.75rem; /* py-1 px-3 */
+  background-color: var(--featured-tag-25);
+  color: var(--featured-tag);
+  font-size: 0.875rem; /* text-sm */
+  border-radius: 0.375rem; /* rounded-md */
+}
+
+.beginner-tag {
+  display: inline-block;
+  padding: 0.25rem 0.5rem; /* py-1 px-2 */
+  background-color: var(--beginner-tag-25);
+  color: var(--beginner-tag);
+  font-size: 0.875rem; /* text-sm */
+  font-weight: 500; /* font-medium */
+  border-radius: 0.375rem;
+}
+
+.training-tag {
+  display: inline-block;
+  padding: 0.25rem 0.5rem; /* py-1 px-2 */
+  background-color: var(--training-tag-25);
+  color: var(--training-tag);
+  font-size: 0.75rem; /* text-xs */
+  font-weight: 500;
+  border-radius: 0.375rem;
+  margin-bottom: 0.25rem; /* mb-1 */
+}
+
+.nutrition-tag {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  background-color: var(--nutrition-tag-25);
+  color: var(--nutrition-tag);
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 0.375rem;
+  margin-bottom: 0.25rem;
+}
+
+.progress-tag {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  background-color: var(--progress-tag-25);
+  color: var(--progress-tag);
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 0.375rem;
+  margin-bottom: 0.25rem;
+}
+
 /* AI Meal Planner */
 .form-input, .form-select, .form-textarea {
     border: 1px solid var(--border-color);
@@ -296,7 +348,6 @@ body.menu-open {
   display: grid;
   grid-template-columns: 1fr 320px;
   gap: 32px;
-  color: var(--primary-text);
   background: transparent;
 }
 @media (max-width: 980px) {
@@ -324,7 +375,6 @@ body.menu-open {
   font-family: 'Inter', sans-serif;
   font-weight: 400;
   line-height: 1.6;
-  color: #333333;
 }
 
 /* Article */
@@ -364,14 +414,14 @@ body.menu-open {
 .article-content h2 {
   margin-top: 10px;
   margin-bottom: 8px;
-  font-size: 1.5rem;
+  font-size: 2rem;
   font-weight: bold;
   color: var(--primary-text);
 }
 .article-content h3 {
   margin-top: 8px;
   margin-bottom: 6px;
-  font-size: 1.25rem;
+  font-size: 1.75rem;
   font-weight: bold;
   color: var(--primary-text);
 }

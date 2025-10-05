@@ -40,7 +40,7 @@
                         </div>
                         <div class="md:w-1/2 p-8 flex flex-col justify-center">
                             <div class="mb-1">
-                                <span class="inline-block px-3 py-1 bg-[var(--featured-tag-25)] text-[var(--featured-tag)] text-sm rounded-md">
+                                <span class="featured-tag">
                                     FEATURED ARTICLE
                                 </span>
                             </div>
@@ -70,30 +70,32 @@
                 <div class="grid md:grid-cols-2 gap-6">
                     
                     <!-- Blog Card 1 -->
-                    <article class="blog-card bg-white rounded-xl overflow-hidden card-hover cursor-pointer border border-[var(--border-color)]" data-category="progress">
-                        <img src="{{ url_for('static', filename='blog_cover_pictures/gym_progress.png') }}" 
-                            alt="Meal Prep Guide" 
-                            class="w-full h-48 object-cover">
-                        <div class="p-6">
-                            <div class="mb-3">
-                                <span class="inline-block px-2 py-1 bg-[var(--progress-tag-25)] text-[var(--progress-tag)] text-xs font-medium rounded-md mb-1">
-                                    PROGRESS
-                                </span>
-                            </div>
-                            <h3 class="text-[var(--primary-text)] text-xl font-bold mb-3 leading-tight">
-                                Beyond the Scale: Track Progress & Love Your Body
-                            </h3>
-                            <p class="text-[var(--secondary-text)] text-sm mb-4 line-clamp-3">
-                                Stop obsessing over the scale. We reveal smarter ways to measure progress: strength gains, how clothes fit & energy levels. Your body tells the truth.
-                            </p>
-                            <div class="flex items-center justify-between text-xs">
-                                <div class="flex items-center space-x-2">
-                                    <span class="text-[var(--secondary-text)] mt-1">Dec 15</span>
+                     <a href="/blog/3/tracking-progress-body-postivity" style="display:block;">
+                        <article class="blog-card bg-white rounded-xl overflow-hidden card-hover cursor-pointer border border-[var(--border-color)]" data-category="progress">
+                            <img src="{{ url_for('static', filename='blog_cover_pictures/gym_progress.png') }}" 
+                                alt="Meal Prep Guide" 
+                                class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <div class="mb-3">
+                                    <span class="progress-tag">
+                                        PROGRESS
+                                    </span>
                                 </div>
-                                <span class="text-[var(--electric-blue)] hover:underline">Read More</span>
+                                <h3 class="text-[var(--primary-text)] text-xl font-bold mb-3 leading-tight">
+                                    Beyond the Scale: Track Progress & Love Your Body
+                                </h3>
+                                <p class="text-[var(--secondary-text)] text-sm mb-4 line-clamp-3">
+                                    Stop obsessing over the scale. We reveal smarter ways to measure progress: strength gains, how clothes fit & energy levels. Your body tells the truth.
+                                </p>
+                                <div class="flex items-center justify-between text-xs">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="text-[var(--secondary-text)] mt-1">Oct 2</span>
+                                    </div>
+                                    <span class="text-[var(--electric-blue)] hover:underline">Read More</span>
+                                </div>
                             </div>
-                        </div>
-                    </article>
+                        </article>
+                    </a>
 
                     <!-- Blog Card 2 -->
                      <a href="/blog/2/grip-gear-breakdown" style="display:block;">
@@ -103,7 +105,7 @@
                                 class="w-full h-48 object-cover">
                             <div class="p-6">
                                 <div class="mb-3">
-                                    <span class="inline-block px-2 py-1 bg-[var(--training-tag-25)] text-[var(--training-tag)] text-xs font-medium rounded-md mb-1">
+                                    <span class="training-tag">
                                         TRAINING
                                     </span>
                                 </div>
@@ -115,7 +117,7 @@
                                 </p>
                                 <div class="flex items-center justify-between text-xs">
                                     <div class="flex items-center space-x-2">
-                                        <span class="text-[var(--secondary-text)] mt-1">Dec 12</span>
+                                        <span class="text-[var(--secondary-text)] mt-1">Oct 5</span>
                                     </div>
                                     <span class="text-[var(--electric-blue)] hover:underline">Read More</span>
                                 </div>
@@ -130,7 +132,7 @@
                             class="w-full h-48 object-cover">
                         <div class="p-6">
                             <div class="mb-3">
-                                <span class="inline-block px-2 py-1 bg-[var(--nutrition-tag-25)] text-[var(--nutrition-tag)] text-xs font-medium rounded-md mb-1">
+                                <span class="nutrition-tag">
                                     NUTRITION
                                 </span>
                             </div>
@@ -156,7 +158,7 @@
                             class="w-full h-48 object-cover">
                         <div class="p-6">
                             <div class="mb-3">
-                                <span class="inline-block px-2 py-1 bg-[var(--nutrition-tag-25)] text-[var(--nutrition-tag)] text-xs font-medium rounded-md mb-1">
+                                <span class="nutrition-tag">
                                     NUTRITION
                                 </span>
                             </div>

@@ -9,7 +9,7 @@
         <!-- Hero Section -->
         <section class="mb-12">
             <div class="text-center mb-8">
-                <h1 class="text-4xl md:text-5xl font-bold mb-4">
+                <h1 class="text-5xl font-extrabold tracking-tight mb-4">
                     <span style="color: var(--accent-cyan);">Fitness</span><span class="primary-text">Freaks Blog</span>
                 </h1>
                 <p class="text-lg text-[var(--secondary-text)] max-w-2xl mx-auto">
@@ -207,6 +207,10 @@
                             <span class="text-[var(--primary-text)] text-sm font-medium">AI Meal Planner</span>
                             <span class="text-[var(--electric-blue)] group-hover:translate-x-1 transition-transform">→</span>
                         </a>
+                        <a href="/tools/macro-calculator" class="flex items-center justify-between p-3 bg-[var(--input-bg)] rounded-lg hover:bg-opacity-80 transition-all group">
+                            <span class="text-[var(primary-text)] text-sm font-medium">Macro Calculator</span>
+                            <span class="text-[var(--electric-blue)] group-hover:translate-x-1 transition-transform">→</span>
+                        </a>
                         <a href="/tools/body-fat-calculator" class="flex items-center justify-between p-3 bg-[var(--input-bg)] rounded-lg hover:bg-opacity-80 transition-all group">
                             <span class="text-[var(primary-text)] text-sm font-medium">Fat Percentage Calculator</span>
                             <span class="text-[var(--electric-blue)] group-hover:translate-x-1 transition-transform">→</span>
@@ -224,45 +228,34 @@
                     <div class="space-y-4">
                         <article class="flex space-x-3 group cursor-pointer">
                             <img src="{{ url_for('static', filename='blog_cover_pictures/gym_beginner_confused.png') }}" 
-                                alt="Beginner Guide" class="w-12 h-12 rounded-lg object-cover">
+                                alt="Beginner Guide" class="w-14 h-15 rounded-lg object-cover">
                             <div class="flex-1">
                                 <h4 class="text-[var(primary-text)] text-sm font-medium line-clamp-2 group-hover:underline transition">
                                    <a href="/blog/1/answering-the-top-beginner-questions">Am I Doing This Right? Answering the Top 11 Beginner Questions</a>
                                 </h4>
-                                <p class="text-xs text-[var(--secondary-text)] mt-1">Dec 5</p>
+                                <p class="text-xs text-[var(--secondary-text)] mt-1">Sep 28</p>
                             </div>
                         </article>
                         
                         <article class="flex space-x-3 group cursor-pointer">
                             <img src="{{ url_for('static', filename='blog_cover_pictures/gym_progress.png') }}" 
-                                alt="Meal Prep" class="w-12 h-12 rounded-lg object-cover">
+                                alt="Track Progress" class="w-14 h-15 rounded-lg object-cover">
                             <div class="flex-1">
                                 <h4 class="text-[var(primary-text)] text-sm font-medium line-clamp-2 group-hover:underline transition">
-                                    Beyond the Scale: How to Track Progress & Love Your Body on the Journey
+                                    <a href="/blog/3/tracking-progress-body-postivity">Beyond the Scale: Track Progress & Love Your Body</a>
                                 </h4>
-                                <p class="text-xs text-[var(--secondary-text)] mt-1">Dec 3</p>
-                            </div>
-                        </article>
-                        
-                        <article class="flex space-x-3 group cursor-pointer">
-                            <img src="{{ url_for('static', filename='blog_cover_pictures/5_day_meal_prep.png') }}" 
-                                alt="Home Gym" class="w-12 h-12 rounded-lg object-cover">
-                            <div class="flex-1">
-                                <h4 class="text-[var(primary-text)] text-sm font-medium line-clamp-2 group-hover:underline transition">
-                                    5-Day Meal Prep: High-Protein Recipes Under 30 Minutes
-                                </h4>
-                                <p class="text-xs text-[var(--secondary-text)] mt-1">Nov 28</p>
+                                <p class="text-xs text-[var(--secondary-text)] mt-1">Oct 2</p>
                             </div>
                         </article>
 
                         <article class="flex space-x-3 group cursor-pointer">
                             <img src="{{ url_for('static', filename='blog_cover_pictures/gym_gear_info.png') }}" 
-                                alt="Home Gym" class="w-12 h-12 rounded-lg object-cover">
+                                alt="Grip Gear" class="w-14 h-15 rounded-lg object-cover">
                             <div class="flex-1">
                                 <h4 class="text-[var(primary-text)] text-sm font-medium line-clamp-2 group-hover:underline transition">
-                                    Grip Gear Breakdown: Straps, Wraps, or Gloves?
+                                    <a href="/blog/2/grip-gear-breakdown">Grip Gear Breakdown: Straps, Wraps, or Gloves?</a>
                                 </h4>
-                                <p class="text-xs text-[var(--secondary-text)] mt-1">Nov 28</p>
+                                <p class="text-xs text-[var(--secondary-text)] mt-1">Oct 5</p>
                             </div>
                         </article>
                     </div>

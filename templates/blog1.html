@@ -212,15 +212,15 @@
         <!-- Right: Sticky aside -->
         <aside class="blog-aside">
             <div class="aside-sticky">
-            <!-- Subscribe / CTA -->
+            <!-- Subscribe -->
             <div class="aside-card">
-                <h4 style="margin:0 0 8px 0;">Get the full 4-week guide</h4>
-                <p style="margin:0 0 12px 0; color:var(--secondary-text);">Enter your email to download the complete home program.</p>
+                <h4 style="margin:0 0 8px 0;" class="text-lg">Subscribe To Our Newsletter</h4>
+                <p style="margin:0 0 12px 0; color:var(--secondary-text);" class="text-xs">Join the FitnessFreaks community and get tips on meal planning, supplements, and workouts delivered to your inbox.</p>
 
-                <form class="newsletter-form subscribe-cta" id="programs-newsletter" aria-label="Subscribe to get the free home workout guide.">
+                <form class="newsletter-form subscribe-cta" id="newsletter-form" aria-label="Subscribe to get tips.">
                     <label for="email" class="text-sm text-[var(--secondary-text)]">Email address</label>
                     <input type="email" name="email" placeholder="you@domain.com" required>
-                    <button type="submit">Get the program</button>
+                    <button type="submit">Subscribe</button>
                     <p class="newsletter-message" style="font-size:0.95rem; margin:0; color:var(--secondary-text);"></p>
                 </form>
             </div>
@@ -262,6 +262,7 @@
     </div>
 </main>
 
+<script src="/static/js/main.js"></script>
 <script>
   // Smooth scroll for TOC links
   document.querySelectorAll('.toc a').forEach(a => {
@@ -272,47 +273,6 @@
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
-
-  // Hook newsletter form in this page (works with site-wide class-based script too)
-  (function(){
-    const form = document.getElementById('programs-newsletter');
-    if (form) {
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const email = form.querySelector('input[name="email"]').value;
-        const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-        const messageEl = form.querySelector('.newsletter-message');
-        messageEl.textContent = '';
-        try {
-          const res = await fetch('/api/programs', {
-            method: 'POST',
-            headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify({ email, timezone })
-          });
-          const data = await res.json();
-          if (!res.ok) {
-            messageEl.style.color = 'var(--warm-orange)';
-            messageEl.textContent = data.error || 'Something went wrong.';
-            return;
-          }
-          messageEl.style.color = 'var(--success-green)';
-          messageEl.textContent = data.message || 'Check your download.';
-          // trigger download (backend returns a download_url)
-          if (data.download_url) {
-            const link = document.createElement('a');
-            link.href = data.download_url;
-            link.download = 'Home-Course.pdf';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-          }
-        } catch (err) {
-          messageEl.style.color = 'var(--beginner-tag)';
-          messageEl.textContent = 'Network error. Try again.';
-        }
-      });
-    }
-  })();
 </script>
 
 {% endblock %}

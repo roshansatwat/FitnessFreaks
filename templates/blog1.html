@@ -2,6 +2,72 @@
 
 {% block title %}Am I Doing This Right? Answering the Top 10 Beginner Questions — FitnessFreaks{% endblock %}
 
+{% block head %}
+    <meta name="description" content="Beginner’s guide to fitness made simple — we answer the most common questions like how often to work out, whether cardio or weights work better, and how to stay consistent.">
+    <meta name="keywords" content="beginner workout, fitness guide, cardio vs weights, macro calculator, body fat calculator, home workout plan">
+    <meta property="og:site_name" content="FitnessFreaks">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:locale" content="en_US">
+
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://fitnessfreaks-production.up.railway.app/blog/1/answering-the-top-beginner-questions"
+    },
+    "headline": "Am I Doing This Right? Answering the Top 11 Beginner Questions",
+    "alternativeHeadline": "A beginner’s guide to fitness: workout frequency, form, nutrition, and motivation tips.",
+    "description": "Beginner’s guide to fitness made simple — covering workout frequency, fat loss, form, motivation, and nutrition. Learn how to start your fitness journey the right way.",
+    "image": "https://fitnessfreaks-production.up.railway.app/static/blog_cover_pictures/gym_beginner_confused.png",
+    "author": {
+        "@type": "Organization",
+        "name": "FitnessFreaks Team",
+        "url": "https://fitnessfreaks-production.up.railway.app"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "FitnessFreaks",
+        "url": "https://fitnessfreaks-production.up.railway.app"
+    },
+    "isPartOf": {
+        "@type": "Blog",
+        "name": "FitnessFreaks Blog",
+        "url": "https://fitnessfreaks-production.up.railway.app/blog"
+    },
+    "datePublished": "2025-09-28",
+    "dateModified": "2025-09-28",
+    "articleSection": "Beginner Fitness",
+    "keywords": [
+        "beginner workout",
+        "fitness guide",
+        "cardio vs weights",
+        "macro calculator",
+        "body fat calculator",
+        "home workout plan",
+        "AI meal planner"
+    ],
+    "wordCount": "1850",
+    "inLanguage": "en",
+    "articleBody": "Beginners often wonder how to start their fitness journey correctly. This article answers the top 11 beginner fitness questions, including how often to work out, the balance between cardio and weights, tracking calories, supplements, motivation, form, and whether you need a gym membership. The blog also links to free tools like the Macro Calculator, Body Fat Calculator, BMI Calculator, and AI Meal Planner to help readers achieve their goals effectively.",
+    "potentialAction": {
+        "@type": "ReadAction",
+        "target": [
+        "https://fitnessfreaks-production.up.railway.app/blog/1/answering-the-top-beginner-questions"
+        ]
+    }
+    }
+    </script>
+
+    <link rel="canonical" href="https://fitnessfreaks-production.up.railway.app/blog/1/answering-the-top-beginner-questions">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Am I Doing This Right? Answering the Top 10 Beginner Questions — FitnessFreaks">
+    <meta property="og:description" content="Beginner’s guide to fitness made simple — we answer the most common questions like how often to work out, whether cardio or weights work better, and how to stay consistent.">
+    <meta property="og:image" content="https://fitnessfreaks-production.up.railway.app/static/blog_cover_pictures/gym_beginner_confused.png">
+    <meta property="og:url" content="https://fitnessfreaks-production.up.railway.app/blog/1/answering-the-top-beginner-questions">
+    <meta name="twitter:card" content="summary_large_image">
+{% endblock %}
 {% block content %}
 <main class="bg-[var(--light-bg)] py-1">
     <div class="blog-page">
@@ -23,14 +89,14 @@
 
             <div class="pb-4">
                 <img src="{{ url_for('static', filename='blog_cover_pictures/gym_beginner_confused.png') }}" 
-                    alt="Complete Supplement Guide" 
+                    alt="Beginner at the gym looking unsure during a workout"
                     class="w-full h-64 md:h-full object-cover rounded-xl">
             </div>
 
-            <div class="ql" aria-label="Quick navigation">
+            <div class="ql" role="navigation" aria-label="Quick links to tools and calculators">
                 <strong>Quick links</strong>
                 <a href="/tools/meal-planner">AI Meal Planner</a>
-                <a href="/tools/body-fat-calculator">Body Fat % Caclculator</a>
+                <a href="/tools/body-fat-calculator">Body Fat % Calculator</a>
                 <a href="/tools/macro-calculator">Macro Calculator</a>
                 <a href="/tools/bmi-calculator">BMI Calculator</a>
             </header>
@@ -40,7 +106,7 @@
             <section class="article-content">
             <h2 id="q1">1. Do beginners have the ability to gain muscle and lose fat simultaneously?</h2>
             <p>Yes—body recomposition. Beginners in particular can get stronger while losing fat, provided they're in a tiny calorie deficit, consuming ample protein, and strength training consistently.</p>
-            <p>For body recomposition, our <a href="/tools/macro-calculator" class="cool-link">Macro Calculator</a> gives you precise calorie and macro breakdowns to balance fat loss and muscle gain.</p>
+            <p>For body recomposition, our <a href="/tools/macro-calculator" title="Calculate your daily macros with our free Macro Calculator" class="cool-link">Macro Calculator</a> gives you precise calorie and macro breakdowns to balance fat loss and muscle gain.</p>
 
             <h2 id="q2">2. What's the single most crucial thing for newbies to keep in mind?</h2>
             <ul>
@@ -125,10 +191,20 @@
             <h2 id="q11">11. Do I need a gym membership or can I work out at home?</h2>
             <p>You do not need a gym membership. Working out at home can also help you achieve your fitness goals. Choose what fits your lifestyle and budget. Consistency and discipline matter more than location. However, joining a gym can help you progress faster as it provides all the necessary equipment that is required and a motivating environment with like-minded people.</p>
 
-            <h2>Final Thoughts</h2>
-            <p>All fitness gurus started as newbies, bewildered and lost. Don't overcomplicate things. Break it down to small steps, be consistent and try to enjoy every step of your fitness journey.</p>
+            <section aria-label="Final Thoughts on Beginner Fitness">
+                <h2>Final Thoughts</h2>
+                <p>All fitness gurus started as newbies, bewildered and lost. Don't overcomplicate things. Break it down to small steps, be consistent and try to enjoy every step of your fitness journey.</p>
+            </section>
 
             <hr style="margin-bottom: 10px; border:none; height:1px; background:var(--border-color);">
+
+            <section aria-label="Related Blogs for Further Reading">
+                <h3>If You want more tips make sure to read these blogs</h3>
+                <ul>
+                    <li><a href="/blog/3/tracking-progress-body-postivity" class="cool-link">Track Progress & Love Your Body</a> - Smart ways to track progress.</li>
+                    <li><a href="/blog/2/grip-gear-breakdown" class="cool-link">Grip Gear Breakdown</a> for efficient training.</li>
+                </ul>
+            </section>
 
             </section>
         </article>
@@ -141,10 +217,11 @@
                 <h4 style="margin:0 0 8px 0;">Get the full 4-week guide</h4>
                 <p style="margin:0 0 12px 0; color:var(--secondary-text);">Enter your email to download the complete home program.</p>
 
-                <form class="newsletter-form subscribe-cta" id="programs-newsletter">
-                <input type="email" name="email" placeholder="you@domain.com" required>
-                <button type="submit">Get the program</button>
-                <p class="newsletter-message" style="font-size:0.95rem; margin:0; color:var(--secondary-text);"></p>
+                <form class="newsletter-form subscribe-cta" id="programs-newsletter" aria-label="Subscribe to get the free home workout guide.">
+                    <label for="email" class="text-sm text-[var(--secondary-text)]">Email address</label>
+                    <input type="email" name="email" placeholder="you@domain.com" required>
+                    <button type="submit">Get the program</button>
+                    <p class="newsletter-message" style="font-size:0.95rem; margin:0; color:var(--secondary-text);"></p>
                 </form>
             </div>
 
@@ -153,15 +230,15 @@
                 <h4 style="margin:0 0 12px 0;">Trending blogs</h4>
 
                 <div class="trend-item">
-                <img class="trend-thumb" src="/static/blog_cover_pictures/gym_progress.png" alt="Thumbnail for Tracking Progress blog">
+                <img class="trend-thumb" src="/static/blog_cover_pictures/gym_progress.png" loading="lazy" alt="Thumbnail for Tracking Progress blog">
                 <div style="flex:1">
-                    <a href="/blog/3/tracking-progress-body-postivity" style="font-weight:700; font-size: 0.9rem; color:var(--primary-text); text-decoration:none;">Track Progess & Love Your Body</a>
+                    <a href="/blog/3/tracking-progress-body-postivity" style="font-weight:700; font-size: 0.875rem; color:var(--primary-text); text-decoration:none;">Track Progress & Love Your Body</a>
                     <div style="color:var(--secondary-text); font-size:0.75rem; margin-top:2px;">Smart ways to track progress.</div>
                 </div>
                 </div>
 
                 <div class="trend-item">
-                <img class="trend-thumb" src="/static/blog_cover_pictures/gym_gear_info.png" alt="Thumbnail for Grip Gear Breakdown blog">
+                <img class="trend-thumb" src="/static/blog_cover_pictures/gym_gear_info.png" loading="lazy" alt="Thumbnail for Grip Gear Breakdown blog">
                 <div style="flex:1">
                     <a href="/blog/2/grip-gear-breakdown" style="font-weight:700; font-size: 0.9rem; color:var(--primary-text); text-decoration:none;">Grip Gear Breakdown</a>
                     <div style="color:var(--secondary-text); font-size:0.75rem; margin-top:2px;">Wrist Wraps, Lifting Straps and Gloves.</div>
@@ -169,10 +246,10 @@
                 </div>
 
                 <div class="trend-item">
-                <img class="trend-thumb" src="/static/blog_cover_pictures/5_day_meal_prep.png" alt="Thumbnail for Meal Prep blog">
+                <img class="trend-thumb" src="/static/blog_cover_pictures/5_day_meal_prep.png" loading="lazy" alt="Thumbnail for Meal Prep blog">
                 <div style="flex:1">
                     <a href="/blog" style="font-weight:700; font-size: 0.9rem; color:var(--primary-text); text-decoration:none;">5-Day Meal Prep</a>
-                    <div style="color:var(--secondary-text); font-size:0.75rem; margin-top:2px;">Effecient meal prep strategies.</div>
+                    <div style="color:var(--secondary-text); font-size:0.75rem; margin-top:2px;">Efficient meal prep strategies.</div>
                 </div>
                 </div>
 

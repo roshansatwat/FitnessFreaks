@@ -281,45 +281,52 @@
 </div>
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
         <!-- Blog Post 1 -->
-        <div class="card-hover bg-white rounded-2xl overflow-hidden group fade-in-section border border-[var(--border-color)]">
-            <img src="{{ url_for('static', filename='blog_cover_pictures/gym_beginner_confused.png') }}" alt="Yoga pose" class="w-full h-48 object-cover group-hover:opacity-90 transition-opacity duration-300">
-            <div class="p-6">
-                <span class="beginner-tag">
-                    BEGINNER
-                </span>
-                <h3 class="text-lg font-bold text-[var(--primary-text)] mb-3">Am I Doing This Right? Answering the Top 11 Beginner Questions</h3>
+         <a href="/blog/1/answering-the-top-beginner-questions">
+            <div class="card-hover bg-white rounded-2xl overflow-hidden group fade-in-section border border-[var(--border-color)]">
+                <img src="{{ url_for('static', filename='blog_cover_pictures/gym_beginner_confused.png') }}" alt="Beginner questions blog cover picture" class="w-full h-48 object-cover group-hover:opacity-90 transition-opacity duration-300">
+                <div class="p-6">
+                    <span class="beginner-tag mb-2">
+                        BEGINNER
+                    </span>
+                    <h3 class="text-lg font-bold text-[var(--primary-text)] mb-3">Am I Doing This Right? Answering the Top 11 Beginner Questions</h3>
+                </div>
             </div>
-        </div>
+        </a>
          <!-- Blog Post 2 -->
-        <div class="card-hover bg-white rounded-2xl overflow-hidden group fade-in-section border border-[var(--border-color)]" style="animation-delay: 0.1s;">
-            <img src="{{ url_for('static', filename='blog_cover_pictures/gym_progress.png') }}" alt="Man lifting weights" class="w-full h-48 object-cover group-hover:opacity-90 transition-opacity duration-300">
-            <div class="p-6">
-                 <span class="progress-tag">
-                    PROGRESS
-                </span>
-                <h3 class="text-lg font-bold text-[var(primary-text)] mb-3">Beyond the Scale: How to Track Progress & Love Your Body on the Journey</h3>
+        <a href="/blog/3/tracking-progress-body-postivity">
+            <div class="card-hover bg-white rounded-2xl overflow-hidden group fade-in-section border border-[var(--border-color)]" style="animation-delay: 0.1s;">
+                <img src="{{ url_for('static', filename='blog_cover_pictures/gym_progress.png') }}" alt="Tracking progress blog cover picture" class="w-full h-48 object-cover group-hover:opacity-90 transition-opacity duration-300">
+                <div class="p-6">
+                    <span class="progress-tag mb-2">
+                        PROGRESS
+                    </span>
+                    <h3 class="text-lg font-bold text-[var(primary-text)] mb-3">Beyond the Scale: Track Progress & Love Your Body on the Journey</h3>
+                </div>
             </div>
-        </div>
+        </a>
          <!-- Blog Post 3 -->
+        <a href="/blog/2/grip-gear-breakdown">
         <div class="card-hover bg-white rounded-2xl overflow-hidden group fade-in-section border border-[var(--border-color)]" style="animation-delay: 0.2s;">
-            <img src="{{ url_for('static', filename='blog_cover_pictures/5_day_meal_prep.png') }}" alt="Healthy salad bowl" class="w-full h-48 object-cover group-hover:opacity-90 transition-opacity duration-300">
+            <img src="{{ url_for('static', filename='blog_cover_pictures/gym_gear_info.png') }}" alt="Grip gear blog cover picture" class="w-full h-48 object-cover group-hover:opacity-90 transition-opacity duration-300">
             <div class="p-6">
-                <span class="nutrition-tag">
-                    NUTRITION
+                <span class="training-tag mb-2">
+                    TRAINING
                 </span>
-                <h3 class="text-lg font-bold text-[var(--primary-text)] mb-3">5-Day Meal Prep: High-Protein Recipes Under 30 Minutes</h3>
+                <h3 class="text-lg font-bold text-[var(--primary-text)] mb-3">Grip Gear Breakdown: Straps, Wraps, or Gloves?</h3>
             </div>
         </div>
         <!-- Blog Post 4 -->
-        <div class="card-hover bg-white rounded-2xl overflow-hidden group fade-in-section border border-[var(--border-color)]" style="animation-delay: 0.3s;">
-            <img src="{{ url_for('static', filename='blog_cover_pictures/pre_workout_post_workout.png') }}" alt="Kettlebell workout" class="w-full h-48 object-cover group-hover:opacity-90 transition-opacity duration-300">
-            <div class="p-6">
-                 <span class="nutrition-tag">
-                    NUTRITION
-                </span>
-                <h3 class="text-lg font-bold text-[var(--primary-text)] mb-3">The Pre & Post-Workout Fuel Guide for the Busy & the Broke</h3>
+        <a href="/blog">
+            <div class="card-hover bg-white rounded-2xl overflow-hidden group fade-in-section border border-[var(--border-color)]" style="animation-delay: 0.3s;">
+                <img src="{{ url_for('static', filename='blog_cover_pictures/pre_workout_post_workout.png') }}" alt="Kettlebell workout" class="w-full h-48 object-cover group-hover:opacity-90 transition-opacity duration-300">
+                <div class="p-6">
+                    <span class="nutrition-tag mb-2">
+                        NUTRITION
+                    </span>
+                    <h3 class="text-lg font-bold text-[var(--primary-text)] mb-3">The Pre & Post-Workout Fuel Guide for the Busy & the Broke</h3>
+                </div>
             </div>
-        </div>
+        </a>
     </div>
     <div class="text-center mt-6">
         <a href="/blog">

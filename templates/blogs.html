@@ -191,9 +191,9 @@
                             Join the FitnessFreaks community and get tips on meal planning, supplements, and workouts delivered to your inbox.
                         </p>
                         <div class="space-y-3">
-                            <form method="POST" id="newsletter-form" class="relative w-full">
+                            <form method="POST" class="newsletter-form relative w-full">
                                 <input type="email" name="email" placeholder="Your email address" class="w-full px-4 py-3 mb-2 bg-white/10 border border-white/30 rounded-lg text-white placeholder-white/80 focus:outline-none focus:border-white" required>
-                                <p id="newsletter-message" class="text-white text-sm mb-2"></p>
+                                <p class="newsletter-message text-white text-sm mb-2"></p>
                                 <button type="submit" class="w-full bg-white text-[var(--accent-blue)] py-3 rounded-lg font-medium text-lg hover:bg-opacity-90 transition-all">Subscribe</button>
                             </form>
                         </div>
@@ -267,7 +267,6 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="/static/js/main.js"></script>
 <script>
     // Simple filter functionality
     document.addEventListener('DOMContentLoaded', function() {

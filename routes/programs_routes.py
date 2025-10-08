@@ -40,7 +40,7 @@ def download_home_course():
     return send_from_directory(
         "static/programs",   # folder path
         "Home-Course.pdf",   # filename
-        as_attachment=True   # forces download instead of preview
+        as_attachment=False  # open in new tab instead of download
     )
 
 @bp.route("/programs", methods=["GET", "POST"])

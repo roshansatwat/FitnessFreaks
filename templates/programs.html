@@ -97,11 +97,8 @@
       return;
     }
 
-    // Create a temporary link immediately on user click (Safari-friendly)
-    const tempLink = document.createElement("a");
-    tempLink.target = "_blank";
-    tempLink.rel = "noopener noreferrer";
-    document.body.appendChild(tempLink);
+    // Immediately open a blank tab (Safari-safe)
+    const newTab = window.open("about:blank", "_blank");
 
     try {
       const response = await fetch("/api/programs", {
@@ -115,20 +112,18 @@
       if (!response.ok) {
         errorMessage.textContent = data.error || "An error occurred. Please try again.";
         errorMessage.classList.add("text-red-600");
+        if (newTab) newTab.close();
         return;
       }
 
       // Show success message
       errorMessage.textContent = data.message || "Thanks for subscribing 😄";
       errorMessage.classList.add("text-green-600");
-
-      // Reset email input
       emailInput.value = "";
 
-      // Trigger file open in new tab (works on Safari)
-      if (data.download_url) {
-        tempLink.href = data.download_url;
-        tempLink.click();
+      // Redirect the already-opened tab to the file URL
+      if (data.download_url && newTab) {
+        newTab.location = data.download_url;
       }
 
       // Show products
@@ -137,8 +132,7 @@
     } catch (error) {
       errorMessage.textContent = "Network error. Please try again later.";
       errorMessage.classList.add("text-red-600");
-    } finally {
-      document.body.removeChild(tempLink);
+      if (newTab) newTab.close();
     }
   }
 </script>

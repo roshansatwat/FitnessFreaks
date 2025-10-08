@@ -122,7 +122,14 @@
 
       // Open PDF in a new tab instead of forcing download
       if (data.download_url) {
-        window.open(data.download_url, "_blank");
+        // Create a temporary link and click it immediately — works on Safari too
+        const link = document.createElement("a");
+        link.href = data.download_url;
+        link.target = "_blank";  // open in new tab
+        link.rel = "noopener noreferrer";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
       }
 
       // Show products

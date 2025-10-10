@@ -26,17 +26,17 @@
       </p>
         <ul class="list-disc list-inside text-[var(--secondary-text)] mb-4">
             <li>Duration: 4 weeks</li>
-            <li>Workouts: 5 days/week, 30-45 minutes each</li>
-            <li>Equipment: Minimal (resistance bands, dumbbells)</li>
+            <li>Workouts: 3-4 days/week, 30-40 minutes each day</li>
+            <li>Equipment: Minimal (resistance bands, Yoga Mat)</li>
             <li>Nutrition: Balanced meal plan with grocery list</li>
-            <li>Extras: Progress tracker, video demos, expert tips</li>
+            <li>Extras: Progress tracker, video demos, extra tips</li>
         </ul>
-        <p class="text-[var(--secondary-text)] mb-6">
+        <p class="text-[var(--secondary-text)] mb-4">
             Perfect for beginners to intermediates looking to build strength, improve fitness, and eat healthier from home.
         </p>
     <form id="downloadForm" onsubmit="handleDownload(event)">
         <input type="email" id="email" placeholder="Enter your email" required
-            class="border px-3 py-2 rounded-lg w-full sm:w-auto mb-1 sm:mb-0">
+            class="border px-3 py-2 rounded-lg w-full sm:w-auto sm:mb-0">
         <div id="errorMessage" class="text-red-600 text-sm py-3"></div>
         <button type="submit" 
             class="bg-[var(--accent-blue)] text-white font-bold px-6 py-2 rounded-lg hover:scale-105 transition-transform">
@@ -44,104 +44,102 @@
         </button>
     </form>
 
-      <!-- Hidden Products Section -->
-      <div id="program1" class="hidden mt-10">
-        <h3 class="text-xl font-semibold text-[var(--primary-text)] mb-6">
-          Essentials That Will Help You Get the Most Out of This Program
+      <!-- Products Section -->
+      <div id="program1" class="mt-4 flex flex-col space-y-4 hidden">
+        <h3 class="md:text-2xl text-lg font-bold text-[var(--primary-text)]">
+        Essentials That Will Help You Get the Most Out of This Program
         </h3>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div class="bg-white border border-[var(--border-color)] rounded-xl shadow p-4 flex flex-col items-center text-center">
-            <img src="/static/images/product1.jpg" alt="Product 1" class="w-24 h-24 object-contain mb-4">
-            <h4 class="text-lg font-bold mb-1">Resistance Bands</h4>
-            <p class="text-[var(--secondary-text)] text-sm mb-3">A great way to add resistance to your workouts without spending $500 on weights.</p>
-            <a href="https://amzn.to/3WuY2dz" target="_blank" class="bg-[var(--accent-blue)] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:scale-105 transition-transform">
+        <div class="flex flex-col space-y-4">
+          <div class="bg-white border border-[var(--border-color)] rounded-xl shadow-md p-4 flex flex-col md:flex-row md:items-center md:justify-between text-left transition-transform hover:shadow-lg hover:-translate-y-1 duration-300">
+            <div>
+              <h4 class="text-sm font-semibold mb-1">Resistance Bands</h4>
+              <p class="text-[var(--secondary-text)] text-sm">A great way to add resistance to your workouts without spending $500 on weights.</p>
+            </div>
+            <a href="https://amzn.to/3WuY2dz" target="_blank" class="bg-[var(--accent-blue)] text-white px-4 py-1 rounded-lg text-sm font-semibold hover:scale-105 transition-transform mt-3 md:mx-0 mx-auto">
               Buy Now
             </a>
           </div>
 
-          <div class="bg-white border border-[var(--border-color)] rounded-xl shadow p-4 flex flex-col items-center text-center">
-            <img src="/static/images/product2.jpg" alt="Product 2" class="w-24 h-24 object-contain mb-4">
-            <h4 class="text-lg font-bold mb-1">Yoga/Exercise Mat</h4>
-            <p class="text-[var(--secondary-text)] text-sm mb-3">Protects your joints and adds comfort.</p>
-            <a href="https://amzn.to/4q3qD7s" target="_blank" class="bg-[var(--accent-blue)] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:scale-105 transition-transform">
+          <div class="bg-white border border-[var(--border-color)] rounded-xl shadow-md p-4 flex flex-col md:flex-row md:items-center md:justify-between text-left transition-transform hover:shadow-lg hover:-translate-y-1 duration-300">
+            <div>
+              <h4 class="text-sm font-semibold mb-1">Adjustable Dumbbells</h4>
+              <p class="text-[var(--secondary-text)] text-sm">Compact, efficient, and can replace an entire rack.</p>
+            </div>
+            <a href="https://amzn.to/3J3iyPq" target="_blank" class="bg-[var(--accent-blue)] text-white px-4 py-1 rounded-lg text-sm font-semibold hover:scale-105 transition-transform mt-3 md:mt-0 md:mx-0 mx-auto">
               Buy Now
             </a>
           </div>
 
-          <div class="bg-white border border-[var(--border-color)] rounded-xl shadow p-4 flex flex-col items-center text-center">
-            <img src="/static/images/product2.jpg" alt="Product 3" class="w-24 h-24 object-contain mb-4">
-            <h4 class="text-lg font-bold mb-1">Adjustable Dumbbells</h4>
-            <p class="text-[var(--secondary-text)] text-sm mb-3">Compact, efficient, and can replace an entire rack.</p>
-            <a href="https://amzn.to/3J3iyPq" target="_blank" class="bg-[var(--accent-blue)] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:scale-105 transition-transform">
+          <div class="bg-white border border-[var(--border-color)] rounded-xl shadow-md p-4 flex flex-col md:flex-row md:items-center md:justify-between text-left transition-transform hover:shadow-lg hover:-translate-y-1 duration-300">
+            <div>
+              <h4 class="text-sm font-semibold mb-1">Yoga/Exercise Mat</h4>
+              <p class="text-[var(--secondary-text)] text-sm">Protects your joints and adds comfort.</p>
+            </div>
+            <a href="https://amzn.to/4q3qD7s" target="_blank" class="bg-[var(--accent-blue)] text-white px-4 py-1 rounded-lg text-sm font-semibold hover:scale-105 transition-transform mt-3 md:mt-0 md:mx-0 mx-auto">
               Buy Now
             </a>
           </div>
 
-          <div class="bg-white border border-[var(--border-color)] rounded-xl shadow p-4 flex flex-col items-center text-center">
-            <img src="/static/images/product2.jpg" alt="Product 4" class="w-24 h-24 object-contain mb-4">
-            <h4 class="text-lg font-bold mb-1">Pull-Up Bar</h4>
-            <p class="text-[var(--secondary-text)] text-sm mb-3">Excellent for back, arms, and core strength.</p>
-            <a href="https://amzn.to/43dJLWr" target="_blank" class="bg-[var(--accent-blue)] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:scale-105 transition-transform">
+          <div class="bg-white border border-[var(--border-color)] rounded-xl shadow-md p-4 flex flex-col md:flex-row md:items-center md:justify-between text-left transition-transform hover:shadow-lg hover:-translate-y-1 duration-300">
+            <div>
+              <h4 class="text-sm font-semibold mb-1">Pull-Up Bar</h4>
+              <p class="text-[var(--secondary-text)] text-sm">Excellent for back, arms, and core strength.</p>
+            </div>
+            <a href="https://amzn.to/43dJLWr" target="_blank" class="bg-[var(--accent-blue)] text-white px-4 py-1 rounded-lg text-sm font-semibold hover:scale-105 transition-transform mt-3 md:mt-0 md:mx-0 mx-auto">Buy Now</a>
+          </div>
+
+          <div class="bg-white border border-[var(--border-color)] rounded-xl shadow-md p-4 flex flex-col md:flex-row md:items-center md:justify-between text-left transition-transform hover:shadow-lg hover:-translate-y-1 duration-300">
+            <div>
+              <h4 class="text-sm font-semibold mb-1">Ab Wheel</h4>
+              <p class="text-[var(--secondary-text)] text-sm">Ab wheels are brutal (in a good way) but a very effective tool to strengthen your core.</p>
+            </div>
+            <a href="https://amzn.to/4ogIIgJ" target="_blank" class="bg-[var(--accent-blue)] text-white px-4 py-1 rounded-lg text-sm font-semibold hover:scale-105 transition-transform mt-3 md:mx-0 mx-auto">Buy Now</a>
+          </div>
+
+          <div class="bg-white border border-[var(--border-color)] rounded-xl shadow-md p-4 flex flex-col md:flex-row md:items-center md:justify-between text-left transition-transform hover:shadow-lg hover:-translate-y-1 duration-300">
+            <div>
+              <h4 class="text-sm font-semibold mb-1">Whey Protein</h4>
+              <p class="text-[var(--secondary-text)] text-sm">Getting enough protein is hard without supplements—especially if you're busy. Consider buying this.</p>
+            </div>
+            <a href="https://amzn.to/4h3jkIV" target="_blank" class="bg-[var(--accent-blue)] text-white px-4 py-1 rounded-lg text-sm font-semibold hover:scale-105 transition-transform mt-3 md:mx-0 mx-auto">
               Buy Now
             </a>
           </div>
 
-          <div class="bg-white border border-[var(--border-color)] rounded-xl shadow p-4 flex flex-col items-center text-center">
-            <img src="/static/images/product2.jpg" alt="Product 5" class="w-24 h-24 object-contain mb-4">
-            <h4 class="text-lg font-bold mb-1">Ab Wheel</h4>
-            <p class="text-[var(--secondary-text)] text-sm mb-3">Ab wheels are brutal (in a good way) but a very effective tool to strengthen your core.</p>
-            <a href="https://amzn.to/4ogIIgJ" target="_blank" class="bg-[var(--accent-blue)] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:scale-105 transition-transform">
+          <div class="bg-white border border-[var(--border-color)] rounded-xl shadow-md p-4 flex flex-col md:flex-row md:items-center md:justify-between text-left transition-transform hover:shadow-lg hover:-translate-y-1 duration-300">
+            <div>
+              <h4 class="text-sm font-semibold mb-1">Creatine Monohydrate</h4>
+              <p class="text-[var(--secondary-text)] text-sm">Creatine is one of the most researched supplements and has proven to help with strength gains.</p>
+            </div>
+            <a href="https://amzn.to/43d3TrI" target="_blank" class="bg-[var(--accent-blue)] text-white px-4 py-1 rounded-lg text-sm font-semibold hover:scale-105 transition-transform mt-3 md:mx-0 mx-auto">Buy Now</a>
+          </div>
+
+          <div class="bg-white border border-[var(--border-color)] rounded-xl shadow-md p-4 flex flex-col md:flex-row md:items-center md:justify-between text-left transition-transform hover:shadow-lg hover:-translate-y-1 duration-300">
+            <div>
+              <h4 class="text-sm font-semibold mb-1">Meal Prep Containers</h4>
+              <p class="text-[var(--secondary-text)] text-sm">Any containers work initially. For long-term consistency, consider these.</p>
+            </div>
+            <a href="https://amzn.to/4pTv0Sq" target="_blank" class="bg-[var(--accent-blue)] text-white px-4 py-1 rounded-lg text-sm font-semibold hover:scale-105 transition-transform mt-3 md:mx-0 mx-auto">Buy Now</a>
+          </div>
+
+          <div class="bg-white border border-[var(--border-color)] rounded-xl shadow-md p-4 flex flex-col md:flex-row md:items-center md:justify-between text-left transition-transform hover:shadow-lg hover:-translate-y-1 duration-300">
+            <div>
+              <h4 class="text-sm font-semibold mb-1">Shaker Cup</h4>
+              <p class="text-[var(--secondary-text)] text-sm">For smooth shakes without clumps.</p>
+            </div>
+            <a href="https://amzn.to/4nBPvl2" target="_blank" class="bg-[var(--accent-blue)] text-white px-4 py-1 rounded-lg text-sm font-semibold hover:scale-105 transition-transform mt-3 md:mx-0 mx-auto">Buy Now</a>
+          </div>
+
+          <div class="bg-white border border-[var(--border-color)] rounded-xl shadow-md p-4 flex flex-col md:flex-row md:items-center md:justify-between text-left transition-transform hover:shadow-lg hover:-translate-y-1 duration-300">
+            <div>
+              <h4 class="text-sm font-semibold mb-1">Kitchen Scale</h4>
+              <p class="text-[var(--secondary-text)] text-sm">Your diet isn’t off, your portions are. Measure them and watch the difference.</p>
+            </div>
+            <a href="https://amzn.to/4q0KILt" target="_blank" class="bg-[var(--accent-blue)] text-white px-4 py-1 rounded-lg text-sm font-semibold hover:scale-105 transition-transform mt-3 md:mx-0 mx-auto">
               Buy Now
             </a>
           </div>
-
-          <div class="bg-white border border-[var(--border-color)] rounded-xl shadow p-4 flex flex-col items-center text-center">
-            <img src="/static/images/product2.jpg" alt="Product 6" class="w-24 h-24 object-contain mb-4">
-            <h4 class="text-lg font-bold mb-1">Whey Protein</h4>
-            <p class="text-[var(--secondary-text)] text-sm mb-3">Getting enough protein is hard without supplements—especially if you're busy. Consider buying this.</p>
-            <a href="https://amzn.to/4h3jkIV" target="_blank" class="bg-[var(--accent-blue)] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:scale-105 transition-transform">
-              Buy Now
-            </a>
-          </div>
-
-          <div class="bg-white border border-[var(--border-color)] rounded-xl shadow p-4 flex flex-col items-center text-center">
-            <img src="/static/images/product2.jpg" alt="Product 7" class="w-24 h-24 object-contain mb-4">
-            <h4 class="text-lg font-bold mb-1">Creatine Monohydrate</h4>
-            <p class="text-[var(--secondary-text)] text-sm mb-3">Creatine is one of the most researched supplement and has proven to help with strength gains.</p>
-            <a href="https://amzn.to/43d3TrI" target="_blank" class="bg-[var(--accent-blue)] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:scale-105 transition-transform">
-              Buy Now
-            </a>
-          </div>
-
-          <div class="bg-white border border-[var(--border-color)] rounded-xl shadow p-4 flex flex-col items-center text-center">
-            <img src="/static/images/product2.jpg" alt="Product 8" class="w-24 h-24 object-contain mb-4">
-            <h4 class="text-lg font-bold mb-1">Meal Prep Containers</h4>
-            <p class="text-[var(--secondary-text)] text-sm mb-3">You can use any containers you have at home to start. But if you're serious about meal prep consistency consider buying these.</p>
-            <a href="https://amzn.to/4pTv0Sq" target="_blank" class="bg-[var(--accent-blue)] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:scale-105 transition-transform">
-              Buy Now
-            </a>
-          </div>
-
-          <div class="bg-white border border-[var(--border-color)] rounded-xl shadow p-4 flex flex-col items-center text-center">
-            <img src="/static/images/product2.jpg" alt="Product 9" class="w-24 h-24 object-contain mb-4">
-            <h4 class="text-lg font-bold mb-1">Shaker Cup</h4>
-            <p class="text-[var(--secondary-text)] text-sm mb-3">For smooth shakes without clumps.</p>
-            <a href="https://amzn.to/4nBPvl2" target="_blank" class="bg-[var(--accent-blue)] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:scale-105 transition-transform">
-              Buy Now
-            </a>
-          </div>
-
-          <div class="bg-white border border-[var(--border-color)] rounded-xl shadow p-4 flex flex-col items-center text-center">
-            <img src="/static/images/product2.jpg" alt="Product 10" class="w-24 h-24 object-contain mb-4">
-            <h4 class="text-lg font-bold mb-1">Kitchen Scale</h4>
-            <p class="text-[var(--secondary-text)] text-sm mb-3">Your diet isn’t off, your portions are. Measure them and watch the difference.</p>
-            <a href="https://amzn.to/4q0KILt" target="_blank" class="bg-[var(--accent-blue)] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:scale-105 transition-transform">
-              Buy Now
-            </a>
-          </div>
-
-          <!-- … Add 8 more similar cards here -->
         </div>
       </div>
     </div>

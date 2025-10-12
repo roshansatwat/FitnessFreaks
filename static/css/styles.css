@@ -427,9 +427,16 @@ body.menu-open {
   font-weight: bold;
   color: var(--primary-text);
 }
+.article-content h4 {
+  margin-top: 6px;
+  margin-bottom: 6px;
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--primary-text);
+}
 .article-content p {
   line-height: 1.7;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   font-size: 1rem;
   color: #222222;
 }

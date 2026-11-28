@@ -14,23 +14,20 @@ def call_openai(prompt):
         raise Exception("OpenAI Assistant ID is not set in environment variables.")
 
     try:
-        # Step 1: Create a new thread
+
         thread = openai.beta.threads.create()
 
-        # Step 2: Post user's prompt to the thread
         openai.beta.threads.messages.create(
             thread_id=thread.id,
             role="user",
             content=prompt
         )
 
-        # Step 3: Run the assistant
         run = openai.beta.threads.runs.create(
             thread_id=thread.id,
             assistant_id=openai.assisstant_id,
         )
 
-        # Step 4: Poll for completion
         while True:
             status = openai.beta.threads.runs.retrieve(
                 thread_id=thread.id,
@@ -42,7 +39,6 @@ def call_openai(prompt):
                 raise Exception(f"Run failed with status: {status.status}")
             time.sleep(1)  # Avoid spamming the API
 
-        # Step 5: Fetch the response
         messages = openai.beta.threads.messages.list(thread_id=thread.id)
         for message in reversed(messages.data):
             if message.role == "assistant":

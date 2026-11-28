@@ -27,7 +27,7 @@ Lunch: {cleaned_data.get('lunch')}
 Dinner: {cleaned_data.get('dinner')}
 Snack 1: {cleaned_data.get('snack1')}
 Snack 2: {cleaned_data.get('snack2')}
-Targetted Macros:
+Target Macros:
 <target_calories>: {cleaned_data.get("target_calories")}
 <target_protein>: {cleaned_data.get("target_protein")}
 <target_carbs>: {cleaned_data.get("target_carbs")}

@@ -11,12 +11,12 @@ def macro_calculator_page():
 @bp.route('/api/macro-calculator', methods=['POST'])
 def macro_calculator_api():
     data = request.get_json()
-    print(data)
+
 
     # Validate input
     validation = validate_macro_calculator_input(data)
     if not validation.get("success"):
-        print("Validation errors:", validation.get("errors"))
+
         return jsonify(success=False, errors=validation.get("errors")), 400
     
     # Convert months to days for macro calculation

@@ -5,7 +5,7 @@ from extensions import limiter
 from utils.validations import validate_meal_planner_input
 from utils.openai_api import call_openai
 from utils.formatter import build_meal_plan_prompt 
-from utils.ai_helpers import get_geolocation, calculate_macros  # Fixed import
+from utils.ai_helpers import get_geolocation, calculate_macros
 
 load_dotenv()
 
@@ -15,14 +15,13 @@ bp = Blueprint('meal_routes', __name__)
 @limiter.limit("1000 per day")
 def generate_meal_plan():
     data = request.get_json()
-    ip_address = request.headers.get('X-Forwarded-For', request.remote_addr)
-    location = get_geolocation(ip_address)
-    data['country'] = location['country']
-    result = validate_meal_planner_input(data)
-    is_valid = result.get('success')
-    errors_or_cleaned_data = result.get('errors') if not is_valid else result.get('data')
+    if not isinstance(data, dict):
+        return jsonify(success=False, message="Expected a JSON object."), 400
+    validation = validate_meal_planner_input(data)
+    if not validation["success"]:
+        return jsonify(success=False, errors=validation["errors"]), 400
+    data["country"] = get_geolocation(request.remote_addr)["country"]
 
-    # Convert timeframe in months from frontend
     months = int(data.get('goal_weight_timeframe', 0))
     timeframe_days = months * 30 if months > 0 else None
 
@@ -36,11 +35,11 @@ def generate_meal_plan():
             data['weight_unit'],
             data['current_activity_level'],
             data['main_goal'],
-            float(data.get('goal_weight')) if data.get('goal_weight') else None,
+            float(data['goal_weight']) * (0.453592 if data['goal_weight_unit'] == 'lbs' else 1),
             timeframe_days
         )
     except Exception as e:
-        print(f"{str(e)}")
+
         return jsonify({
             "success": False,
             "errors": {"macros": f"Error calculating macros: {str(e)}"}
@@ -51,21 +50,12 @@ def generate_meal_plan():
     data['target_carbs'] = target_macros.get('carbs_g')
     data['target_fats'] = target_macros.get('fats_g')
 
-    print(result, is_valid, errors_or_cleaned_data)
-    if not is_valid:
-        return jsonify({
-            "success": False,
-            "errors": errors_or_cleaned_data
-        }), 400
-    
-    cleaned_data = data
+    prompt = build_meal_plan_prompt(data)
 
-    prompt = build_meal_plan_prompt(cleaned_data)
-    print(f"Generated prompt: {prompt}")
 
     try:
         ai_response = call_openai(prompt)
-        print(f"AI response: {ai_response}")
+
         import json
         import re
         try:
@@ -75,7 +65,7 @@ def generate_meal_plan():
                 plan_dict = json.loads(match.group(0))
             else:
                 raise ValueError("No JSON object found in AI response.")
-            print(f"Parsed AI response: {plan_dict}")
+
         except Exception as e:
             return jsonify({
                 "success": False,
@@ -104,5 +94,5 @@ def meals_page():
 def ratelimit_handler(e):
     return jsonify({
         "success": False,
-        "message": "Rate limit exceeded: You can only generate 3 meal plans per day."
+        "message": "Rate limit exceeded: You can only generate 1000 meal plans per day."
     }), 429

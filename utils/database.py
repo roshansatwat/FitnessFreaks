@@ -4,7 +4,6 @@ import os
 def get_connection():
     return psycopg2.connect(os.environ.get("PG_DATABASE_URL"))
 
-# Removed init_db (handled manually in production)
 
 def add_subscriber(email, country, city, timezone):
     conn = get_connection()

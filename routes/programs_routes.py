@@ -11,23 +11,14 @@ def collect_email():
     email = data.get('email') if data else None
     timezone = data.get('timezone') if data else None
 
-    existing_emails = set(get_all_emails())
+    valid, normalized_email = validate_user_email(email)
+    if not valid:
+        return jsonify({"error": normalized_email}), 400
 
-    if not email or not validate_user_email(email):
-        return jsonify({"error": "Invalid email format."}), 400
-
-    # Duplicate email → don’t store, but allow download
-    if email in existing_emails:
-        return jsonify({
-            "success": True,
-            "message": "Thanks for subscribing 😄",
-            "download_url": url_for('programs_routes.download_home_course', _external=True)
-        }), 200
-
-    # New email → store + allow download
-    ip_address = request.headers.get('X-Forwarded-For', request.remote_addr)
-    location = get_geolocation(ip_address)
-    add_subscriber(email, location.get('country'), location.get('city'), timezone)
+    if normalized_email not in get_all_emails():
+        ip_address = request.remote_addr
+        location = get_geolocation(ip_address)
+        add_subscriber(normalized_email, location.get('country'), location.get('city'), timezone)
 
     return jsonify({
         "success": True,

@@ -3,20 +3,17 @@ from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 from dotenv import load_dotenv
 from extensions import limiter
-# from utils.database import init_db  # Removed for PostgreSQL migration
+
 import os 
 
 load_dotenv()
-# init_db()  # Removed for PostgreSQL migration
 
-# Create flask app
+
 app = Flask(__name__)
 app.secret_key = os.getenv("SECRET_KEY")
 
-# Initialize limiter with the app
 limiter.init_app(app)
 
-#Register blueprints
 from routes.main_routes import bp as main_routes
 from routes.meal_routes import bp as meal_routes
 from routes.blog_routes import bp as blog_routes
@@ -48,4 +45,4 @@ app.register_blueprint(blog2_routes)
 app.register_blueprint(blog3_routes)
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run()

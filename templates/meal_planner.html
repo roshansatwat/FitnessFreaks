@@ -54,7 +54,7 @@
     <form id="mealPlanForm" class="space-y-6">
         <section class="max-w-4xl mx-auto bg-white/90 border border-[var(--border-color)] rounded-3xl shadow-lg p-8 mb-12">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pb-6">
-                <!-- Step 1 Heading -->
+
                 <div class="col-span-1 md:col-span-2">
                     <h2 class="text-2xl font-bold text-[var(--primary-text)] flex items-center gap-2">
                         <span class="bg-[var(--accent-blue)] text-white rounded-full w-8 h-8 flex items-center justify-center font-bold">1</span>
@@ -148,8 +148,7 @@
                     </select>
                     <div class="field-error text-red-500 text-xs mt-1" id="error-main-goal"></div>
                 </div>
-                   
-                <!-- Step 2 Heading -->
+
                 <div class="col-span-1 md:col-span-2 mt-6">
                     <h2 class="text-2xl font-bold text-[var(--primary-text)] flex items-center gap-2">
                         <span class="bg-[var(--accent-blue)] text-white rounded-full w-8 h-8 flex items-center justify-center font-bold">2</span>
@@ -213,8 +212,7 @@
                     </select>
                     <div class="field-error text-red-500 text-xs mt-1" id="error-meals-per-day"></div>
                 </div>
-                 
-                <!-- Step 3 Heading -->
+
                 <div class="col-span-1 md:col-span-2 mt-6">
                     <h2 class="text-2xl font-bold text-[var(--primary-text)] flex items-center gap-2">
                         <span class="bg-[var(--accent-blue)] text-white rounded-full w-8 h-8 flex items-center justify-center font-bold">3</span>
@@ -267,8 +265,7 @@
                     </select>
                     <div class="field-error text-red-500 text-xs mt-1" id="error-food-shopping-style"></div>
                 </div> 
-            
-                 <!-- Step 4 Heading --> 
+
                 <div class="col-span-1 md:col-span-2 mt-6">
                     <h2 class="text-2xl font-bold text-[var(--primary-text)] flex items-center gap-2">
                         <span class="bg-[var(--accent-blue)] text-white rounded-full w-8 h-8 flex items-center justify-center font-bold">4</span>
@@ -308,8 +305,7 @@
                     </select>
                     <div class="field-error text-red-500 text-xs mt-1" id="error-health-considerations"></div>
                 </div> 
-             
-                <!-- Step 5 Heading -->
+
                 <div class="col-span-1 md:col-span-2 mt-6">
                     <h2 class="text-2xl font-bold text-[var(--primary-text)] flex items-center gap-2">
                         <span class="bg-[var(--accent-blue)] text-white rounded-full w-8 h-8 flex items-center justify-center font-bold">5</span>
@@ -487,7 +483,7 @@ document.getElementById("mealPlanForm").addEventListener("submit", async functio
         data[key] = element.value; // store input value directly
     }
     }
-    console.log(data);
+
 
   try {
     const response = await fetch("/api/meal-planner", {
@@ -508,8 +504,7 @@ document.getElementById("mealPlanForm").addEventListener("submit", async functio
       return;
     }
 
-    // Debug log
-    console.log("AI meal plan result:", result);
+
 
     if (result.success && result.response) {
       let plan = result.response;
@@ -545,7 +540,7 @@ document.getElementById("mealPlanForm").addEventListener("submit", async functio
         if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
       }
     } else {
-      document.getElementById("mealPlanResults").innerHTML = `<div class="text-red-600">${result.message || "Something went wrong. Please try again."}</div>`;
+      document.getElementById("mealPlanResults").textContent = result.message || "Something went wrong. Please try again.";
     }
   } catch (error) {
     document.getElementById("loadingState").classList.add("hidden");
@@ -557,9 +552,13 @@ document.getElementById("mealPlanForm").addEventListener("submit", async functio
 });
 
 // Helper function to render the meal plan as clean cards
+function escapeText(value) {
+  return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
 function renderMealPlan(plan) {
-  // Debug log
-  console.log("Rendering meal plan:", plan);
+
+
 
   let html = "";
 
@@ -567,7 +566,7 @@ html += `<h2 class="text-3xl font-bold mt-8 text-center text-[var(--primary-text
 html += `<p class="text-center text-[var(--secondary-text)] mb-4">Personalized meals, macros, and more—crafted just for you.</p>`;
   // Day
   if (plan.day) {
-    html += `<div class="bg-white text-2xl font-bold mb-4 text-center text-[var(--accent-blue)]">Day ${plan.day}</div>`;
+    html += `<div class="bg-white text-2xl font-bold mb-4 text-center text-[var(--accent-blue)]">Day ${escapeText(plan.day)}</div>`;
   }
 
   // Helper for meal time ordering
@@ -587,8 +586,8 @@ html += `<p class="text-center text-[var(--secondary-text)] mb-4">Personalized m
     // 1. Meal Time
     html += `<div class="md:border md:rounded-md mx-auto w-full py-4 md:p-6">
             <div class="flex flex-col items-start md:flex-row md:items-center gap-1 md:gap-3 mb-2">
-                <span class="inline-block px-2 bg-[var(--accent-blue)] text-white rounded-md text-md md:text-lg font-bold uppercase tracking-wide mb-1 md:mb-0">${meal.time || ""}</span>
-                <span class="text-2xl font-extrabold text-[var(--primary-text)]">${meal.name || ""}</span>
+                <span class="inline-block px-2 bg-[var(--accent-blue)] text-white rounded-md text-md md:text-lg font-bold uppercase tracking-wide mb-1 md:mb-0">${escapeText(meal.time || "")}</span>
+                <span class="text-2xl font-extrabold text-[var(--primary-text)]">${escapeText(meal.name || "")}</span>
             </div>`;
 
     // 2. Ingredients for each item, horizontal layout
@@ -598,10 +597,10 @@ html += `<p class="text-center text-[var(--secondary-text)] mb-4">Personalized m
         Object.entries(meal.ingredients).forEach(([dish, ingredients]) => {
           html += `
             <div class="min-w-[180px]">
-              <div class="font-medium text-lg text-[var(--primary-text)] mb-1">${dish}:</div>
+              <div class="font-medium text-lg text-[var(--primary-text)] mb-1">${escapeText(dish)}:</div>
               <ul class="list-disc list-inside text-[var(--secondary-text)] pl-1">
                 ${Array.isArray(ingredients) && ingredients.length
-                  ? ingredients.map(ing => `<li>${ing}</li>`).join("")
+                  ? ingredients.map(ing => `<li>${escapeText(ing)}</li>`).join("")
                   : "<li>-</li>"
                 }
               </ul>
@@ -616,7 +615,7 @@ html += `<p class="text-center text-[var(--secondary-text)] mb-4">Personalized m
     html += `
         <div class="mt-2">
         <div class="font-semibold text-xl text-[var(--primary-text)] mb-1">Summary</div>
-        <div class="text-[var(--secondary-text)]">${meal.summary}</div>
+        <div class="text-[var(--secondary-text)]">${escapeText(meal.summary)}</div>
         </div>
     `;
     }
@@ -627,7 +626,7 @@ html += `<p class="text-center text-[var(--secondary-text)] mb-4">Personalized m
         <div class="mt-2">
         <div class="font-semibold text-xl text-[var(--primary-text)] mb-1">Why this meal?</div>
         <ul class="list-disc list-inside text-[var(--secondary-text)] pl-1">
-            ${meal.why_this_meal.map(point => `<li>${point}</li>`).join("")}
+            ${meal.why_this_meal.map(point => `<li>${escapeText(point)}</li>`).join("")}
         </ul>
         </div>
     `;
@@ -641,7 +640,7 @@ html += `<p class="text-center text-[var(--secondary-text)] mb-4">Personalized m
                 Foods To Avoid
             </h2>
             <ul class="list-disc list-inside text-[var(--secondary-text)] pl-1">
-              ${meal.foods_to_avoid.map(food => `<li>${food}</li>`).join("")}
+              ${meal.foods_to_avoid.map(food => `<li>${escapeText(food)}</li>`).join("")}
             </ul>
           </div>
         `;
@@ -652,13 +651,13 @@ html += `<p class="text-center text-[var(--secondary-text)] mb-4">Personalized m
         <div class="text-xl font-semibold text-[var(--primary-text)] mt-2">Macros</div>
         <div class="flex flex-wrap items-center justify-center bg-[var(--input-bg)] text-lg rounded-lg p-5">
           <span class="font-bold text-[var(--primary-text)]">Calories:</span>
-          <span class="px-3 py-1 font-semibold text-[var(--primary-text)]">${meal.macros?.calories ?? "-" } kcal</span>
+          <span class="px-3 py-1 font-semibold text-[var(--primary-text)]">${escapeText(meal.macros?.calories ?? "-" )} kcal</span>
           <span class="font-bold text-[var(--primary-text)] ml-4">Protein:</span>
-          <span class="px-3 py-1 font-semibold text-[var(--primary-text)]">${meal.macros?.protein_g ?? "-"}g</span>
+          <span class="px-3 py-1 font-semibold text-[var(--primary-text)]">${escapeText(meal.macros?.protein_g ?? "-")}g</span>
           <span class="font-bold ext-[var(--primary-text)] ml-4">Carbs:</span>
-          <span class="px-3 py-1 font-semibold text-[var(--primary-text)]">${meal.macros?.carbs_g ?? "-"}g</span>
+          <span class="px-3 py-1 font-semibold text-[var(--primary-text)]">${escapeText(meal.macros?.carbs_g ?? "-")}g</span>
           <span class="font-bold text-[var(--primary-text)] ml-4">Fat:</span>
-          <span class="px-3 py-1 font-semibold text-[var(--primary-text)]">${meal.macros?.fat_g ?? "-"}g</span>
+          <span class="px-3 py-1 font-semibold text-[var(--primary-text)]">${escapeText(meal.macros?.fat_g ?? "-")}g</span>
         </div>
       `;
 
@@ -677,10 +676,10 @@ html += `<p class="text-center text-[var(--secondary-text)] mb-4">Personalized m
             <div>
                 <div class="text-2xl font-bold text-[var(--primary-text)] mb-2">Daily Totals</div>
                     <div class="flex flex-wrap gap-4 text-lg">
-                        <span><strong>Calories:</strong> ${plan.totals.calories ?? "-"}kcal</span>
-                        <span><strong>Protein:</strong> ${plan.totals.protein_g ?? "-"}g</span>
-                        <span><strong>Carbs:</strong> ${plan.totals.carbs_g ?? "-"}g</span>
-                        <span><strong>Fat:</strong> ${plan.totals.fat_g ?? "-"}g</span>
+                        <span><strong>Calories:</strong> ${escapeText(plan.totals.calories ?? "-")}kcal</span>
+                        <span><strong>Protein:</strong> ${escapeText(plan.totals.protein_g ?? "-")}g</span>
+                        <span><strong>Carbs:</strong> ${escapeText(plan.totals.carbs_g ?? "-")}g</span>
+                        <span><strong>Fat:</strong> ${escapeText(plan.totals.fat_g ?? "-")}g</span>
                     </div>
                 </div>
                 <div class="flex justify-center">

@@ -3,14 +3,14 @@ from typing import Optional, Dict, Any
 
 def get_geolocation(ip_address):
     try:
-        response = requests.get(f"https://ipapi.co/{ip_address}/json/")
+        response = requests.get(f"https://ipapi.co/{ip_address}/json/", timeout=3)
         if response.status_code == 200:
             data = response.json()
             return {
                 "country": data.get("country_name"),
                 "city": data.get("city")
             }
-    except:
+    except (requests.RequestException, ValueError):
         pass
     return {"country": "Unknown", "city": "Unknown"}
 
@@ -156,8 +156,8 @@ def calculate_macros(
     notes = []
 
     # --- Unit conversions ---
-    height_cm = height * 2.54 if height_unit == "in" else height
-    weight_kg = weight * 0.453592 if weight_unit == "lb" else weight
+    height_cm = height * 2.54 if height_unit in ("in", "inches") else height
+    weight_kg = weight * 0.453592 if weight_unit in ("lb", "lbs") else weight
 
     # --- BMR (Mifflin-St Jeor) ---
     sex = gender.lower()
@@ -271,6 +271,5 @@ def calculate_macros(
         "notes": notes,
     }
 
-    print(result)
 
     return result

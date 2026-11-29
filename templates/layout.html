@@ -11,6 +11,14 @@
     <link rel="icon" type="image/png" href="{{ url_for('static', filename='/favicon-icon/favicon.png') }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='/favicon-icon/apple-touch-icon.png') }}">
 
+    {# Default social sharing card. Pages with their own image override this block. #}
+    {% block social_defaults %}
+    <meta property="og:site_name" content="Satiora">
+    <meta property="og:image" content="{{ site_url }}/static/logo/satiora-social-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{{ site_url }}/static/logo/satiora-social-card.png">
+    {% endblock %}
+
     <!-- Google Fonts: -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,8 +34,8 @@
     <!-- Mobile Top Nav Bar (The Verge style, hidden on md and up) -->
     <div class="md:hidden flex items-center justify-between w-full bg-[var(--dark-bg)] backdrop-blur-lg border-b border-white/10 px-4 py-2 sticky top-0 z-50">
         <!-- Logo (Left) -->
-        <a href="/" class="text-white text-3xl font-extrabold tracking-tight select-none pointer-events-auto">
-            <span class="text-[var(--accent-cyan)]">Satiora</span>
+        <a href="/" aria-label="Satiora home" class="block select-none pointer-events-auto">
+            <img src="{{ url_for('static', filename='logo/satiora-logo-white-sm.png') }}" alt="Satiora" width="461" height="120" class="h-8 w-auto">
         </a>
         <!-- Spacer (center) -->
         <div class="flex-1"></div>
@@ -45,7 +53,7 @@
         <div class="mobile-drawer fixed top-0 right-0 h-full w-[85vw] max-w-xs bg-[var(--dark-bg)] shadow-2xl flex flex-col transition-transform duration-300 translate-x-full">
             <!-- Drawer Header -->
             <div class="flex items-center justify-between px-4 py-4 border-b border-white/10">
-                <p><span class="text-[var(--accent-cyan)]">Satiora</span></p>
+                <a href="/" aria-label="Satiora home"><img src="{{ url_for('static', filename='logo/satiora-logo-white-sm.png') }}" alt="Satiora" width="461" height="120" class="h-7 w-auto"></a>
                 <button id="close-menu-button" aria-label="Close menu" class="text-white text-2xl font-semibold focus:outline-none">
                     &times;
                 </button>
@@ -103,8 +111,8 @@
                 </div>
                 <!-- Logo (Center) -->
                 <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-                  <a href="/" class="text-4xl font-extrabold tracking-tight">
-                      <span class="text-[var(--accent-cyan)]">Satiora</span>
+                  <a href="/" aria-label="Satiora home" class="block">
+                      <img src="{{ url_for('static', filename='logo/satiora-logo-white-sm.png') }}" alt="Satiora" width="461" height="120" class="h-10 w-auto">
                   </a>
                 </div>
                 <!-- Desktop: Log In Button (Right) -->
@@ -127,7 +135,7 @@
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-12">
       <!-- Brand -->
       <div class="text-center lg:text-left pl-14">
-        <h3 class="text-xl font-bold text-[var(--accent-cyan)]">Satiora</h3>
+        <h3><a href="/" aria-label="Satiora home" class="inline-block"><img src="{{ url_for('static', filename='logo/satiora-logo-white-sm.png') }}" alt="Satiora" width="461" height="120" class="h-9 w-auto"></a></h3>
         <p class="text-[var(--secondary-text-light)] text-sm mt-3 leading-relaxed">
           Your ultimate resource for science-backed fitness, nutrition, and supplement guidance.
         </p>
@@ -181,7 +189,7 @@
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-12">
       <!-- Brand -->
       <div class="lg:text-left">
-        <h3 class="text-xl font-bold text-[var(--accent-cyan)]">Satiora</h3>
+        <h3><a href="/" aria-label="Satiora home" class="inline-block"><img src="{{ url_for('static', filename='logo/satiora-logo-white-sm.png') }}" alt="Satiora" width="461" height="120" class="h-9 w-auto"></a></h3>
         <p class="text-[var(--secondary-text-light)] text-sm mt-3 leading-relaxed">
           Your ultimate resource for science-backed fitness, nutrition, and supplement guidance.
         </p>

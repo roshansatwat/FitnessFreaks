@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}FitnessFreaks{% endblock %}</title>
+    <title>{% block title %}Satiora{% endblock %}</title>
 
     <!-- Tailwind CSS v3.4 -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -27,7 +27,7 @@
     <div class="md:hidden flex items-center justify-between w-full bg-[var(--dark-bg)] backdrop-blur-lg border-b border-white/10 px-4 py-2 sticky top-0 z-50">
         <!-- Logo (Left) -->
         <a href="/" class="text-white text-3xl font-extrabold tracking-tight select-none pointer-events-auto">
-            <span class="text-[var(--accent-cyan)]">Fitness</span>Freaks
+            <span class="text-[var(--accent-cyan)]">Satiora</span>
         </a>
         <!-- Spacer (center) -->
         <div class="flex-1"></div>
@@ -45,7 +45,7 @@
         <div class="mobile-drawer fixed top-0 right-0 h-full w-[85vw] max-w-xs bg-[var(--dark-bg)] shadow-2xl flex flex-col transition-transform duration-300 translate-x-full">
             <!-- Drawer Header -->
             <div class="flex items-center justify-between px-4 py-4 border-b border-white/10">
-                <p><span class="text-[var(--accent-cyan)]"">Fitness</span>Freaks</p>
+                <p><span class="text-[var(--accent-cyan)]">Satiora</span></p>
                 <button id="close-menu-button" aria-label="Close menu" class="text-white text-2xl font-semibold focus:outline-none">
                     &times;
                 </button>
@@ -73,15 +73,7 @@
             </nav>
             <!-- Drawer Footer -->
             <div class="px-4 py-4 border-t border-white/10">
-                <div class="flex gap-4 mb-2">
-                    <a href="https://www.youtube.com/@FitnessFreaksdotcom" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="text-white hover:text-[var(--accent-cyan)]">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M21.8 8.001a2.752 2.752 0 0 0-1.935-1.946C18.037 6 12 6 12 6s-6.037 0-7.865.055A2.752 2.752 0 0 0 2.2 8.001 28.236 28.236 0 0 0 2 12c.02 1.333.085 2.667.2 3.999a2.752 2.752 0 0 0 1.935 1.946C5.963 18 12 18 12 18s6.037 0 7.865-.055a2.752 2.752 0 0 0 1.935-1.946A28.236 28.236 0 0 0 22 12a28.236 28.236 0 0 0-.2-3.999zM10 15V9l6 3-6 3z"/></svg>
-                    </a>
-                    <a href="https://www.instagram.com/myfitnessfreaks.co/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-white hover:text-[var(--accent-cyan)]">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2A5.75 5.75 0 0 0 2 7.75v8.5A5.75 5.75 0 0 0 7.75 22h8.5A5.75 5.75 0 0 0 22 16.25v-8.5A5.75 5.75 0 0 0 16.25 2zm0 1.5h8.5A4.25 4.25 0 0 1 20.5 7.75v8.5a4.25 4.25 0 0 1-4.25 4.25h-8.5A4.25 4.25 0 0 1 3.5 16.25v-8.5A4.25 4.25 0 0 1 7.75 3.5zm8.75 2a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 1.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z"/></svg>
-                    </a>
-                </div>
-                <div class="text-xs text-[var(--secondary-text-light)]">&copy; 2025 FitnessFreaks. All rights reserved.</div>
+                <div class="text-xs text-[var(--secondary-text-light)]">&copy; 2026 Satiora. All rights reserved.</div>
             </div>
         </div>
     </div>
@@ -112,7 +104,7 @@
                 <!-- Logo (Center) -->
                 <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
                   <a href="/" class="text-4xl font-extrabold tracking-tight">
-                      <span class="text-[var(--accent-cyan)]">Fitness</span>Freaks
+                      <span class="text-[var(--accent-cyan)]">Satiora</span>
                   </a>
                 </div>
                 <!-- Desktop: Log In Button (Right) -->
@@ -132,10 +124,10 @@
 <!-- Footer -->
 <footer class="bg-[var(--dark-bg)] hidden md:block">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-4">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-12">
       <!-- Brand -->
       <div class="text-center lg:text-left pl-14">
-        <h3 class="text-xl font-bold text-[var(--accent-cyan)]">Fitness<span class="text-white">Freaks</span></h3>
+        <h3 class="text-xl font-bold text-[var(--accent-cyan)]">Satiora</h3>
         <p class="text-[var(--secondary-text-light)] text-sm mt-3 leading-relaxed">
           Your ultimate resource for science-backed fitness, nutrition, and supplement guidance.
         </p>
@@ -163,17 +155,6 @@
           <li><a href="/tools/body-fat-calculator" class="hover:text-[var(--accent-cyan)] transition-colors">Fat Percentage Calculator</a></li>
         </ul>
       </div>
-
-      <!-- Connect -->
-      <div class="text-center lg:text-left pl-14">
-        <h4 class="font-semibold mb-4 text-white">Connect</h4>
-        <ul class="space-y-3 text-[var(--secondary-text-light)] text-sm">
-          <li><a href="https://www.youtube.com/@FitnessFreaksdotcom" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent-cyan)] transition-colors">Youtube</a></li>
-          <li><a href="https://www.instagram.com/myfitnessfreaks.co/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent-cyan)] transition-colors">Instagram</a></li>
-          <li><a href="https://www.tiktok.com/@fitnessfreaksdotcom" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent-cyan)] transition-colors">TikTok</a></li>
-          <li><a href="https://x.com/FitnessFreakss" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent-cyan)] transition-colors">X</a></li>
-        </ul>
-      </div>
     </div>
 
     <!-- Newsletter Section -->
@@ -189,7 +170,7 @@
 
     <!-- Footer Bottom -->
     <div class="border-t border-[var(--secondary-text-light)] pt-4 text-center text-[var(--secondary-text-light)] text-sm">
-      <p>&copy; 2025 FitnessFreaks. All rights reserved.</p>
+      <p>&copy; 2026 Satiora. All rights reserved.</p>
     </div>
 </footer>
 
@@ -197,10 +178,10 @@
 <footer class="bg-[var(--dark-bg)] block md:hidden">
   <div class="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 pb-4">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-4">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-12">
       <!-- Brand -->
       <div class="lg:text-left">
-        <h3 class="text-xl font-bold text-[var(--accent-cyan)]">Fitness<span class="text-white">Freaks</span></h3>
+        <h3 class="text-xl font-bold text-[var(--accent-cyan)]">Satiora</h3>
         <p class="text-[var(--secondary-text-light)] text-sm mt-3 leading-relaxed">
           Your ultimate resource for science-backed fitness, nutrition, and supplement guidance.
         </p>
@@ -210,7 +191,7 @@
       <div class="lg:text-left">
         <h4 class="font-semibold mb-4 text-white">Content</h4>
         <ul class="space-y-3 text-[var(--secondary-text-light)] text-sm">
-          <li><a href="programs" class="hover:text-[var(--accent-cyan)] transition-colors">Free Programs</a></li>
+          <li><a href="/programs" class="hover:text-[var(--accent-cyan)] transition-colors">Free Programs</a></li>
           <li><a href="/blog" class="hover:text-[var(--accent-cyan)] transition-colors">Blogs</a></li>
           <li><a href="/about-us" class="hover:text-[var(--accent-cyan)] transition-colors">About Us</a></li>
           <li><a href="/contact-us" class="hover:text-[var(--accent-cyan)] transition-colors">Contact Us</a></li>
@@ -228,17 +209,6 @@
           <li><a href="/tools/body-fat-calculator" class="hover:text-[var(--accent-cyan)] transition-colors">Fat Percentage Calculator</a></li>
         </ul>
       </div>
-
-      <!-- Connect -->
-      <div class="lg:text-left">
-        <h4 class="font-semibold mb-4 text-white">Connect</h4>
-        <ul class="space-y-3 text-[var(--secondary-text-light)] text-sm">
-          <li><a href="https://www.youtube.com/@FitnessFreaksdotcom" class="hover:text-[var(--accent-cyan)] transition-colors">Youtube</a></li>
-          <li><a href="https://www.instagram.com/myfitnessfreaks.co/" class="hover:text-[var(--accent-cyan)] transition-colors">Instagram</a></li>
-          <li><a href="https://www.tiktok.com/@fitnessfreaksdotcom" class="hover:text-[var(--accent-cyan)] transition-colors">TikTok</a></li>
-          <li><a href="https://x.com/FitnessFreakss" class="hover:text-[var(--accent-cyan)] transition-colors">X</a></li>
-        </ul>
-      </div>
     </div>
 
     <!-- Newsletter Section -->
@@ -254,7 +224,7 @@
 
     <!-- Footer Bottom -->
     <div class="border-t border-[var(--secondary-text-light)] pt-4 text-center text-[var(--secondary-text-light)] text-sm">
-      <p>&copy; 2026 FitnessFreaks. All rights reserved.</p>
+      <p>&copy; 2026 Satiora. All rights reserved.</p>
     </div>
   </div>
 </footer>

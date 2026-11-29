@@ -12,6 +12,17 @@ load_dotenv()
 app = Flask(__name__)
 app.secret_key = os.getenv("SECRET_KEY")
 
+# Public base URL used in canonical links and social sharing tags.
+# Set SITE_URL in the environment when the deployment URL changes.
+app.config["SITE_URL"] = os.getenv(
+    "SITE_URL", "https://fitnessfreaks-production.up.railway.app"
+).rstrip("/")
+
+
+@app.context_processor
+def inject_site_url():
+    return {"site_url": app.config["SITE_URL"]}
+
 limiter.init_app(app)
 
 from routes.main_routes import bp as main_routes

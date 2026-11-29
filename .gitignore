@@ -30,3 +30,5 @@ Thumbs.db
 
 # Structure
 Structure.txt
+# Local virtual environment
+.venv/

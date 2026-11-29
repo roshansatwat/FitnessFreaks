@@ -1,4 +1,9 @@
-# Satiora
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="static/logo/satiora-logo-white-sm.png">
+    <img src="static/logo/satiora-logo-black-sm.png" alt="Satiora" width="320">
+  </picture>
+</p>
 
 Eating healthily is getting harder. In the UK, 7.2 million households struggle to afford healthy meals ([Food Foundation](https://foodfoundation.org.uk/news/why-healthy-and-affordable-diets-are-out-reach-many)), and healthy food costs about twice as much per calorie as less healthy food ([Broken Plate 2025](https://foodfoundation.org.uk/publication/broken-plate-2025)). Most meal plans online are generic and ignore your budget, where you live and what you actually like to eat.
 
